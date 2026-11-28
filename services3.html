@@ -204,7 +204,8 @@
       height: 100vh;
       background-color: #0f0f0f;
       z-index: 99999;
-      opacity: 1;
+      /* Fail open: the page stays visible if GSAP or its CDN fails. */
+      opacity: 0;
       pointer-events: none;
     }
 
@@ -738,7 +739,7 @@
         <!-- Right: Scrolling Services 01 - 03 -->
         <div class="col-lg-5 col-md-5">
           <!-- SERVICE 01 -->
-          <div id="service-01" class="chapter-service-beat gsap-chapter-beat is-active-beat" data-img="build121.png" data-alt="Residential Interior Architecture">
+          <div id="service-01-desktop" class="chapter-service-beat gsap-chapter-beat is-active-beat" data-img="build121.png" data-alt="Residential Interior Architecture">
             <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">01 Residential</span>
             <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Residential Interior Architecture</h3>
            
@@ -756,7 +757,7 @@
           </div>
 
           <!-- SERVICE 02 -->
-          <div id="service-02" class="chapter-service-beat gsap-chapter-beat" data-img="build120.png" data-alt="Commercial Interior Spaces">
+          <div id="service-02-desktop" class="chapter-service-beat gsap-chapter-beat" data-img="build120.png" data-alt="Commercial Interior Spaces">
             <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">02 Commercial</span>
             <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Commercial Interior <br>Spaces</h3>
            
@@ -774,7 +775,7 @@
           </div>
 
           <!-- SERVICE 03 -->
-          <div id="service-03" class="chapter-service-beat gsap-chapter-beat" data-img="build128.png" data-alt="Corporate Interior Workspaces">
+          <div id="service-03-desktop" class="chapter-service-beat gsap-chapter-beat" data-img="build128.png" data-alt="Corporate Interior Workspaces">
             <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">03 Corporate</span>
             <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Corporate Interior Workspaces</h3>
             
@@ -923,7 +924,7 @@
         <!-- Left: Scrolling Services 04 - 06 -->
         <div class="col-lg-5 col-md-5 order-2 order-md-1">
           <!-- SERVICE 04 -->
-          <div id="service-04" class="chapter-service-beat gsap-chapter-beat is-active-beat" data-img="build129.png" data-alt="Custom Kitchen Architecture">
+          <div id="service-04-desktop" class="chapter-service-beat gsap-chapter-beat is-active-beat" data-img="build129.png" data-alt="Custom Kitchen Architecture">
             <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">04 Kitchen</span>
             <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Custom Kitchen Architecture</h3>
            
@@ -941,7 +942,7 @@
           </div>
 
           <!-- SERVICE 05 -->
-          <div id="service-05" class="chapter-service-beat gsap-chapter-beat" data-img="build41.jpg" data-alt="Master Suite Sanctuaries">
+          <div id="service-05-desktop" class="chapter-service-beat gsap-chapter-beat" data-img="build41.jpg" data-alt="Master Suite Sanctuaries">
             <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">05 Suites</span>
             <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Master Suite Sanctuaries</h3>
             
@@ -959,7 +960,7 @@
           </div>
 
           <!-- SERVICE 06 -->
-          <div id="service-06" class="chapter-service-beat gsap-chapter-beat" data-img="build101.png" data-alt="Architectural Millwork & Joinery">
+          <div id="service-06-desktop" class="chapter-service-beat gsap-chapter-beat" data-img="build101.png" data-alt="Architectural Millwork & Joinery">
             <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">06 Joinery</span>
             <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Architectural Millwork &amp; Joinery</h3>
            
@@ -1126,7 +1127,7 @@
         <!-- Right: Scrolling Services 07 - 09 -->
         <div class="col-lg-5 col-md-5">
           <!-- SERVICE 07 -->
-          <div id="service-07" class="chapter-service-beat gsap-chapter-beat is-active-beat" data-img="build62.jpg" data-alt="Atmospheric Lighting Design">
+          <div id="service-07-desktop" class="chapter-service-beat gsap-chapter-beat is-active-beat" data-img="build62.jpg" data-alt="Atmospheric Lighting Design">
             <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">07 Lighting</span>
             <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Atmospheric Lighting Design</h3>
           
@@ -1144,7 +1145,7 @@
           </div>
 
           <!-- SERVICE 08 -->
-          <div id="service-08" class="chapter-service-beat gsap-chapter-beat" data-img="build54.jpg" data-alt="Spa & Bath Architecture">
+          <div id="service-08-desktop" class="chapter-service-beat gsap-chapter-beat" data-img="build54.jpg" data-alt="Spa & Bath Architecture">
             <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">08 Spa &amp; Bath</span>
             <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Spa &amp; Bath Architecture</h3>
             
@@ -1162,7 +1163,7 @@
           </div>
 
           <!-- SERVICE 09 -->
-          <div id="service-09" class="chapter-service-beat gsap-chapter-beat" data-img="build103.png" data-alt="Material & Texture Curation">
+          <div id="service-09-desktop" class="chapter-service-beat gsap-chapter-beat" data-img="build103.png" data-alt="Material & Texture Curation">
             <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">09 Materials</span>
             <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Material &amp; Texture <br>Curation</h3>
           
@@ -1808,49 +1809,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    // =========================================
-    // 7. INCOMING ANCHOR NAVIGATION
-    // =========================================
-
-    const savedAnchor = sessionStorage.getItem("pendingAnchor");
-
-    const destinationHash = savedAnchor || window.location.hash;
-
-    if (destinationHash) {
-
-        sessionStorage.removeItem("pendingAnchor");
-
-        setTimeout(() => {
-
-            const target = document.querySelector(
-                decodeURIComponent(destinationHash)
-            );
-
-            if (!target) return;
-
-            if (window.lenis) {
-
-                window.lenis.scrollTo(target, {
-                    duration: 1.2
-                });
-
-            } else {
-
-                target.scrollIntoView({
-                    behavior: "smooth"
-                });
-
-            }
-
-            setTimeout(() => {
-                ScrollTrigger.refresh();
-            }, 1400);
-
-        }, 500);
-
-    }
-
-
     ScrollTrigger.refresh();
 
 });
@@ -1867,45 +1825,7 @@ window.addEventListener("load", () => {
 });
 </script>
   
- <script>
-window.addEventListener("load", function () {
-
-  if (!window.location.hash) return;
-
-  const hash = decodeURIComponent(
-    window.location.hash.substring(1)
-  );
-
-  const target = document.getElementById(hash);
-
-  if (!target) return;
-
-  setTimeout(function () {
-
-    if (window.ScrollTrigger) {
-      ScrollTrigger.refresh();
-    }
-
-    requestAnimationFrame(function () {
-
-      if (window.lenis) {
-        window.lenis.scrollTo(target, {
-          immediate: true,
-          force: true
-        });
-      } else {
-        target.scrollIntoView({
-          behavior: "instant",
-          block: "start"
-        });
-      }
-
-    });
-
-  }, 800);
-
-});
-</script> 
+  
   
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -2015,6 +1935,129 @@ document.addEventListener("DOMContentLoaded", () => {
 
   <!-- Global Lenis Initialization -->
   <script src="lenis-global.js"></script>
+
+  <!-- Cross-page and same-page service anchor navigation -->
+  <script>
+  (() => {
+    const SERVICE_HASH = /^service-(0[1-9])$/;
+    // The desktop chapter layout switches on at Bootstrap's lg breakpoint.
+    const DESKTOP_QUERY = window.matchMedia("(min-width: 992px)");
+    const getOffset = () => DESKTOP_QUERY.matches ? 150 : 110;
+
+    function decodeHash(hash) {
+      if (!hash || hash === "#") return "";
+      try { return decodeURIComponent(hash.replace(/^#/, "")); }
+      catch (error) { return ""; }
+    }
+
+    function getVisibleTarget(hash) {
+      const id = decodeHash(hash);
+      if (!id) return null;
+
+      const candidates = [];
+      if (SERVICE_HASH.test(id)) {
+        const desktop = document.getElementById(id + "-desktop");
+        const mobile = document.getElementById(id);
+        if (desktop) candidates.push(desktop);
+        if (mobile) candidates.push(mobile);
+      } else {
+        const element = document.getElementById(id);
+        if (element) candidates.push(element);
+      }
+
+      return candidates.find(element => {
+        const style = window.getComputedStyle(element);
+        return element.getClientRects().length > 0 &&
+          style.display !== "none" && style.visibility !== "hidden";
+      }) || null;
+    }
+
+    function goToHash(hash, smooth = false) {
+      const target = getVisibleTarget(hash);
+      if (!target) return false;
+
+      const offset = getOffset();
+      const lenis = window.lenis;
+
+      if (lenis && typeof lenis.scrollTo === "function") {
+        lenis.scrollTo(target, {
+          offset: -offset,
+          duration: smooth ? 1 : 0,
+          immediate: !smooth,
+          force: true
+        });
+      } else {
+        const top = target.getBoundingClientRect().top +
+          window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+      }
+      return true;
+    }
+
+    // Intercept only same-document anchors. Cross-page links remain with
+    // the existing GSAP page-transition handler.
+    document.addEventListener("click", event => {
+      const link = event.target.closest('a[href*="#"]');
+      if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+
+      const url = new URL(link.href, location.href);
+      if (url.origin !== location.origin ||
+          url.pathname !== location.pathname ||
+          url.search !== location.search || !url.hash) return;
+
+      if (!getVisibleTarget(url.hash)) return;
+      event.preventDefault();
+      if (location.hash !== url.hash) history.pushState(null, "", url.hash);
+      goToHash(url.hash, true);
+    });
+
+    function handleIncomingAnchor() {
+      // The URL hash is authoritative. pendingAnchor is a fallback for
+      // transitions that navigate without retaining the hash in the URL.
+      const hash = window.location.hash ||
+        sessionStorage.getItem("pendingAnchor");
+      if (!hash) return;
+
+      let attempts = 0;
+      const maxAttempts = 18;
+      const retry = () => {
+        attempts++;
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (goToHash(hash, false)) {
+              sessionStorage.removeItem("pendingAnchor");
+              return;
+            }
+            if (attempts < maxAttempts) setTimeout(retry, 250);
+          });
+        });
+      };
+
+      // Repeat briefly because fonts, images, responsive layout and Lenis
+      // can settle after the browser's initial load event.
+      setTimeout(retry, 250);
+    }
+
+    if (document.readyState === "complete") {
+      handleIncomingAnchor();
+    } else {
+      window.addEventListener("load", handleIncomingAnchor, { once: true });
+    }
+
+    window.addEventListener("pageshow", event => {
+      if (event.persisted && window.location.hash) {
+        setTimeout(() => goToHash(window.location.hash, false), 150);
+      }
+    });
+
+    window.addEventListener("popstate", () => {
+      if (window.location.hash) goToHash(window.location.hash, true);
+    });
+  })();
+  </script>
+
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
