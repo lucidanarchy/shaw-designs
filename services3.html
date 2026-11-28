@@ -24,6 +24,74 @@
 
   <style>
     /* =========================================================
+       BUOYANT MASKING PRIMITIVES (WHITE MASK BACKGROUNDS)
+       ========================================================= */
+    .mask-line {
+      display: block;
+      overflow: hidden;
+      background-color: #FFFFFF;
+    }
+
+    .mask-line-inner {
+      display: block;
+      background-color: #FFFFFF;
+      will-change: transform, opacity;
+    }
+
+    .hero-carousel-layer {
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .parallax-divider-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* =========================================================
+       HERO MONOGRAPH TYPOGRAPHY (BOTTOM-ALIGNED EDITORIAL LAYOUT)
+       ========================================================= */
+    .hero-kicker {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+
+ .hero-kicker2 {
+     
+      //font-size: 0.85rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.95);
+	  padding: 4px 8px;
+	  // background-color: #6a6a6a;
+	   background-color: rgba(106, 106, 106, 0.35);
+	   //background-color: rgba(0, 0, 0, 0.35);
+	   display: inline-block;
+	   font-size: clamp(0.66rem, 1.1vw, 0.90rem);
+	   line-height:20px;
+    }
+
+
+
+
+
+
+
+
+    .hero-title {
+      //font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5.2vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: #FFFFFF;
+    }
+
+    /* =========================================================
        GSAP SCROLL IMAGE REVEAL STYLES (STATIC IMAGES + WHITE MASK)
        ========================================================= */
     .gsap-reveal-box {
@@ -44,38 +112,89 @@
     }
 
     /* =========================================================
-       STICKY SERVICE NARRATIVE STYLES (MATCHING FEATURED PROJECTS)
+       CHAPTER PINNED STORYTELLING STAGE (DESKTOP 100VH) & MOBILE CARDS
        ========================================================= */
     .project-sticky-inner {
       position: relative; /* Safe default for mobile */
     }
 
+    .chapter-pin-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background-color: #FFFFFF;
+    }
+
+    .chapter-pin-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      will-change: clip-path, transform;
+    }
+
+    .chapter-service-beat {
+      padding: 3rem 0;
+      border-bottom: 1px solid rgba(26, 26, 26, 0.35);
+    }
+
+    .chapter-service-beat:first-child {
+      padding-top: 1.5rem;
+    }
+
+    .chapter-service-beat:last-child {
+      border-bottom: none;
+      padding-bottom: 2.5rem;
+    }
+
+    .chapter-service-beat.is-active-beat .chapter-beat-badge {
+      background-color: #1a1a1a !important;
+    }
+
+    .chapter-section-spacer {
+      padding-bottom: 6.5rem;
+    }
+
     .project-tall-img {
       width: 100%;
-      height: 460px;
+      height: 320px;
       object-fit: cover;
       display: block;
     }
 
     @media (max-width: 768px) {
       .opacity-fade-block .gsap-reveal-box {
-        height: 400px;
+        height: auto;
+      }
+      .chapter-section-spacer {
+        padding-bottom: 2.5rem;
+      }
+      .chapter-service-beat {
+        padding: 0;
+        border-bottom: none;
+      }
+      .chapter-service-beat:first-child,
+      .chapter-service-beat:last-child {
+        padding-top: 0;
+        padding-bottom: 0;
       }
     }
 
     @media (min-width: 769px) {
+      .chapter-pin-frame {
+        height: 100vh;
+        min-height: 100vh;
+      }
       .project-tall-img {
         min-height: 110vh;
         height: auto;
       }
     }
-
-   
   </style>
   
-  
   <style>
-  
   /* Luxury Fade-to-Black Page Transition Overlay */
     .gsap-page-curtain {
       position: fixed;
@@ -88,27 +207,17 @@
       opacity: 1;
       pointer-events: none;
     }
-	
-	
-	.f-sz {
-	
-	font-size:18px;
-	
-	}
-	
-	
-	
-	
+
+    .f-sz {
+      font-size: 18px;
+    }
   </style>
   
- 
-<style>
-
-
- .editorial-img-wrapper {
+  <style>
+    .editorial-img-wrapper {
       position: relative;
       overflow: hidden;
-      background-color: #f4f4f4;
+      background-color: #FFFFFF;
     }
 
     .editorial-img {
@@ -120,44 +229,88 @@
       transition: filter 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    //.editorial-img-wrapper:hover .editorial-img {
-      filter: grayscale(0%);
-      transform: scale(1.02);
-    }
-
     .hero-monograph-img {
       height: 100vh;
-      //min-height: 460px;
+    }
+
+    .filt {
+      filter: brightness(0.65) contrast(1.05) grayscale(13%);
+    }
+
+    @media (max-width: 991.98px) {
+      .hero-monograph-img { height: 60vh; min-height: 360px; }
+    }
+
+    @media (max-width: 575.98px) {
+      .hero-monograph-img { height: 50vh; min-height: 300px; }
+    }
+  </style>
+
+  <style>
+  /* =========================================================
+       CHAPTER HEADERS & SERVICE DELIVERABLES
+       ========================================================= */
+    .chapter-header {
+     border-bottom: 1px solid rgba(26, 26, 26, 0.30);
+      padding-top: 1.5rem;
+      margin-bottom: 2.5rem;
+	  padding-bottom: 1.2rem;
+    }
+
+    .chapter-kicker {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #6a6a6a;
 	  
     }
 
-.filt  {
-
-filter: brightness(0.65) contrast(1.05) grayscale(13%);
-
-
-}
-
-
-
-@media (max-width: 991.98px) {
-      .hero-monograph-img { height: 60vh; min-height: 360px; }
-  
+    .chapter-title {
+      //font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 300;
+      color: #1a1a1a;
+      margin: 0.25rem 0 0;
+	  padding-top:0.25em;
     }
 
-  
-
-    @media (max-width: 575.98px) {
-    
-      .hero-monograph-img { height: 50vh; min-height: 300px; }
-    
+    .service-highlights {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.75rem;
+      border-top: 1px solid rgba(26, 26, 26, 0.1);
     }
 
+    .service-highlights li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid rgba(26, 26, 26, 0.1);
+      font-size: 0.88rem;
+      color: #3f3f3f;
+    }
 
+    .service-highlights .hl-code {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #1a1a1a;
+      flex-shrink: 0;
+    }
 
-
-</style>
- 
+    /* Prevent sticky header + subnav from covering anchor targets */
+    [id^="service-"],
+    #process-10 {
+      scroll-margin-top: 150px;
+    }
+  </style>
+  
+  
+  
+  
   
   
   
@@ -456,49 +609,46 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
   </div>
 
   <!-- =========================================================
-       SECTION 2: HERO BANNER CAROUSEL
+       SECTION 2: HERO BANNER CAROUSEL (BOTTOM-ALIGNED EDITORIAL + BUOYANT MASK)
        ========================================================= -->
- <div class="position-relative overflow-hidden text-white pb-2 pb-sm-3" style="margin-top: 0px;">
+  <div class="position-relative overflow-hidden text-white pb-2 pb-sm-3 gsap-hero-stage" style="margin-top: 0px;">
 
-  <!-- HERO CAROUSEL FRAME -->
-  <div class="editorial-img-wrapper hero-monograph-img position-relative w-100">
-    <div id="heroCarousel" class="carousel slide carousel-fade w-100 h-100" data-bs-ride="carousel" data-bs-interval="3500">
-      <div class="carousel-inner w-100 h-100">
-        <div class="carousel-item active w-100 h-100">
-          <img src="build137.png" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 1" style="background: rgba(0,0,0,0.8)!important;">
-        </div>
-        <div class="carousel-item w-100 h-100">
-          <img src="build13.jpg" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 2">
-        </div>
-        <div class="carousel-item w-100 h-100">
-          <img src="build91.png" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 3">
+    <!-- HERO CAROUSEL FRAME -->
+    <div class="editorial-img-wrapper hero-monograph-img position-relative w-100">
+      <div class="hero-carousel-layer gsap-hero-media">
+        <div id="heroCarousel" class="carousel slide carousel-fade w-100 h-100" data-bs-ride="carousel" data-bs-interval="3500">
+          <div class="carousel-inner w-100 h-100">
+            <div class="carousel-item active w-100 h-100">
+              <img src="build137.png" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 1" style="background: rgba(0,0,0,0.8)!important;">
+            </div>
+            <div class="carousel-item w-100 h-100">
+              <img src="build13.jpg" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 2">
+            </div>
+            <div class="carousel-item w-100 h-100">
+              <img src="build91.png" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 3">
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-
-
-  <!-- CENTERED TEXT CONTENT -->
-<div class="container position-absolute top-50 start-50 translate-middle text-center pt-3" style="z-index: 2;">
-    <div class="row pt-4 justify-content-center">
-      <div class="col-11 col-md-10 pt-5 col-lg-8">
-       
-        <h3 class="text-white mb-4 tracking-wider display-6">Form follows stillness</h3>
-		        <p class="text-white leading-relaxed mb-0 fst-italic fs-5 mt-1 text-center opacity-90">
-          &ldquo;Crafted to age with authority.&rdquo;
-        </p>
+    <!-- BOTTOM-ALIGNED EDITORIAL TEXT CONTENT -->
+    <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end pb-4 pb-md-5" style="z-index: 2;">
+      <div class="row w-100 align-items-end g-4">
+        <div class="col-lg-8">
+          <span class="mask-line bg-transparent mb-3" style="display: inline-block;">
+  <span class="mask-line-inner bg-transparent gsap-hero-line" style="display: inline-block;">
+    <span class="hero-kicker2">Practice &amp; Philosophy &mdash; Architecture &amp; Interiors</span>
+  </span>
+</span>
+          <h1 class="hero-title mb-0">
+           <span class="mask-line-inner bg-transparent gsap-hero-line mb-2 pb-2 mb-sm-5 pb-sm-3">Form follows stillness.</span>
+          </h1>
+        </div>
       </div>
     </div>
+
   </div>
-
-</div>
-
-
-
-
-
-
 
   <!-- =========================================================
        TEXT INTRODUCTION & QUICK LINKS
@@ -511,55 +661,33 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
     </div>
   </div>
   
+  <hr class=" border-1 opacity-25 my-2">
   
-  
-  <hr class="gone border-1 opacity-25 my-2">
-  
-  
-  
-  
-  
-<!-- 2. STICKY INTRODUCTION SECTION -->
-    <div class="container px-4 px-sm-3 py-3 py-md-5 mt-5 " style="">
-      <div class="row align-items-start opacity-fade-block">
-        <div class="col-lg-3 mb-3 mb-lg-0">
-          <div class="project-sticky-inner  ">
-            <span class="text-uppercase text-white  fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#5a5a5a; ">
-              00 / our service
-            </span>
-			<span class = " gone-lg"> <div  class = "mt-3 ." style="width: 97%; height: 1px; background-color: rgba(33, 37, 41, 0.50);"></div> </span>
-          </div>
-        </div>
-        <div class="col-lg-8">
-          <h2 class="text-uppercase  mb-4 trigger1" style="font-weight: 300; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.35; letter-spacing: 0.04em;">
-            Equilibrium of spatial proportion and tactile interior architecture.
-          </h2>
-          <p class=" mb-0 trigger1 " style="font-weight: 300; font-size: 1.1rem; line-height: 1.9; max-width: 65ch;">
-            Our practice approaches each commission as a study in architectural calm, material honesty, and human scale. Across nine integrated disciplines—spanning bespoke residential and commercial interiors, custom culinary environments, handcrafted millwork, and atmospheric lighting—every surface, shadow gap, and threshold is resolved to weather quietly and endure across generations.
-          </p>
+  <!-- 2. STICKY INTRODUCTION SECTION -->
+  <div class="container px-4 px-sm-3 py-3 py-md-5 mt-5">
+    <div class="row align-items-start opacity-fade-block">
+      <div class="col-lg-3 mb-3 mb-lg-0">
+        <div class="project-sticky-inner">
+          <span class="text-uppercase text-white fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#5a5a5a;">
+            00 / our service
+          </span>
+          <span class="gone-lg"><div class="mt-3" style="width: 97%; height: 1px; background-color: rgba(33, 37, 41, 0.50);"></div></span>
         </div>
       </div>
+      <div class="col-lg-8">
+        <h2 class="text-uppercase mb-4 trigger1" style="font-weight: 300; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.35; letter-spacing: 0.04em;">
+          Equilibrium of spatial proportion and tactile interior architecture.
+        </h2>
+        <p class="mb-0 trigger1" style="font-weight: 300; font-size: 1.1rem; line-height: 1.9; max-width: 65ch;">
+          Our practice approaches each commission as a study in architectural calm, material honesty, and human scale. Across nine integrated disciplines—spanning bespoke residential and commercial interiors, custom culinary environments, handcrafted millwork, and atmospheric lighting—every surface, shadow gap, and threshold is resolved to weather quietly and endure across generations.
+        </p>
+      </div>
     </div>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  <hr class="gone border-1 opacity-25 my-4">
+  </div>
   
 
-  <!-- QUICK LINKS -->
+
+  <!-- QUICK LINKS 
   <div class="gone py-1 trigger1">
     <div class="d-flex justify-content-center gap-3 flex-wrap py-2">
       <a href="#service-01" class="btn btn-outline-dark rounded-0 px-3 py-2 text-uppercase fs-8 tracking-wider">01 Residential</a>
@@ -572,387 +700,586 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
       <a href="#service-08" class="btn btn-outline-dark rounded-0 px-3 py-2 text-uppercase fs-8 tracking-wider">08 Wellness</a>
       <a href="#service-09" class="btn btn-outline-dark rounded-0 px-3 py-2 text-uppercase fs-8 tracking-wider">09 Materials</a>
     </div>
-  </div>  
+  </div>-->  
 
-  <hr class="border-1 opacity-25 my-4">
+  <hr class=" border-1 opacity-25 my-4"> 
 
   <!-- =========================================================
-       SECTION 3: STICKY SCROLL NARRATIVE SERVICES SHOWCASE (01 TO 09)
+       CHAPTER I: DESKTOP 100VH PINNED STAGE + MOBILE SERVICES3 CARDS (01 - 03)
        ========================================================= -->
+	   
+ 	   
+	   
+	 
+	   
+	   
+  <section class="container pt-2 pt-md-3 px-md-4 px-sm-0 chapter-section-spacer gsap-chapter-stage" data-default-img="build121.png">
+   
+   <div class="chapter-header  pb-4 ">
+      <span class="chapter-kicker trigger1 ">Chapter I &mdash; Spatial &amp; Architectural Environments</span>
+      <h2 class="chapter-title   trigger1">Living, Retail &amp; Workplace <br>Architecture</h2>
+    </div>
+   
+   
+   
 
-  <!-- SERVICE 01 (Image Left, Sticky Text Right) -->
-  <div id="service-01" class="container my-3 pt-5 px-4 px-sm-0">
-    <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-5 pb-5 opacity-fade-block">
-      
-      <!-- Image Column -->
-      <div class="col-lg-7 col-md-7 mb-3 mb-md-0">
-        <div class="gsap-reveal-box">
-          <img src="build121.png" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Residential Interior Architecture">
+    <!-- DESKTOP VIEW (100VH PINNED IMAGE + SCROLLING TEXT 01 - 03) -->
+    <div class="d-none d-md-block pt-4">
+      <div class="row align-items-start g-4 g-lg-5 gsap-chapter-pin-zone">
+        <!-- Left: 100vh Pinned Image -->
+        <div class="col-lg-7 col-md-7 mb-3 mb-md-0">
+          <div class="gsap-chapter-pin-box">
+            <div class="chapter-pin-frame">
+              <img src="build121.png" class="gsap-chapter-stage-img" alt="Residential Interior Architecture">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Scrolling Services 01 - 03 -->
+        <div class="col-lg-5 col-md-5">
+          <!-- SERVICE 01 -->
+          <div id="service-01" class="chapter-service-beat gsap-chapter-beat is-active-beat" data-img="build121.png" data-alt="Residential Interior Architecture">
+            <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">01 Residential</span>
+            <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Residential Interior Architecture</h3>
+           
+            <p class="text-muted leading-relaxed mb-4 trigger1">
+              We begin by listening deeply—to your must-haves, your always-wanteds, and the quiet details of how you actually live. This comprehensive, white-glove experience covers every layer from foundation to finish: strategic spatial zoning, custom furniture, and nuanced magazine-ready styling.
+            </p>
+            <ul class="service-highlights trigger1">
+              <li><span class="hl-code">01.1</span><span>Spatial Zoning &amp; Household Flow</span></li>
+              <li><span class="hl-code">01.2</span><span>Bespoke Furniture &amp; Joinery Schedule</span></li>
+              <li><span class="hl-code">01.3</span><span>White-Glove Turnkey Styling</span></li>
+            </ul>
+            <div>
+              <a href="contact.html?service=01-residential" class="custom-btn trigger1">Inquire Service</a>
+            </div>
+          </div>
+
+          <!-- SERVICE 02 -->
+          <div id="service-02" class="chapter-service-beat gsap-chapter-beat" data-img="build120.png" data-alt="Commercial Interior Spaces">
+            <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">02 Commercial</span>
+            <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Commercial Interior <br>Spaces</h3>
+           
+            <p class="text-muted leading-relaxed mb-4 trigger1">
+              We treat commercial architecture as a physical manifestation of brand identity. Every circulation path, touchpoint, and focal material is engineered to foster engagement, customer loyalty, and long-lasting commercial memorability.
+            </p>
+            <ul class="service-highlights trigger1">
+              <li><span class="hl-code">02.1</span><span>Flagship Retail &amp; Hospitality Spatial Identity</span></li>
+              <li><span class="hl-code">02.2</span><span>High-Traffic Sightlines &amp; Dwell Zones</span></li>
+              <li><span class="hl-code">02.3</span><span>Heavy-Duty Architectural Finishes</span></li>
+            </ul>
+            <div>
+              <a href="contact.html?service=02-commercial" class="custom-btn trigger1">Inquire Service</a>
+            </div>
+          </div>
+
+          <!-- SERVICE 03 -->
+          <div id="service-03" class="chapter-service-beat gsap-chapter-beat" data-img="build128.png" data-alt="Corporate Interior Workspaces">
+            <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">03 Corporate</span>
+            <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Corporate Interior Workspaces</h3>
+            
+            <p class="text-muted leading-relaxed mb-4 trigger1">
+              We design dynamic headquarters that seamlessly integrate executive boardrooms, agile open-plan collaboration zones, and advanced acoustic treatments to elevate employee wellness and corporate culture.
+            </p>
+            <ul class="service-highlights trigger1">
+              <li><span class="hl-code">03.1</span><span>Acoustic Zoning &amp; Focus Suites</span></li>
+              <li><span class="hl-code">03.2</span><span>Executive Boardroom &amp; Reception Architecture</span></li>
+              <li><span class="hl-code">03.3</span><span>Hybrid Collaboration &amp; Lounge Planning</span></li>
+            </ul>
+            <div>
+              <a href="contact.html?service=03-corporate" class="custom-btn trigger1">Inquire Service</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE VIEW (IMAGE ABOVE TEXT FOR EACH SERVICE 01 - 03, MATCHING SERVICES3.HTML) -->
+  <div class="d-md-none">
+      <!-- MOBILE SERVICE 01 -->
+      <div >
+        <div  id="service-01" class="row align-items-start justify-content-center g-0  mb-5 pb-4 opacity-fade-block">
+          <div class="col-12 mb-3">
+            <div class="gsap-reveal-box">
+              <img src="build121.png" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Residential Interior Architecture">
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="project-sticky-inner pt-3 px-2">
+              <span class="text-uppercase text-white trigger1 fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">01 Residential</span>
+              <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Residential Interior Architecture</h3>
+              
+              <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
+                We begin by listening deeply—to your must-haves, your always-wanteds, and the quiet details of how you actually live. This comprehensive, white-glove experience covers every layer from foundation to finish: strategic spatial zoning, custom furniture and nuanced magazine-ready styling.
+              </p>
+              <ul class="service-highlights trigger1">
+              <li><span class="hl-code">01.1</span><span>Spatial Zoning &amp; Household Flow</span></li>
+              <li><span class="hl-code">01.2</span><span>Bespoke Furniture &amp; Joinery Schedule</span></li>
+              <li><span class="hl-code">01.3</span><span>White-Glove Turnkey Styling</span></li>
+            </ul>
+              <div>
+                <a href="contact.html?service=01-residential" class="custom-btn trigger1">Inquire Service</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Sticky Text Column -->
-      <div class="col-lg-5 col-md-5">
-        <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
-          <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">01 Residential</span>
-          <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Residential Interior Architecture</h3>
-          <p class="text-muted leading-relaxed fst-italic fs-5 mb-3 trigger1">
-            "Our residential design service is built on the belief that uncovering your personal narrative is part of the process."
-          </p>
-          <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
-            We begin by listening deeply—to your must-haves, your always-wanteds, and the quiet details of how you actually live. This comprehensive, white-glove experience covers every layer from foundation to finish: strategic spatial zoning, custom furniture and nuanced magazine-ready styling.
-          </p>
+      <hr class=" gone border-1 opacity-25 my-2">
+
+      <!-- MOBILE SERVICE 02 -->
+      <div  id="service-02" class="my-3 pt-4">
+        <div class="row align-items-start justify-content-center g-0  mb-5 pb-4 opacity-fade-block">
+          <div class="col-12 mb-3 ">
+            <div class="gsap-reveal-box">
+              <img src="build120.png" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Commercial Interior Spaces">
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="project-sticky-inner pt-3 px-2">
+              <span class="text-uppercase text-white trigger1 fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">02 Commercial</span>
+              <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Commercial Interior Spaces</h3>
+              
+              <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
+                We treat commercial architecture as a physical manifestation of brand identity. Every circulation path, touchpoint, and focal material is engineered to foster engagement, customer loyalty, and long-lasting commercial memorability.
+              </p>
+              <ul class="service-highlights trigger1">
+              <li><span class="hl-code">02.1</span><span>Flagship Retail &amp; Hospitality Spatial Identity</span></li>
+              <li><span class="hl-code">02.2</span><span>High-Traffic Sightlines &amp; Dwell Zones</span></li>
+              <li><span class="hl-code">02.3</span><span>Heavy-Duty Architectural Finishes</span></li>
+            </ul>
+              <div>
+                <a href="contact.html?service=02-commercial" class="custom-btn trigger1">Inquire Service</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="gone border-1 opacity-25 my-2">
+
+      <!-- MOBILE SERVICE 03 -->
+      <div id="service-03" class="my-3 pt-4">
+        <div class="row align-items-start justify-content-center g-0 mb-4 pb-3 opacity-fade-block">
+          <div class="col-12 mb-3">
+            <div class="gsap-reveal-box">
+              <img src="build128.png" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Corporate Interior Workspaces">
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="project-sticky-inner pt-3 px-2">
+              <span class="text-uppercase text-white trigger1 fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">03 Corporate</span>
+              <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Corporate Interior Workspaces</h3>
+            
+              <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
+                We design dynamic headquarters that seamlessly integrate executive boardrooms, agile open-plan collaboration zones, and advanced acoustic treatments to elevate employee wellness and corporate culture.
+              </p>
+              <ul class="service-highlights trigger1">
+              <li><span class="hl-code">03.1</span><span>Acoustic Zoning &amp; Focus Suites</span></li>
+              <li><span class="hl-code">03.2</span><span>Executive Boardroom &amp; Reception Architecture</span></li>
+              <li><span class="hl-code">03.3</span><span>Hybrid Collaboration &amp; Lounge Planning</span></li>
+            </ul>
+              <div>
+                <a href="contact.html?service=03-corporate" class="custom-btn trigger1">Inquire Service</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARALLAX DIVIDER 1 (BUOYANT MASK + SCRUB) -->
+  <div class="container-fluid px-0 my-2 my-md-5 py-2">
+    <div class="parallax-section-3 parallax-divider-wrap d-flex align-items-center justify-content-center text-center text-white position-relative">
+      <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.28);"></div>
+      <div class="container-fluid position-relative px-1 py-4" style="z-index: 2;">
+        <span class="mask-line bg-transparent mb-3">
+          <span class="mask-line-inner bg-transparent gsap-divider-buoyant">
+            <span class="editorial-label text-white d-inline-block badge chapter-kicker trigger1">Architectural Flow</span>
+          </span>
+        </span>
+        <h2 class="text-white fw-light display-5 text-uppercase mb-0">
+          <span class="mask-line bg-transparent">
+            <span class="mask-line-inner bg-transparent gsap-divider-buoyant">Form following light and shadow</span>
+          </span>
+        </h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CHAPTER II: DESKTOP 100VH PINNED STAGE + MOBILE SERVICES3 CARDS (04 - 06)
+       ========================================================= -->
+  <section class="container px-4 px-sm-0 chapter-section-spacer gsap-chapter-stage" data-default-img="build129.png">
+    <div class="chapter-header pb-4">
+      <span class="chapter-kicker trigger1">Chapter II &mdash; Bespoke Rooms &amp; Millwork</span>
+      <h2 class="chapter-title trigger1">Culinary, Private Suites <br>&amp; Joinery</h2>
+    </div>
+
+    <!-- DESKTOP VIEW (TEXT LEFT + 100VH PINNED IMAGE RIGHT 04 - 06) -->
+    <div class="d-none d-md-block pt-4">
+      <div class="row align-items-start g-4 g-lg-5 gsap-chapter-pin-zone">
+        <!-- Left: Scrolling Services 04 - 06 -->
+        <div class="col-lg-5 col-md-5 order-2 order-md-1">
+          <!-- SERVICE 04 -->
+          <div id="service-04" class="chapter-service-beat gsap-chapter-beat is-active-beat" data-img="build129.png" data-alt="Custom Kitchen Architecture">
+            <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">04 Kitchen</span>
+            <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Custom Kitchen Architecture</h3>
+           
+            <p class="text-muted leading-relaxed mb-4 trigger1">
+              We specialize in designing culinary environments energized by rigorous operational planning. From monolithic stone islands and concealed prep pantries to bespoke cabinetry profiles, we create spaces that invite connection.
+            </p>
+            <ul class="service-highlights trigger1">
+              <li><span class="hl-code">04.1</span><span>Work-Triangle &amp; Scullery Ergonomics</span></li>
+              <li><span class="hl-code">04.2</span><span>Monolithic Stone Islands &amp; Edge Profiles</span></li>
+              <li><span class="hl-code">04.3</span><span>Integrated Appliance &amp; Hardware Detailing</span></li>
+            </ul>
+            <div>
+              <a href="contact.html?service=04-kitchen" class="custom-btn trigger1">Inquire Service</a>
+            </div>
+          </div>
+
+          <!-- SERVICE 05 -->
+          <div id="service-05" class="chapter-service-beat gsap-chapter-beat" data-img="build41.jpg" data-alt="Master Suite Sanctuaries">
+            <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">05 Suites</span>
+            <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Master Suite Sanctuaries</h3>
+            
+            <p class="text-muted leading-relaxed mb-4 trigger1">
+              We focus on the delicate interplay of acoustic soft furnishings, custom upholstered wall paneling, and indirect illumination to curate an environment engineered around your evening relaxation rituals.
+            </p>
+            <ul class="service-highlights trigger1">
+              <li><span class="hl-code">05.1</span><span>Upholstered Headboards &amp; Wall Panels</span></li>
+              <li><span class="hl-code">05.2</span><span>Bespoke Dressing Room &amp; Wardrobe Layouts</span></li>
+              <li><span class="hl-code">05.3</span><span>Blackout Drapery &amp; Bedside Lighting Scenes</span></li>
+            </ul>
+            <div>
+              <a href="contact.html?service=05-suites" class="custom-btn trigger1">Inquire Service</a>
+            </div>
+          </div>
+
+          <!-- SERVICE 06 -->
+          <div id="service-06" class="chapter-service-beat gsap-chapter-beat" data-img="build101.png" data-alt="Architectural Millwork & Joinery">
+            <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">06 Joinery</span>
+            <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Architectural Millwork &amp; Joinery</h3>
+           
+            <p class="text-muted leading-relaxed mb-4 trigger1">
+              Partnering with master cabinetmakers, we produce fluted wall paneling, library shelving systems, and hidden storage portals that inject tactile warmth and organic character.
+            </p>
+            <ul class="service-highlights trigger1">
+              <li><span class="hl-code">06.1</span><span>Shop Drawings &amp; Timber Grain Matching</span></li>
+              <li><span class="hl-code">06.2</span><span>Concealed Doors, Libraries &amp; Credenzas</span></li>
+              <li><span class="hl-code">06.3</span><span>Shadow-Gap &amp; Mitred Corner Detailing</span></li>
+            </ul>
+            <div>
+              <a href="contact.html?service=06-joinery" class="custom-btn trigger1">Inquire Service</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 100vh Pinned Image -->
+        <div class="col-lg-7 col-md-7 order-1 order-md-2 mb-3 mb-md-0">
+          <div class="gsap-chapter-pin-box">
+            <div class="chapter-pin-frame">
+              <img src="build129.png" class="gsap-chapter-stage-img" alt="Custom Kitchen Architecture">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE VIEW (IMAGE ABOVE TEXT FOR EACH SERVICE 04 - 06, MATCHING SERVICES3.HTML) -->
+    <div class="d-md-none">
+      <!-- MOBILE SERVICE 04 -->
+      <div id="service-04" class="my-3 pt-3">
+        <div class="row align-items-start justify-content-center g-0 mb-5 pb-4 opacity-fade-block">
+          <div class="col-12 mb-3">
+            <div class="gsap-reveal-box">
+              <img src="build129.png" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Custom Kitchen Architecture">
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="project-sticky-inner pt-3 px-2">
+              <span class="text-uppercase text-white trigger1 fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">04 Kitchen</span>
+              <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Custom Kitchen Architecture</h3>
+             
+              <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
+                We specialize in designing culinary environments energized by rigorous operational planning. From monolithic stone islands and concealed prep pantries to bespoke cabinetry profiles, we create spaces that invite connection.
+              </p>
+              <ul class="service-highlights trigger1">
+              <li><span class="hl-code">04.1</span><span>Work-Triangle &amp; Scullery Ergonomics</span></li>
+              <li><span class="hl-code">04.2</span><span>Monolithic Stone Islands &amp; Edge Profiles</span></li>
+              <li><span class="hl-code">04.3</span><span>Integrated Appliance &amp; Hardware Detailing</span></li>
+            </ul>
+              <div>
+                <a href="contact.html?service=04-kitchen" class="custom-btn trigger1">Inquire Service</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="gone border-1 opacity-25 my-2">
+
+      <!-- MOBILE SERVICE 05 -->
+      <div id="service-05" class="my-3 pt-4">
+        <div class="row align-items-start justify-content-center g-0 mb-5 pb-4 opacity-fade-block">
+          <div class="col-12 mb-3">
+            <div class="gsap-reveal-box">
+              <img src="build41.jpg" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Master Suite Sanctuaries">
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="project-sticky-inner pt-3 px-2">
+              <span class="text-uppercase text-white trigger1 fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">05 Suites</span>
+              <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Master Suite Sanctuaries</h3>
+           
+              <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
+                We focus on the delicate interplay of acoustic soft furnishings, custom upholstered wall paneling, and indirect illumination to curate an environment engineered around your evening relaxation rituals.
+              </p>
+              <ul class="service-highlights trigger1">
+              <li><span class="hl-code">05.1</span><span>Upholstered Headboards &amp; Wall Panels</span></li>
+              <li><span class="hl-code">05.2</span><span>Bespoke Dressing Room &amp; Wardrobe Layouts</span></li>
+              <li><span class="hl-code">05.3</span><span>Blackout Drapery &amp; Bedside Lighting Scenes</span></li>
+            </ul>
+              <div>
+                <a href="contact.html?service=05-suites" class="custom-btn trigger1">Inquire Service</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="gone border-1 opacity-25 my-2">
+
+      <!-- MOBILE SERVICE 06 -->
+      <div id="service-06" class="my-3 pt-4">
+        <div class="row align-items-start justify-content-center g-0 mb-4 pb-3 opacity-fade-block">
+          <div class="col-12 mb-3">
+            <div class="gsap-reveal-box">
+              <img src="build101.png" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Architectural Millwork & Joinery">
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="project-sticky-inner pt-3 px-2">
+              <span class="text-uppercase text-white trigger1 fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">06 Joinery</span>
+              <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Architectural Millwork &amp; Joinery</h3>
+             
+              <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
+                Partnering with master cabinetmakers, we produce fluted wall paneling, library shelving systems, and hidden storage portals that inject tactile warmth and organic character.
+              </p>
+              <ul class="service-highlights trigger1">
+              <li><span class="hl-code">06.1</span><span>Shop Drawings &amp; Timber Grain Matching</span></li>
+              <li><span class="hl-code">06.2</span><span>Concealed Doors, Libraries &amp; Credenzas</span></li>
+              <li><span class="hl-code">06.3</span><span>Shadow-Gap &amp; Mitred Corner Detailing</span></li>
+            </ul>
+              <div>
+                <a href="contact.html?service=06-joinery" class="custom-btn trigger1">Inquire Service</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARALLAX DIVIDER 2 (BUOYANT MASK + SCRUB) -->
+  <div class="container-fluid px-0 my-3 my-md-5 py-3">
+    <div class="parallax-section-4 parallax-divider-wrap d-flex align-items-center justify-content-center text-center text-white position-relative">
+      <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.28);"></div>
+      <div class="container-fluid position-relative px-1 py-4" style="z-index: 2;">
+        <span class="mask-line bg-transparent mb-3">
+          <span class="mask-line-inner bg-transparent gsap-divider-buoyant">
+            <span class="editorial-label text-white d-inline-block trigger1">Sanctuary of Calm</span>
+          </span>
+        </span>
+        <h2 class="text-white fw-light display-5 text-uppercase  mb-0">
+          <span class="mask-line bg-transparent">
+            <span class="mask-line-inner bg-transparent gsap-divider-buoyant  ">Refined proportions for modern living</span>
+          </span>
+        </h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CHAPTER III: DESKTOP 100VH PINNED STAGE + MOBILE SERVICES3 CARDS (07 - 09)
+       ========================================================= -->
+  <section class="container  px-4 px-sm-0 chapter-section-spacer gsap-chapter-stage" data-default-img="build62.jpg">
+    <div class="chapter-header pb-4">
+      <span class="chapter-kicker">Chapter III &mdash; Atmosphere, Wellness &amp; Materiality</span>
+      <h2 class="chapter-title">Light, Sanctuary &amp; Surface <br>Craft</h2>
+    </div>
+
+    <!-- DESKTOP VIEW (100VH PINNED IMAGE + SCROLLING TEXT 07 - 09) -->
+    <div class="d-none d-md-block pt-4">
+      <div class="row align-items-start g-4 g-lg-5 gsap-chapter-pin-zone">
+        <!-- Left: 100vh Pinned Image -->
+        <div class="col-lg-7 col-md-7 mb-3 mb-md-0">
+          <div class="gsap-chapter-pin-box">
+            <div class="chapter-pin-frame">
+              <img src="build62.jpg" class="gsap-chapter-stage-img" alt="Atmospheric Lighting Design">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Scrolling Services 07 - 09 -->
+        <div class="col-lg-5 col-md-5">
+          <!-- SERVICE 07 -->
+          <div id="service-07" class="chapter-service-beat gsap-chapter-beat is-active-beat" data-img="build62.jpg" data-alt="Atmospheric Lighting Design">
+            <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">07 Lighting</span>
+            <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Atmospheric Lighting Design</h3>
           
-		 <ul class="list-unstyled text-muted small mb-4 trigger1">
-            <li class="mb-2"><strong class="text-dark" >01.</strong> &nbsp; Brand Ethos Integration</li>
-            <li class="mb-2"><strong class="text-dark">02.</strong> &nbsp; High-Traffic Circulation Flow</li>
-            <li class="mb-2"><strong class="text-dark">03.</strong> &nbsp; Retail &amp; Hospitality Experience</li>
-          </ul>
-          <div>
-            <a href="contact.html" class="custom-btn trigger1">Inquire Service</a>
+            <p class="text-muted leading-relaxed mb-4 trigger1">
+              We curate layered illumination strategies that accentuate raw stone textures, manipulate room volume, and establish seamless emotional transitions from bright day to intimate night.
+            </p>
+            <ul class="service-highlights trigger1">
+              <li><span class="hl-code">07.1</span><span>Reflected Ceiling Plans &amp; Grazing Angles</span></li>
+              <li><span class="hl-code">07.2</span><span>Warm Dimming &amp; Day-to-Night Scenes</span></li>
+              <li><span class="hl-code">07.3</span><span>Sculptural Pendants &amp; Concealed Covings</span></li>
+            </ul>
+            <div>
+              <a href="contact.html?service=07-lighting" class="custom-btn trigger1">Inquire Service</a>
+            </div>
           </div>
-                </div>
-      </div>
 
-    </div>
-  </div>
-
-  <hr class="gone border-1 opacity-25 my-2">
-
-  <!-- SERVICE 02 (Sticky Text Left, Image Right) -->
-  <div id="service-02" class="container my-3 pt-5 px-4 px-sm-0">
-    <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-5 pb-5 opacity-fade-block">
-      
-      <!-- Sticky Text Column -->
-      <div class="col-lg-5 col-md-5 order-2 order-md-1">
-        <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
-          <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">02 Commercial</span>
-          <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Commercial Interior Spaces</h3>
-          <p class="text-muted leading-relaxed fst-italic  mb-3 fs-5 trigger1">
-            "Commercial environments must balance high-traffic operational demands with striking brand storytelling."
-          </p>
-          <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
-            We treat commercial architecture as a physical manifestation of brand identity. Every circulation path, touchpoint, and focal material is engineered to foster engagement, customer loyalty, and long-lasting commercial memorability.
-          </p>
-          <ul class="list-unstyled text-muted small mb-4 trigger1">
-            <li class="mb-2"><strong class="text-dark" >01.</strong> &nbsp; Brand Ethos Integration</li>
-            <li class="mb-2"><strong class="text-dark">02.</strong> &nbsp; High-Traffic Circulation Flow</li>
-            <li class="mb-2"><strong class="text-dark">03.</strong> &nbsp; Retail &amp; Hospitality Experience</li>
-          </ul>
-          <div>
-            <a href="contact.html" class="custom-btn trigger1">Inquire Service</a>
+          <!-- SERVICE 08 -->
+          <div id="service-08" class="chapter-service-beat gsap-chapter-beat" data-img="build54.jpg" data-alt="Spa & Bath Architecture">
+            <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">08 Spa &amp; Bath</span>
+            <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Spa &amp; Bath Architecture</h3>
+            
+            <p class="text-muted leading-relaxed mb-4 trigger1">
+              We design home sanctuaries utilizing tactile natural travertine, micro-cement finishes, and monolithic stone soaking tubs paired with therapeutic steam enclosures.
+            </p>
+            <ul class="service-highlights trigger1">
+              <li><span class="hl-code">08.1</span><span>Carved Stone Basins &amp; Wet-Room Waterproofing</span></li>
+              <li><span class="hl-code">08.2</span><span>Steam Enclosures &amp; Thermal Contrast Zones</span></li>
+              <li><span class="hl-code">08.3</span><span>Slip-Resistant Stone &amp; Brass Tapware</span></li>
+            </ul>
+            <div>
+              <a href="contact.html?service=08-wellness" class="custom-btn trigger1">Inquire Service</a>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Image Column -->
-      <div class="col-lg-7 col-md-7 order-1 order-md-2 mb-3 mb-md-0">
-        <div class="gsap-reveal-box">
-          <img src="build120.png" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Commercial Interior Spaces">
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <hr class="gone border-1 opacity-25 my-2 ">
-
-  <!-- SERVICE 03 (Image Left, Sticky Text Right) -->
-  <div id="service-03" class="container my-3 pt-5 px-4 px-sm-0">
-    <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-5 pb-5 opacity-fade-block">
-      
-      <!-- Image Column -->
-      <div class="col-lg-7 col-md-7 mb-3 mb-md-0">
-        <div class="gsap-reveal-box">
-          <img src="build128.png" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Corporate Interior Workspaces">
-        </div>
-      </div>
-
-      <!-- Sticky Text Column -->
-      <div class="col-lg-5 col-md-5">
-        <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
-          <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">03 Corporate</span>
-           <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Corporate Interior Workspaces</h3>
-          <p class="text-muted leading-relaxed fst-italic fs-5 mb-3 trigger1">
-            "Modern corporate environments must inspire focus, collaboration, and executive prestige."
-          </p>
-          <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
-            We design dynamic headquarters that seamlessly integrate executive boardrooms, agile open-plan collaboration zones, and advanced acoustic treatments to elevate employee wellness and corporate culture.
-          </p>
-           <ul class="list-unstyled text-muted small mb-4 trigger1">
-            <li class="mb-2"><strong class="text-dark" >01.</strong> &nbsp; Brand Ethos Integration</li>
-            <li class="mb-2"><strong class="text-dark">02.</strong> &nbsp; High-Traffic Circulation Flow</li>
-            <li class="mb-2"><strong class="text-dark">03.</strong> &nbsp; Retail &amp; Hospitality Experience</li>
-          </ul>
-          <div>
-            <a href="contact.html" class="custom-btn trigger1">Inquire Service</a>
-          </div>
+          <!-- SERVICE 09 -->
+          <div id="service-09" class="chapter-service-beat gsap-chapter-beat" data-img="build103.png" data-alt="Material & Texture Curation">
+            <span class="text-uppercase text-white trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">09 Materials</span>
+            <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Material &amp; Texture <br>Curation</h3>
           
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- PARALLAX DIVIDER 1 -->
-  <div class="container-fluid px-0 my-5">
-    <div class="parallax-section-3 d-flex align-items-center justify-content-center text-center text-white position-relative">
-      <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.25);"></div>
-      <div class="container-fluid position-relative px-1 py-4" style="z-index:2;">
-        <span class="editorial-label text-white d-block mb-3 badge trigger1">Architectural Flow</span>
-        <h2 class="text-white fw-light display-6 font-serif trigger1">Form following light and shadow</h2>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICE 04 (Sticky Text Left, Image Right) -->
-  <div id="service-04" class="container my-3 pt-5 px-4 px-sm-0">
-    <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-5 pb-5 opacity-fade-block">
-      
-      <!-- Sticky Text Column -->
-      <div class="col-lg-5 col-md-5 order-2 order-md-1">
-        <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
-          <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">04 Kitchen</span>
-          <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Custom Kitchen Architecture</h3>
-          <p class="text-muted leading-relaxed fst-italic fs-5 mb-3 trigger1">
-            "The kitchen is the absolute heart of the home—where professional functionality meets gathering."
-          </p>
-          <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
-            We specialize in designing culinary environments energized by rigorous operational planning. From monolithic stone islands and concealed prep pantries to bespoke cabinetry profiles, we create spaces that invite connection.
-          </p>
-          <ul class="list-unstyled text-muted small mb-4 trigger1">
-            <li class="mb-2"><strong class="text-dark" >01.</strong> &nbsp; Brand Ethos Integration</li>
-            <li class="mb-2"><strong class="text-dark">02.</strong> &nbsp; High-Traffic Circulation Flow</li>
-            <li class="mb-2"><strong class="text-dark">03.</strong> &nbsp; Retail &amp; Hospitality Experience</li>
-          </ul>
-          <div>
-            <a href="contact.html" class="custom-btn trigger1">Inquire Service</a>
+            <p class="text-muted leading-relaxed mb-4 trigger1">
+              Through meticulous material sourcing—from Venetian lime-wash plasters and raw linens to patinated bronze and hand-knotted wool rugs—we curate enduring tactile palettes.
+            </p>
+            <ul class="service-highlights trigger1">
+              <li><span class="hl-code">09.1</span><span>Lime Plasters, Micro-Cement &amp; Natural Stone</span></li>
+              <li><span class="hl-code">09.2</span><span>Raw Linens, Wool Rugs &amp; Patinated Metals</span></li>
+              <li><span class="hl-code">09.3</span><span>Physical Sample Boards &amp; Daylight Testing</span></li>
+            </ul>
+            <div>
+              <a href="contact.html?service=09-materials" class="custom-btn trigger1">Inquire Service</a>
+            </div>
           </div>
-          
         </div>
       </div>
-
-      <!-- Image Column -->
-      <div class="col-lg-7 col-md-7 order-1 order-md-2 mb-3 mb-md-0">
-        <div class="gsap-reveal-box">
-          <img src="build129.png" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Custom Kitchen Architecture">
-        </div>
-      </div>
-
     </div>
-  </div>
 
-  <hr class="gone border-1 opacity-25 my-2">
-
-  <!-- SERVICE 05 (Image Left, Sticky Text Right) -->
-  <div id="service-05" class="container my-3 pt-5 px-4 px-sm-0">
-    <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-5 pb-5 opacity-fade-block">
-      
-      <!-- Image Column -->
-      <div class="col-lg-7 col-md-7 mb-3 mb-md-0">
-        <div class="gsap-reveal-box">
-          <img src="build41.jpg" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Master Suite Sanctuaries">
-        </div>
-      </div>
-
-      <!-- Sticky Text Column -->
-      <div class="col-lg-5 col-md-5">
-        <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
-          <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">05 Suites</span>
-          <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Master Suite Sanctuaries</h3>
-          <p class="text-muted leading-relaxed fst-italic fs-5 mb-3 trigger1">
-            "Private bedroom quarters designed as true restorative retreats for absolute personal peace."
-          </p>
-          <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
-            We focus on the delicate interplay of acoustic soft furnishings, custom upholstered wall paneling, and indirect illumination to curate an environment engineered around your evening relaxation rituals.
-          </p>
-          <ul class="list-unstyled text-muted small mb-4 trigger1">
-            <li class="mb-2"><strong class="text-dark" >01.</strong> &nbsp; Brand Ethos Integration</li>
-            <li class="mb-2"><strong class="text-dark">02.</strong> &nbsp; High-Traffic Circulation Flow</li>
-            <li class="mb-2"><strong class="text-dark">03.</strong> &nbsp; Retail &amp; Hospitality Experience</li>
-          </ul>
-          <div>
-            <a href="contact.html" class="custom-btn trigger1">Inquire Service</a>
+    <!-- MOBILE VIEW (IMAGE ABOVE TEXT FOR EACH SERVICE 07 - 09, MATCHING SERVICES3.HTML) -->
+    <div class="d-md-none">
+      <!-- MOBILE SERVICE 07 -->
+      <div id="service-07" class="my-3 pt-3">
+        <div class="row align-items-start justify-content-center g-0 mb-5 pb-4 opacity-fade-block">
+          <div class="col-12 mb-3">
+            <div class="gsap-reveal-box">
+              <img src="build62.jpg" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Atmospheric Lighting Design">
+            </div>
           </div>
-         
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <hr class="gone border-1 opacity-25 my-2">
-
-  <!-- SERVICE 06 (Sticky Text Left, Image Right) -->
-  <div id="service-06" class="container my-3 pt-5 px-4 px-sm-0">
-    <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-5 pb-5 opacity-fade-block">
-      
-      <!-- Sticky Text Column -->
-      <div class="col-lg-5 col-md-5 order-2 order-md-1">
-        <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
-         <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">06 Joinery</span>
-          <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Architectural Millwork &amp; Joinery</h3>
-          <p class="text-muted leading-relaxed fst-italic fs-5 mb-3 trigger1">
-            "Handcrafted architectural woodwork bridging structural engineering and bespoke furniture design."
-          </p>
-          <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
-            Partnering with master cabinetmakers, we produce fluted wall paneling, library shelving systems, and hidden storage portals that inject tactile warmth and organic character.
-          </p>
-           <ul class="list-unstyled text-muted small mb-4 trigger1">
-            <li class="mb-2"><strong class="text-dark" >01.</strong> &nbsp; Brand Ethos Integration</li>
-            <li class="mb-2"><strong class="text-dark">02.</strong> &nbsp; High-Traffic Circulation Flow</li>
-            <li class="mb-2"><strong class="text-dark">03.</strong> &nbsp; Retail &amp; Hospitality Experience</li>
-          </ul>
-          <div>
-            <a href="contact.html" class="custom-btn trigger1">Inquire Service</a>
+          <div class="col-12">
+            <div class="project-sticky-inner pt-3 px-2">
+              <span class="text-uppercase text-white trigger1 fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">07 Lighting</span>
+              <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Atmospheric Lighting Design</h3>
+            
+              <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
+                We curate layered illumination strategies that accentuate raw stone textures, manipulate room volume, and establish seamless emotional transitions from bright day to intimate night.
+              </p>
+              <ul class="service-highlights trigger1">
+              <li><span class="hl-code">07.1</span><span>Reflected Ceiling Plans &amp; Grazing Angles</span></li>
+              <li><span class="hl-code">07.2</span><span>Warm Dimming &amp; Day-to-Night Scenes</span></li>
+              <li><span class="hl-code">07.3</span><span>Sculptural Pendants &amp; Concealed Covings</span></li>
+            </ul>
+              <div>
+                <a href="contact.html?service=07-lighting" class="custom-btn trigger1">Inquire Service</a>
+              </div>
+            </div>
           </div>
-      
         </div>
       </div>
 
-      <!-- Image Column -->
-      <div class="col-lg-7 col-md-7 order-1 order-md-2 mb-3 mb-md-0">
-        <div class="gsap-reveal-box">
-          <img src="build101.png" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Architectural Millwork & Joinery">
-        </div>
-      </div>
+      <hr class="gone border-1 opacity-25 my-2">
 
-    </div>
-  </div>
-
-  <!-- PARALLAX DIVIDER 2 -->
-  <div class="container-fluid px-0 my-5">
-    <div class="parallax-section-4 d-flex align-items-center justify-content-center text-center text-white position-relative">
-      <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.25);"></div>
-      <div class="container-fluid position-relative px-1 py-4" style="z-index:2;">
-        <span class="editorial-label text-white d-block mb-3 badge trigger1">Sanctuary of Calm</span>
-        <h2 class="text-white fw-light display-6 font-serif trigger1">Refined proportions for modern living</h2>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICE 07 (Image Left, Sticky Text Right) -->
-  <div id="service-07" class="container my-3 pt-5 px-4 px-sm-0">
-    <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-5 pb-5 opacity-fade-block">
-      
-      <!-- Image Column -->
-      <div class="col-lg-7 col-md-7 mb-3 mb-md-0">
-        <div class="gsap-reveal-box">
-          <img src="build62.jpg" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Atmospheric Lighting Design">
-        </div>
-      </div>
-
-      <!-- Sticky Text Column -->
-      <div class="col-lg-5 col-md-5">
-        <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
-        <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">07 Lighting</span>
-          <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Atmospheric Lighting Design</h3>
-          <p class="text-muted leading-relaxed fst-italic fs-5 mb-3 trigger1">
-            "Lighting is the invisible brushstroke that defines how architecture and materials are experienced."
-          </p>
-          <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
-            We curate layered illumination strategies that accentuate raw stone textures, manipulate room volume, and establish seamless emotional transitions from bright day to intimate night.
-          </p>
-           <ul class="list-unstyled text-muted small mb-4 trigger1">
-            <li class="mb-2"><strong class="text-dark" >01.</strong> &nbsp; Brand Ethos Integration</li>
-            <li class="mb-2"><strong class="text-dark">02.</strong> &nbsp; High-Traffic Circulation Flow</li>
-            <li class="mb-2"><strong class="text-dark">03.</strong> &nbsp; Retail &amp; Hospitality Experience</li>
-          </ul>
-          <div>
-            <a href="contact.html" class="custom-btn trigger1">Inquire Service</a>
+      <!-- MOBILE SERVICE 08 -->
+      <div id="service-08" class="my-3 pt-4">
+        <div class="row align-items-start justify-content-center g-0 mb-5 pb-4 opacity-fade-block">
+          <div class="col-12 mb-3">
+            <div class="gsap-reveal-box">
+              <img src="build54.jpg" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Spa & Bath Architecture">
+            </div>
           </div>
-       
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <hr class="gone border-1 opacity-25 my-2">
-
-  <!-- SERVICE 08 (Sticky Text Left, Image Right) -->
-  <div id="service-08" class="container px-4 px-sm-0 my-3 pt-5">
-    <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-5 pb-5 opacity-fade-block">
-      
-      <!-- Sticky Text Column -->
-      <div class="col-lg-5 col-md-5 order-2 order-md-1">
-        <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
-          <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">08 Spa &amp; Bath</span>
-          <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Spa &amp; Bath Architecture</h3>
-          <p class="text-muted leading-relaxed fst-italic fs-5 mb-3 trigger1">
-            "Transforming everyday hygiene into an immersive, restorative wellness ritual."
-          </p>
-          <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
-            We design home sanctuaries utilizing tactile natural travertine, micro-cement finishes, and monolithic stone soaking tubs paired with therapeutic steam enclosures.
-          </p>
-           <ul class="list-unstyled text-muted small mb-4 trigger1">
-            <li class="mb-2"><strong class="text-dark" >01.</strong> &nbsp; Brand Ethos Integration</li>
-            <li class="mb-2"><strong class="text-dark">02.</strong> &nbsp; High-Traffic Circulation Flow</li>
-            <li class="mb-2"><strong class="text-dark">03.</strong> &nbsp; Retail &amp; Hospitality Experience</li>
-          </ul>
-          <div>
-            <a href="contact.html" class="custom-btn trigger1">Inquire Service</a>
+          <div class="col-12">
+            <div class="project-sticky-inner pt-3 px-2">
+              <span class="text-uppercase text-white trigger1 fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">08 Spa &amp; Bath</span>
+              <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Spa &amp; Bath Architecture</h3>
+             
+              <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
+                We design home sanctuaries utilizing tactile natural travertine, micro-cement finishes, and monolithic stone soaking tubs paired with therapeutic steam enclosures.
+              </p>
+              <ul class="service-highlights trigger1">
+              <li><span class="hl-code">08.1</span><span>Carved Stone Basins &amp; Wet-Room Waterproofing</span></li>
+              <li><span class="hl-code">08.2</span><span>Steam Enclosures &amp; Thermal Contrast Zones</span></li>
+              <li><span class="hl-code">08.3</span><span>Slip-Resistant Stone &amp; Brass Tapware</span></li>
+            </ul>
+              <div>
+                <a href="contact.html?service=08-wellness" class="custom-btn trigger1">Inquire Service</a>
+              </div>
+            </div>
           </div>
-        
         </div>
       </div>
 
-      <!-- Image Column -->
-      <div class="col-lg-7 col-md-7 order-1 order-md-2 mb-3 mb-md-0">
-        <div class="gsap-reveal-box">
-          <img src="build54.jpg" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Spa & Bath Architecture">
-        </div>
-      </div>
+      <hr class="gone border-1 opacity-25 my-2">
 
-    </div>
-  </div>
-
-  <hr class="gone border-1 opacity-25 my-2">
-
-  <!-- SERVICE 09 (Image Left, Sticky Text Right) -->
-  <div id="service-09" class="container my-3 px-4 px-sm-0  pt-5">
-    <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-5 pb-sm-5  opacity-fade-block">
-      
-      <!-- Image Column -->
-      <div class="col-lg-7 col-md-7 mb-3 mb-md-0">
-        <div class="gsap-reveal-box">
-          <img src="build103.png" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Material & Texture Curation">
-        </div>
-      </div>
-
-      <!-- Sticky Text Column -->
-      <div class="col-lg-5 col-md-5 ">
-        <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
-           <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">09 Materials</span>
-          <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Material &amp; Texture Curation</h3>
-          <p class="text-muted leading-relaxed fst-italic fs-5 mb-3 trigger1">
-            "The magic of a truly elevated interior lies in layering tactile, harmonious physical elements."
-          </p>
-          <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
-            Through meticulous material sourcing—from Venetian lime-wash plasters and raw linens to patinated bronze and hand-knotted wool rugs—we curate enduring tactile palettes.
-          </p>
-          <ul class="list-unstyled text-muted small mb-4 trigger1">
-            <li class="mb-2"><strong class="text-dark" >01.</strong> &nbsp; Brand Ethos Integration</li>
-            <li class="mb-2"><strong class="text-dark">02.</strong> &nbsp; High-Traffic Circulation Flow</li>
-            <li class="mb-2"><strong class="text-dark">03.</strong> &nbsp; Retail &amp; Hospitality Experience</li>
-          </ul>
-          <div>
-            <a href="contact.html" class="custom-btn trigger1">Inquire Service</a>
+      <!-- MOBILE SERVICE 09 -->
+      <div id="service-09" class="my-3 pt-4">
+        <div class="row align-items-start justify-content-center g-0 mb-4 pb-3 opacity-fade-block">
+          <div class="col-12 mb-3">
+            <div class="gsap-reveal-box">
+              <img src="build103.png" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="Material & Texture Curation">
+            </div>
           </div>
-         
+          <div class="col-12">
+            <div class="project-sticky-inner pt-3 px-2">
+              <span class="text-uppercase text-white trigger1 fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding: 4px 8px; background-color: #6a6a6a;">09 Materials</span>
+              <h3 class="fw-light text-dark text-uppercase mb-4 mt-4 trigger1">Material &amp; Texture Curation</h3>
+            
+              <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
+                Through meticulous material sourcing—from Venetian lime-wash plasters and raw linens to patinated bronze and hand-knotted wool rugs—we curate enduring tactile palettes.
+              </p>
+             <ul class="service-highlights trigger1">
+              <li><span class="hl-code">09.1</span><span>Lime Plasters, Micro-Cement &amp; Natural Stone</span></li>
+              <li><span class="hl-code">09.2</span><span>Raw Linens, Wool Rugs &amp; Patinated Metals</span></li>
+              <li><span class="hl-code">09.3</span><span>Physical Sample Boards &amp; Daylight Testing</span></li>
+            </ul>
+              <div>
+                <a href="contact.html?service=09-materials" class="custom-btn trigger1">Inquire Service</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
     </div>
-  </div>
+  </section>
 
 
 
-  <hr class="gone border-1 opacity-25 my-4  trigger1">
-
-
-
-  <!-- QUICK LINKS -->
+  <!-- QUICK LINKS 
   <div class="gone pv-1 trigger1">
     <div class="d-flex justify-content-center gap-3 flex-wrap py-2">
       <a href="#service-01" class="btn btn-outline-dark rounded-0 px-3 py-2 text-uppercase fs-8 tracking-wider">01 Residential</a>
@@ -965,72 +1292,61 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
       <a href="#service-08" class="btn btn-outline-dark rounded-0 px-3 py-2 text-uppercase fs-8 tracking-wider">08 Wellness</a>
       <a href="#service-09" class="btn btn-outline-dark rounded-0 px-3 py-2 text-uppercase fs-8 tracking-wider">09 Materials</a>
     </div>
-  </div>  
+  </div> --> 
 
   <hr class="gone border-1 opacity-25 my-4 trigger1">
-
- 
-
-
 
  <!-- =========================================================
      SECTION 5: THE SHAW INTERIORS PROCESS (MONOGRAPH STYLE)
      ========================================================= -->
-<div class="container px-4 px-sm-3 py-5 mb-5 mt-1 mt-sm-5" >
+<div class="container px-4 px-sm-3 py-2 py-sm-5 mb-5 mt-1 mt-sm-5">
   <div class="row opacity-fade-block">
     <div class="col-lg-3 mb-3 mb-lg-0">
       <div class="project-sticky-inner">
-        <span class="text-uppercase text-white  fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#5a5a5a; ">
-              10 / The process
-            </span>
-			<span class = " gone-lg"> <div  class = "mt-3 ." style="width: 97%; height: 1px; background-color: rgba(33, 37, 41, 0.50);"></div> </span>
+        <span class="text-uppercase text-white fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#5a5a5a;">
+          10 / The process
+        </span>
+        <span class="gone-lg"><div class="mt-3" style="width: 97%; height: 1px; background-color: rgba(33, 37, 41, 0.50);"></div></span>
       </div>
     </div>
 
     <div class="col-lg-9">
       <h3 class="text-uppercase mb-3 trigger1" style="font-weight: 300; font-size: 2.2rem; letter-spacing: 0.04em;">The Shaw Interiors Process</h3>
-      <p class=" mb-4 trigger1" style="font-weight: 300; font-size: 1.1rem; line-height: 1.85; max-width: 65ch;">
+      <p class="mb-4 trigger1" style="font-weight: 300; font-size: 1.1rem; line-height: 1.85; max-width: 65ch;">
         Every commission moves through a disciplined progression from architectural briefing to final spatial execution, ensuring clarity at every threshold.
       </p>
 
-      <div class="row g-4 pt-2 d-flex justify-content-between trigger1">
-        <div class="col-sm-4 px-3">
-          <div class="text-dark text-justify fw-light" style="font-size: 1.75rem; letter-spacing: 0.06em;">01</div>
-          <span class="d-block text-uppercase text-dark fw-semibold mt-1" style="font-size: 0.8rem; letter-spacing: 0.15em;">Discovery &amp; Zoning</span>
-          <p class="mt-2 mb-0" style="font-weight: 300; line-height: 1.75;">
-            Uncovering unique lifestyle narratives, spatial flow , and structural  parameters .
-          </p>
-		  <div class="divider-line-dk  mt-4 mb-2 "></div>
-        </div>
+     <div class="row g-4 pt-2 justify-content-center justify-content-sm-between text-center text-sm-start trigger1">
+  <div class="col-sm-4 px-3">
+    <div class="text-dark fw-light" style="font-size: 1.75rem; letter-spacing: 0.06em;">01</div>
+    <span class="d-block text-uppercase text-dark fw-semibold mt-1" style="font-size: 0.8rem; letter-spacing: 0.15em;">Discovery &amp; Zoning</span>
+    <p class="mt-2 mb-0 mx-auto mx-sm-0" style="font-weight: 300; line-height: 1.75; max-width: 34ch;">
+      Uncovering unique lifestyle narratives, spatial flow, and structural parameters.
+    </p>
+    <div class="divider-line-dk mt-4 mb-2 mx-auto mx-sm-0"></div>
+  </div>
 
-        <div class="col-sm-4 px-3">
-          <div class="text-dark text-justify fw-light" style="font-size: 1.75rem; letter-spacing: 0.06em;">02</div>
-          <span class="d-block text-uppercase text-dark fw-semibold mt-1" style="font-size: 0.8rem; letter-spacing: 0.15em;">Materialization</span>
-          <p class=" mt-2 mb-0" style="font-weight: 300; line-height: 1.75;">
-            Crafting custom joinery specifications and tactile material palettes. 
-          </p>
-		   <div class="divider-line-dk  mt-4 mb-2 "></div>
-        </div>
+  <div class="col-sm-4 px-3">
+    <div class="text-dark fw-light" style="font-size: 1.75rem; letter-spacing: 0.06em;">02</div>
+    <span class="d-block text-uppercase text-dark fw-semibold mt-1" style="font-size: 0.8rem; letter-spacing: 0.15em;">Materialization</span>
+    <p class="mt-2 mb-0 mx-auto mx-sm-0" style="font-weight: 300; line-height: 1.75; max-width: 34ch;">
+      Crafting custom joinery specifications and tactile material palettes.
+    </p>
+    <div class="divider-line-dk mt-4 mb-2 mx-auto mx-sm-0"></div>
+  </div>
 
-        <div class="col-sm-4 px-3">
-          <div class="text-dark text-justify fw-light" style="font-size: 1.75rem; letter-spacing: 0.06em;">03</div>
-          <span class="d-block text-uppercase text-dark fw-semibold mt-1" style="font-size: 0.8rem; letter-spacing: 0.15em;">Turnkey Installation</span>
-          <p class="mt-2 mb-0" style="font-weight: 300; line-height: 1.75;">
-            Managing full-scale site delivery, white-glove furniture installation, and interior styling.
-          </p>
-		   <div class="divider-line-dk  mt-4 mb-2 "></div>
-        </div>
-      </div>
+  <div class="col-sm-4 px-3">
+    <div class="text-dark fw-light" style="font-size: 1.75rem; letter-spacing: 0.06em;">03</div>
+    <span class="d-block text-uppercase text-dark fw-semibold mt-1" style="font-size: 0.8rem; letter-spacing: 0.15em;">Turnkey Installation</span>
+    <p class="mt-2 mb-0 mx-auto mx-sm-0" style="font-weight: 300; line-height: 1.75; max-width: 34ch;">
+      Managing full-scale site delivery, white-glove furniture installation, and interior styling.
+    </p>
+    <div class="divider-line-dk mt-4 mb-2 mx-auto mx-sm-0"></div>
+  </div>
+</div>
     </div>
   </div>
 </div>
-
-
-
-
-
-
-
 
   <!-- SECTION 4: EXTENDED FOOTER & INQUIRY FORM -->
   <div id="contact" class="overflow-hidden">
@@ -1158,7 +1474,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
   <script src="back to top.js"></script>
   <script src="desktop header peek.js"></script>
   
-  <!-- UNIFIED GSAP ANIMATIONS CONTROLLER (IMAGE REVEALS, STICKY NARRATIVES, TEXT STAGGERS, PAGE FADE) -->
+  <!-- UNIFIED GSAP ANIMATIONS CONTROLLER -->
   <script>
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -1207,7 +1523,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (url.origin !== location.origin) return;
 
-            // SAME-PAGE ANCHORS: NATIVE NAVIGATION
             if (
                 url.pathname === location.pathname &&
                 url.search === location.search &&
@@ -1216,13 +1531,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            // SAME PAGE WITHOUT HASH
             if (
                 url.pathname === location.pathname &&
                 url.search === location.search
             ) return;
 
-            // DIFFERENT PAGE
             e.preventDefault();
 
             if (url.hash) {
@@ -1250,7 +1563,89 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 2. IMAGE REVEAL ANIMATIONS
+    // 2. BUOYANT HERO ENTRANCE + PARALLAX SCRUB
+    // =========================================
+
+    const heroMasks = document.querySelectorAll(".gsap-hero-line");
+    if (heroMasks.length) {
+        gsap.fromTo(
+            heroMasks,
+            { yPercent: 130, opacity: 0 },
+            {
+                yPercent: 0,
+                opacity: 1,
+                duration: 1.25,
+                stagger: 0.18,
+                ease: "back.out(1.9)",
+                delay: 0.25
+            }
+        );
+    }
+
+    const heroMedia = document.querySelector(".gsap-hero-media");
+    if (heroMedia) {
+        gsap.fromTo(
+            heroMedia,
+            { scale: 1.14, yPercent: 0 },
+            {
+                yPercent: 22,
+                scale: 1.14,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: ".gsap-hero-stage",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: 0.6
+                }
+            }
+        );
+    }
+
+
+    // =========================================
+    // 3. BUOYANT PARALLAX DIVIDERS
+    // =========================================
+
+    document.querySelectorAll(".parallax-divider-wrap").forEach(divider => {
+        const dividerMasks = divider.querySelectorAll(".gsap-divider-buoyant");
+         if (dividerMasks.length) {
+        gsap.fromTo(
+          dividerMasks,
+          { yPercent: 130, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 1.2,
+            stagger: 0.18,
+            ease: "back.out(1.9)",
+            scrollTrigger: {
+              trigger: divider,
+              start: "top 82%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+      }
+
+      gsap.fromTo(
+        divider,
+        { backgroundPositionY: "25%" },
+        {
+          backgroundPositionY: "75%",
+          ease: "none",
+          scrollTrigger: {
+            trigger: divider,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true
+          }
+            }
+        );
+    });
+
+
+    // =========================================
+    // 4. IMAGE REVEAL ANIMATIONS (MOBILE CARDS & STATIC REVEALS)
     // =========================================
 
     document.querySelectorAll(".gsap-reveal-box").forEach(box => {
@@ -1275,7 +1670,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 3. TEXT STAGGER ANIMATIONS
+    // 5. BUOYANT TEXT & ELEMENT STAGGER REVEALS
     // =========================================
 
     document.querySelectorAll(".trigger1").forEach(el => {
@@ -1302,34 +1697,108 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 4. STICKY SERVICE NARRATIVE
+    // 6. DESKTOP CHAPTER PINNED STORYTELLING (100VH BROWSER HEIGHT)
     // =========================================
 
-   let serviceScrollMm = gsap.matchMedia();
+    let chapterScrollMm = gsap.matchMedia();
 
-    serviceScrollMm.add("(min-width: 769px)", () => {
+    chapterScrollMm.add("(min-width: 769px)", () => {
 
-        const serviceRows = document.querySelectorAll(".opacity-fade-block");
-
+        const chapters = document.querySelectorAll(".gsap-chapter-stage");
         const triggers = [];
 
-        serviceRows.forEach(row => {
+        chapters.forEach(chapter => {
 
-            const stickyInner = row.querySelector(".project-sticky-inner");
+            const pinZone = chapter.querySelector(".gsap-chapter-pin-zone");
+            const pinBox = chapter.querySelector(".gsap-chapter-pin-box");
+            const frame = chapter.querySelector(".chapter-pin-frame");
+            const beats = Array.from(chapter.querySelectorAll(".gsap-chapter-beat"));
 
-            if (!stickyInner) return;
+            if (!pinZone || !pinBox || !frame || !beats.length) return;
 
-            const tween = ScrollTrigger.create({
+            let activeSrc = frame.querySelector("img")?.getAttribute("src") || "";
+            let swapTl = null;
+
+            function swapChapterImage(beat) {
+                beats.forEach(b => b.classList.toggle("is-active-beat", b === beat));
+
+                const nextSrc = beat.dataset.img;
+                const nextAlt = beat.dataset.alt || "Service showcase";
+                if (!nextSrc || nextSrc === activeSrc) return;
+                activeSrc = nextSrc;
+
+                if (swapTl) swapTl.kill();
+
+                const incoming = document.createElement("img");
+                incoming.src = nextSrc;
+                incoming.alt = nextAlt;
+                incoming.style.zIndex = "2";
+                incoming.style.clipPath = "inset(0% 0% 100% 0%)";
+                incoming.style.transform = "scale(1.06)";
+                frame.appendChild(incoming);
+
+                swapTl = gsap.timeline({
+                    onComplete: () => {
+                        frame.querySelectorAll("img").forEach(img => {
+                            if (img !== incoming) img.remove();
+                        });
+                        incoming.style.zIndex = "1";
+                    }
+                });
+
+                swapTl
+                    .to(incoming, {
+                        clipPath: "inset(0% 0% 0% 0%)",
+                        duration: 0.55,
+                        ease: "power3.inOut"
+                    })
+                    .to(
+                        incoming,
+                        {
+                            scale: 1,
+                            duration: 0.7,
+                            ease: "back.out(1.2)"
+                        },
+                        "<0.08"
+                    );
+            }
+
+            const pinTrigger = ScrollTrigger.create({
+                trigger: pinZone,
+                start: "top top",
+                end: () => `+=${Math.max(0, pinZone.offsetHeight - pinBox.offsetHeight)}`,
+                pin: pinBox,
+                pinSpacing: false,
+                invalidateOnRefresh: true
+            });
+            triggers.push(pinTrigger);
+
+            beats.forEach(beat => {
+                const beatTrigger = ScrollTrigger.create({
+                    trigger: beat,
+                    start: "top 58%",
+                    end: "bottom 42%",
+                    onEnter: () => swapChapterImage(beat),
+                    onEnterBack: () => swapChapterImage(beat)
+                });
+                triggers.push(beatTrigger);
+            });
+
+        });
+
+        // Sticky intro/process headers outside the 3 chapter stages
+        document.querySelectorAll(":not(.gsap-chapter-stage) > .row .project-sticky-inner, :not(.gsap-chapter-stage) .row.opacity-fade-block .project-sticky-inner").forEach(stickyInner => {
+            const row = stickyInner.closest(".row");
+            if (!row) return;
+            const t = ScrollTrigger.create({
                 trigger: row,
-                start: "top top+=200px",
-                end: () => `+=${row.offsetHeight - stickyInner.offsetHeight - 50}`,
+                start: "top top+=300px",
+                end: () => `+=${Math.max(0, row.offsetHeight - stickyInner.offsetHeight - 10)}`,
                 pin: stickyInner,
                 pinSpacing: false,
                 invalidateOnRefresh: true
             });
-
-            triggers.push(tween);
-
+            triggers.push(t);
         });
 
         return () => {
@@ -1340,7 +1809,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 5. INCOMING ANCHOR NAVIGATION
+    // 7. INCOMING ANCHOR NAVIGATION
     // =========================================
 
     const savedAnchor = sessionStorage.getItem("pendingAnchor");
@@ -1398,13 +1867,6 @@ window.addEventListener("load", () => {
 });
 </script>
   
-  
-  
-  
-  
-  
-  
-  
  <script>
 window.addEventListener("load", function () {
 
@@ -1418,14 +1880,12 @@ window.addEventListener("load", function () {
 
   if (!target) return;
 
-  // Wait for GSAP and page layout
   setTimeout(function () {
 
     if (window.ScrollTrigger) {
       ScrollTrigger.refresh();
     }
 
-    // Perform the actual anchor jump
     requestAnimationFrame(function () {
 
       if (window.lenis) {
@@ -1446,11 +1906,6 @@ window.addEventListener("load", function () {
 
 });
 </script> 
-  
-
-  
-  
-  
   
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -1477,7 +1932,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       lastTarget = target;
 
-      // Update active navigation item
       box.querySelectorAll(".mega-item, .mega-journal-card").forEach(el => {
         el.classList.toggle("is-active", el === target);
       });
@@ -1491,7 +1945,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         preload.onload = () => {
 
-          // Ignore outdated image requests
           if (thisRequest !== requestId) return;
 
           const nextImg = document.createElement("img");
@@ -1502,7 +1955,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
           wrap.appendChild(nextImg);
 
-          // Start crossfade
           requestAnimationFrame(() => {
             requestAnimationFrame(() => {
 
@@ -1516,7 +1968,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
           });
 
-          // Remove previous images after transition
           const cleanUp = () => {
 
             if (thisRequest !== requestId) return;
@@ -1532,7 +1983,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (event.propertyName === "opacity") cleanUp();
           }, { once: true });
 
-          // Fallback cleanup
           setTimeout(cleanUp, 420);
 
         };
@@ -1540,7 +1990,6 @@ document.addEventListener("DOMContentLoaded", () => {
         preload.src = nextSrc;
       }
 
-      // Update caption
       if (tag && target.dataset.previewTitle) {
         tag.textContent = target.dataset.previewTitle;
       }
@@ -1551,7 +2000,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    // Cancel pending requests when leaving menu
     box.addEventListener("mouseleave", () => {
       lastTarget = null;
       requestId++;
@@ -1561,24 +2009,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 </script>
-    
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
 
   <!-- Lenis Library CDN -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>

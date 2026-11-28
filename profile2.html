@@ -212,6 +212,79 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
   
   
   
+.mask-line {
+  display: block;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.mask-line-inner {
+  display: block;
+  background-color: #FFFFFF;
+  will-change: transform, opacity;
+}
+
+.hero-carousel-layer {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.parallax-divider-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+ .hero-kicker {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+
+
+.hero-kicker2 {
+     
+      //font-size: 0.85rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.95);
+	  padding: 4px 8px;
+	  // background-color: #6a6a6a;
+	   background-color: rgba(106, 106, 106, 0.35);
+	   //background-color: rgba(0, 0, 0, 0.35);
+	   display: inline-block;
+	   font-size: clamp(0.66rem, 1.1vw, 0.90rem);
+	   line-height:20px;
+    }
+
+
+
+
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: #FFFFFF;
+    }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   
@@ -522,39 +595,48 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
   
   
   
- <div class="position-relative overflow-hidden text-white pb-2 pb-sm-3" style="margin-top: 0px;">
+<!-- =========================================================
+     SECTION 2: HERO BANNER CAROUSEL (BOTTOM-ALIGNED EDITORIAL + BUOYANT MASK)
+     ========================================================= -->
+<div class="position-relative overflow-hidden text-white pb-2 pb-sm-3 gsap-hero-stage" style="margin-top: 0px;">
 
   <!-- HERO CAROUSEL FRAME -->
   <div class="editorial-img-wrapper hero-monograph-img position-relative w-100">
-    <div id="heroCarousel" class="carousel slide carousel-fade w-100 h-100" data-bs-ride="carousel" data-bs-interval="3500">
-      <div class="carousel-inner w-100 h-100">
-        <div class="carousel-item active w-100 h-100">
-          <img src="build106.png" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 1" >
-        </div>
-        <div class="carousel-item w-100 h-100">
-          <img src="build13.jpg" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 2">
-        </div>
-        <div class="carousel-item w-100 h-100">
-          <img src="build118.png" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 3">
+    <div class="hero-carousel-layer gsap-hero-media">
+      <div id="heroCarousel" class="carousel slide carousel-fade w-100 h-100" data-bs-ride="carousel" data-bs-interval="3500">
+        <div class="carousel-inner w-100 h-100">
+          <!-- Slide 1 -->
+          <div class="carousel-item active w-100 h-100">
+            <img src="build136.webp" class="editorial-img w-100 h-100 filt" alt="Banner 1">
+          </div>
+          <!-- Slide 2 -->
+          <div class="carousel-item w-100 h-100">
+            <img src="build13.jpg" class="editorial-img w-100 h-100 filt" alt="Banner 2">
+          </div>
+          <!-- Slide 3 -->
+          <div class="carousel-item w-100 h-100">
+            <img src="build118.webp" class="editorial-img w-100 h-100 filt" alt="Banner 3">
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-
-
-  <!-- CENTERED TEXT CONTENT -->
-  <div class="container position-absolute top-50 start-50 translate-middle text-center pt-3" style="z-index: 2;">
-    <div class="row pt-4 justify-content-center">
-      <div class="col-11 col-md-10 pt-5 col-lg-8">
-       
-        <h3 class="text-white mb-4 tracking-wider display-6">Form follows stillness</h3>
-		        <p class="text-white leading-relaxed mb-0 fst-italic fs-5 mt-1 text-center opacity-90">
-          &ldquo;Crafted to age with authority.&rdquo;
-        </p>
+  <!-- BOTTOM-ALIGNED EDITORIAL TEXT CONTENT -->
+   <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end pb-4 pb-md-5" style="z-index: 2;">
+      <div class="row w-100 align-items-end g-4">
+        <div class="col-lg-8">
+          <span class="mask-line bg-transparent mb-3" style="display: inline-block;">
+  <span class="mask-line-inner bg-transparent gsap-hero-line" style="display: inline-block;">
+    <span class="hero-kicker2">Practice &amp; Philosophy &mdash; Architecture &amp; Interiors</span>
+  </span>
+</span>
+          <h1 class="hero-title mb-0">
+            <span class="mask-line-inner bg-transparent gsap-hero-line mb-2 pb-2 mb-sm-5 pb-sm-3">Form follows stillness.</span>
+          </h1>
+        </div>
       </div>
     </div>
-  </div>
 
 </div>
   
@@ -563,7 +645,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
   
   
 
-    <div  class="container px-4 px-sm-3 pt-4 mt-4 mt-md-5 pb-2">
+    <div  class="container px-2 px-sm-3 pt-4 mt-4 mt-md-5 pb-2">
       <span class="text-uppercase text-muted small tracking-wider fs-8 fw-semibold mb-2 d-block text-center trigger1">Architecture &bull; Cape Town &amp; Johannesburg</span>
       <h1 class="fw-medium text-dark  mb-3 text-center trigger1">About Who We Are</h1>
       <div class="divider-line-dk mx-auto mt-3 mb-4 mb-md-5 trigger1"></div>
@@ -582,7 +664,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
 
 
     <!-- 2. STICKY INTRODUCTION SECTION (01 / THE BRIEF) -->
-    <div class="container px-4 px-sm-3 py-3 py-md-5 mt-5">
+    <div class="container px-2 px-sm-3 py-3 py-md-5 mt-5">
       <div class="row align-items-start opacity-fade-block">
         <div class="col-lg-3 mb-3 mb-lg-0">
           <div class="project-sticky-inner">
@@ -658,8 +740,8 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
 
 
     <!-- 3. ASYMMETRICAL PHILOSOPHY & STATISTICS (02 / METHODOLOGY) -->
-    <div class="container px-4 px-sm-3 py-3 py-md-5 mt-3 mt-md-5">
-      <div class="row align-items-start g-5 opacity-fade-block">
+    <div class="container px-2 px-sm-3 py-3 py-md-5 mt-3 mt-md-5">
+      <div class="row align-items-start g-sm-5 opacity-fade-block">
         <div class="col-lg-7">
           <div class="gsap-reveal-box  profile-feature-tall">
             <img src="build117.png" alt="SHAW Interiors Philosophy Feature" class="gsap-reveal-img ">
@@ -684,8 +766,8 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
     </div>
 
     <!-- 4. SPATIAL DISCIPLINE & ATMOSPHERE (03 / SPATIAL) -->
-<div class="container px-4 px-sm-3 pt-5 pb-4 mt-4">
-  <div class="row g-5 align-items-start opacity-fade-block">
+<div class="container px-2 px-sm-3 pt-5 pb-4 mt-4">
+  <div class="row g-sm-5 align-items-start opacity-fade-block">
     <!-- Left Column (Desktop) / Bottom (Mobile): Sticky Editorial Narrative -->
     <div class="col-lg-6 pe-lg-5 order-2 order-lg-1">
       <div class="project-sticky-inner pt-2">
@@ -725,8 +807,8 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
 
 
    <!-- 5. CURATION CRAFT & ARTISANAL PALETTE (04 / PALETTE) -->
-<div class="container px-4 px-sm-3 pt-3 pt-md-5 mt-5">
-  <div class="row align-items-start g-5 opacity-fade-block">
+<div class="container px-2 px-sm-3 pt-3 pt-md-5 mt-5">
+  <div class="row align-items-start g-sm-5 opacity-fade-block">
     <!-- Left Column (Desktop) / Top (Mobile): Tall Image -->
     <div class="col-lg-7">
       <div class="gsap-reveal-box profile-plate-tall">
@@ -773,7 +855,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
 
 
     <!-- 6. CLOSING MONOGRAPH PLATE & GLOBAL FOOTPRINT (05 / OUTCOME) -->
-    <div class="container px-4 px-sm-3 border-top border-dark border-opacity-10 mt-5" style="padding-top: 5rem; padding-bottom: 5rem;">
+    <div class="container px-2 px-sm-3 border-top border-dark border-opacity-10 mt-5" style="padding-top: 5rem; padding-bottom: 5rem;">
       <div class="gsap-reveal-box mb-3 opacity-fade-block profile-closing-img">
         <img src="build13.jpg" alt="Space is the framework of emotion" class="gsap-reveal-img">
       </div>
@@ -1061,8 +1143,8 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
 
         const tween = ScrollTrigger.create({
           trigger: row,
-          start: "top top+=200px",
-                end: () => `+=${row.offsetHeight - stickyInner.offsetHeight - 50}`,
+          start: "top top+=100px",
+                end: () => `+=${row.offsetHeight - stickyInner.offsetHeight - 40}`,
           pin: stickyInner,
           pinSpacing: false,
           invalidateOnRefresh: true
@@ -1217,6 +1299,68 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
   
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const heroMasks = document.querySelectorAll(".gsap-hero-line");
+    if (heroMasks.length) {
+      gsap.fromTo(
+        heroMasks,
+        { yPercent: 130, opacity: 0 },
+        { yPercent: 0, opacity: 1, duration: 1.25, stagger: 0.18, ease: "back.out(1.9)", delay: 0.25 }
+      );
+    }
+
+    const heroMedia = document.querySelector(".gsap-hero-media");
+    if (heroMedia) {
+      gsap.fromTo(
+        heroMedia,
+        { scale: 1.14, yPercent: 0 },
+        {
+          yPercent: 25,
+          scale: 1.14,
+          ease: "none",
+          scrollTrigger: { trigger: ".gsap-hero-stage", start: "top top", end: "bottom top", scrub: 0.6 }
+        }
+      );
+    }
+
+    document.querySelectorAll(".gsap-buoyant-mask").forEach(el => {
+      gsap.fromTo(
+        el,
+        { yPercent: 130, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 1.2,
+            stagger: 0.18,
+            ease: "back.out(1.9)",
+            scrollTrigger: { trigger: divider, start: "top 82%", toggleActions: "play none none reverse" }
+        }
+      );
+    });
+  });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

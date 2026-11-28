@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Services — SHAW Interiors</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- CSS Stylesheets -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="service.css">
+  <link rel="stylesheet" href="profile.css">
+  <link rel="stylesheet" href="lenis-global.css">
+
+  <!-- Montserrat Typeface Only -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+  <!-- GSAP & ScrollTrigger CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    body,
+    h1, h2, h3, h4, h5, h6,
+    p, a, span, div, li, button, input, textarea, label {
+      font-family: 'Montserrat', sans-serif !important;
+    }
+
+    /* =========================================================
+       MASKING & STORYTELLING PRIMITIVES
+       ========================================================= */
+    .mask-line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .mask-line-inner {
+      display: block;
+      will-change: transform, opacity;
+    }
+
+    .story-rule {
+      height: 1px;
+      width: 100%;
+      background-color: rgba(26, 26, 26, 0.16);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* Hero */
+    .hero-monograph {
+      position: relative;
+      overflow: hidden;
+      height: 76vh;
+      min-height: 440px;
+      max-height: 820px;
+      background-color: #121212;
+      color: #ffffff;
+    }
+
+    .hero-carousel-wrap {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+
+    .hero-carousel-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.55) contrast(1.05) grayscale(12%);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 15, 15, 0.78) 0%, rgba(15, 15, 15, 0.22) 55%, rgba(15, 15, 15, 0.35) 100%);
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 5vw, 4.25rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .eyebrow-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #6b6b6b;
+      display: block;
+    }
+
+    .display-statement {
+      font-size: clamp(1.6rem, 3vw, 2.45rem);
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: #1a1a1a;
+    }
+
+    .lead-copy {
+      font-size: 0.96rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: #4a4a4a;
+    }
+
+    .agency-cta {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      padding-bottom: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .agency-cta:hover {
+      opacity: 0.6;
+    }
+
+    /* =========================================================
+       LEFT IMAGE + RIGHT SCROLLING SERVICES (01 - 09)
+       ========================================================= */
+    .services-story-section {
+      border-top: 1px solid rgba(26, 26, 26, 0.14);
+      padding: 4.5rem 0;
+    }
+
+    .left-image-sticky {
+      position: sticky;
+      top: 105px;
+    }
+
+    @media (max-width: 991.98px) {
+      .left-image-sticky {
+        position: static;
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    .service-stage-box {
+      position: relative;
+      width: 100%;
+      height: 470px;
+      overflow: hidden;
+      background-color: #161616;
+    }
+
+    @media (max-width: 991.98px) {
+      .service-stage-box {
+        height: 290px;
+      }
+    }
+
+    .service-stage-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      will-change: clip-path, transform;
+    }
+
+    .service-stage-meta {
+      margin-top: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .service-stage-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #1a1a1a;
+    }
+
+    .service-story-item {
+      padding: 2.1rem 0;
+      border-top: 1px solid rgba(26, 26, 26, 0.11);
+    }
+
+    .service-story-item:first-child {
+      padding-top: 0.25rem;
+      border-top: none;
+    }
+
+    .service-story-item:last-child {
+      border-bottom: 1px solid rgba(26, 26, 26, 0.11);
+    }
+
+    .service-story-item.is-current .service-num {
+      color: #1a1a1a;
+    }
+
+    .service-num {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #777777;
+      transition: color 0.25s ease;
+    }
+
+    .service-title {
+      font-size: clamp(1.28rem, 2vw, 1.65rem);
+      font-weight: 400;
+      color: #1a1a1a;
+      margin: 0.35rem 0 0.65rem;
+      line-height: 1.25;
+    }
+
+    .service-pills {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #262626;
+      margin-bottom: 1rem;
+    }
+
+    .service-pills span + span::before {
+      content: "·";
+      margin: 0 0.55rem;
+      color: #999999;
+    }
+
+    /* Process 10 Band */
+    .process-band {
+      background-color: #f6f5f2;
+      border-top: 1px solid rgba(26, 26, 26, 0.14);
+      border-bottom: 1px solid rgba(26, 26, 26, 0.14);
+      padding: 4.5rem 0;
+    }
+
+    .process-step-box {
+      border-top: 1px solid rgba(26, 26, 26, 0.24);
+      padding-top: 1.15rem;
+      height: 100%;
+    }
+
+    /* Page Transition Curtain */
+    .gsap-page-curtain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background-color: #0f0f0f;
+      z-index: 99999;
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    /* Mega Menu Styles */
+    @media (max-width: 769.98px) {
+      .mega-links-grid {
+        display: flex;
+        flex-direction: column;
+      }
+      .mega-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 0.75rem 0.5rem;
+        text-decoration: none !important;
+      }
+      .mega-num {
+        font-size: 0.72rem;
+        color: #8e8e8e;
+        padding-top: 2px;
+      }
+    }
+
+    @media (min-width: 770px) {
+      .menu,
+      .has-dropdown {
+        overflow: visible !important;
+        transform: none !important;
+        filter: none !important;
+        backdrop-filter: none !important;
+      }
+
+      .dropdown-menu-box.mega-dropdown-box,
+      .has-dropdown:hover .dropdown-menu-box.mega-dropdown-box,
+      .has-dropdown:focus-within .dropdown-menu-box.mega-dropdown-box {
+        position: fixed !important;
+        top: 82px !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        min-width: 0 !important;
+        max-height: calc(100vh - 82px) !important;
+        margin: 0 !important;
+        transform: none !important;
+        padding: 0 !important;
+        background: #1a1a1a !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-radius: 0 !important;
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6) !important;
+        box-sizing: border-box !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+      }
+
+      .dropdown-menu-box.mega-dropdown-box::before {
+        content: "";
+        position: absolute;
+        top: -20px;
+        left: 0;
+        right: 0;
+        height: 20px;
+      }
+
+      .mega-grid-layout {
+        display: grid;
+        grid-template-columns: 2.25fr 1fr;
+        width: 100%;
+        max-width: 1140px;
+        margin: 0 auto;
+        padding-left: 12px;
+        padding-right: 12px;
+        box-sizing: border-box;
+      }
+
+      .mega-links-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: clamp(1.1rem, 2.2vw, 2.25rem) clamp(1.1rem, 2.2vw, 2.25rem) clamp(1.1rem, 2.2vw, 2.25rem) 0;
+        gap: clamp(0.4rem, 1vw, 0.9rem) clamp(0.9rem, 1.8vw, 1.75rem);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        align-content: center;
+      }
+
+      .mega-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding: clamp(0.55rem, 1vw, 0.95rem) clamp(0.6rem, 1vw, 0.9rem);
+        transition: background-color 0.22s ease;
+        min-width: 0;
+        text-decoration: none !important;
+      }
+
+      .mega-item:hover,
+      .mega-item.is-active {
+        background-color: rgba(255, 255, 255, 0.06);
+      }
+
+      .mega-num {
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        color: #7e7e7e;
+        padding-top: 2px;
+        flex-shrink: 0;
+      }
+
+      .mega-item:hover .mega-num,
+      .mega-item.is-active .mega-num {
+        color: #ffffff;
+      }
+
+      .mega-item .item-title {
+        display: block;
+        font-size: clamp(0.72rem, 0.85vw, 0.84rem);
+        font-weight: 500;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: #f5f5f5;
+        line-height: 1.35;
+      }
+
+      .mega-item .item-sub {
+        display: block;
+        font-size: clamp(0.68rem, 0.78vw, 0.76rem);
+        font-weight: 300;
+        color: #9c9c9c;
+        margin-top: 3px;
+        line-height: 1.35;
+      }
+
+      .mega-preview-pane {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: flex-start !important;
+        gap: 0.85rem;
+        padding: clamp(1.1rem, 2.2vw, 2.25rem) 0 clamp(1.1rem, 2.2vw, 2.25rem) clamp(1.1rem, 2.2vw, 2.25rem);
+        min-width: 0;
+      }
+
+      .mega-preview-img-wrap {
+        width: 100%;
+        position: relative;
+        height: clamp(240px, 32vh, 380px);
+        overflow: hidden;
+        background: #1a1a1a;
+      }
+
+      .mega-preview-img-wrap img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: opacity 0.32s ease;
+      }
+
+      .mega-preview-tag {
+        display: block;
+        font-size: 0.65rem;
+        font-weight: 300;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #8f8f8f;
+      }
+
+      .mega-preview-desc {
+        font-size: clamp(0.85rem, 1vw, 1rem);
+        font-weight: 300;
+        letter-spacing: 0.03em;
+        color: #ffffff;
+        margin-top: 0.3rem;
+        line-height: 1.45;
+      }
+    }
+
+    .mega-projects-stack {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .mega-journal-feature {
+      padding: 1rem clamp(1.1rem, 2.2vw, 2.25rem) clamp(1.1rem, 2.2vw, 2.25rem) 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mega-journal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mega-journal-kicker {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #969696;
+    }
+
+    .mega-journal-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .mega-journal-card {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 82px;
+      padding: 0.5rem 0.35rem;
+      text-decoration: none !important;
+      min-width: 0;
+    }
+
+    .mega-journal-thumb {
+      width: 54px;
+      height: 62px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #1d1d1d;
+    }
+
+    .mega-journal-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mega-journal-vol {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 300;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8f8f8f;
+      margin-bottom: 0.25rem;
+    }
+
+    .mega-journal-title {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.76rem;
+      font-weight: 300;
+      line-height: 1.45;
+      color: #dcdcdc;
+    }
+
+    @media (max-width: 769.98px) {
+      .mega-journal-row {
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- GSAP Fade Transition Overlay -->
+  <div class="gsap-page-curtain"></div>
+
+  <!-- =========================================================
+       SECTION 1: GLOBAL NAVIGATION HEADER
+       ========================================================= -->
+  <div class="bg">
+    <div class="container-md">
+      <div class="nv-containe">
+
+        <a href="index.html#after-intro"><img src="logo-4.png" class="nav-logo" alt="Shaw Interiors Logo"></a>
+
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger">☰</label>
+
+        <ul class="menu">
+          <li><a href="index.html#after-intro">Home</a></li>
+          <li><a href="profile2.html">About</a></li>
+
+          <!-- SERVICES DROPDOWN -->
+          <li class="has-dropdown">
+            <input type="checkbox" id="services-toggle" class="dropdown-checkbox">
+            <a href="services3.html" class="dropdown-link">
+              <label for="services-toggle" class="accordion-trigger">
+                Services <span class="angle-bracket"></span>
+              </label>
+            </a>
+
+            <div class="dropdown-menu-box mega-dropdown-box" data-preview-img-id="megaServicesImg" data-preview-tag-id="megaServicesTag" data-preview-desc-id="megaServicesDesc">
+              <div class="mega-grid-layout">
+                <div class="mega-projects-stack">
+                  <div class="mega-links-grid">
+                    <a href="services3.html#service-01" class="mega-item is-active" data-preview-img="build121.png" data-preview-title="01 / Residential Interior" data-preview-sub="Bespoke Homes &amp; Private Estates">
+                      <span class="mega-num">01</span>
+                      <div>
+                        <span class="item-title">Residential Design</span>
+                        <span class="item-sub">Bespoke Homes &amp; Private Estates</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-02" class="mega-item" data-preview-img="build120.png" data-preview-title="02 / Commercial Interior" data-preview-sub="Retail, Hospitality &amp; Public Spaces">
+                      <span class="mega-num">02</span>
+                      <div>
+                        <span class="item-title">Commercial Design</span>
+                        <span class="item-sub">Retail, Hospitality &amp; Public Spaces</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-03" class="mega-item" data-preview-img="build128.png" data-preview-title="03 / Corporate Interior" data-preview-sub="Corporate &amp; Modern Workspaces">
+                      <span class="mega-num">03</span>
+                      <div>
+                        <span class="item-title">Corporate Design</span>
+                        <span class="item-sub">Corporate &amp; Modern Workspaces</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-04" class="mega-item" data-preview-img="build129.png" data-preview-title="04 / Custom Kitchen Design" data-preview-sub="High-End Culinary Environments">
+                      <span class="mega-num">04</span>
+                      <div>
+                        <span class="item-title">Custom Kitchen Design</span>
+                        <span class="item-sub">High-End Culinary Environments</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-05" class="mega-item" data-preview-img="build41.jpg" data-preview-title="05 / Master Suite Design" data-preview-sub="Private Bedroom Retreats">
+                      <span class="mega-num">05</span>
+                      <div>
+                        <span class="item-title">Master Suite Design</span>
+                        <span class="item-sub">Private Bedroom Retreats</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-06" class="mega-item" data-preview-img="build101.png" data-preview-title="06 / Architectural Millwork" data-preview-sub="Custom Cabinetry &amp; Joinery">
+                      <span class="mega-num">06</span>
+                      <div>
+                        <span class="item-title">Architectural Millwork</span>
+                        <span class="item-sub">Custom Cabinetry &amp; Joinery</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-07" class="mega-item" data-preview-img="build62.jpg" data-preview-title="07 / Atmospheric Lighting" data-preview-sub="Architectural Illumination Plans">
+                      <span class="mega-num">07</span>
+                      <div>
+                        <span class="item-title">Atmospheric Lighting</span>
+                        <span class="item-sub">Architectural Illumination Plans</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-08" class="mega-item" data-preview-img="build54.jpg" data-preview-title="08 / Spa & Bath Design" data-preview-sub="Sanctuary Bathrooms &amp; Wellness">
+                      <span class="mega-num">08</span>
+                      <div>
+                        <span class="item-title">Spa &amp; Bath Design</span>
+                        <span class="item-sub">Sanctuary Bathrooms &amp; Wellness</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-09" class="mega-item" data-preview-img="build103.png" data-preview-title="09 / Material & Texture Design" data-preview-sub="Fine Finishes &amp; Textiles">
+                      <span class="mega-num">09</span>
+                      <div>
+                        <span class="item-title">Material &amp; Texture Design</span>
+                        <span class="item-sub">Fine Finishes &amp; Textiles</span>
+                      </div>
+                    </a>
+                  </div>
+
+                  <div class="mega-journal-feature">
+                    <div class="mega-journal-head">
+                      <span class="mega-journal-kicker">Featured Journal &mdash; Vol. 01 &ndash; 03</span>
+                      <a href="journal.html" class="mega-menu-link">All Entries &rarr;</a>
+                    </div>
+
+                    <div class="mega-journal-row">
+                      <a href="journal.html#vol-1" class="mega-journal-card" data-preview-img="jnl1.jpg" data-preview-title="Vol. 01 / Projects" data-preview-sub="Monolithic Travertine Residence Set to Anchor Cape Town Coastline">
+                        <div class="mega-journal-thumb"><img src="jnl1.jpg" alt="Vol. 01 Thumbnail"></div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 01</span>
+                          <span class="mega-journal-title">Monolithic Travertine Residence Set to Anchor Cape Town Coastline</span>
+                        </div>
+                      </a>
+
+                      <a href="journal.html#vol-2" class="mega-journal-card" data-preview-img="art2.jpg" data-preview-title="Vol. 02 / Studio" data-preview-sub="Shaping Timeless Spaces Across Southern Africa and Beyond">
+                        <div class="mega-journal-thumb"><img src="art2.jpg" alt="Vol. 02 Thumbnail"></div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 02</span>
+                          <span class="mega-journal-title">Shaping Timeless Spaces Across Southern Africa and Beyond</span>
+                        </div>
+                      </a>
+
+                      <a href="journal.html#vol-3" class="mega-journal-card" data-preview-img="jnl4.png" data-preview-title="Vol. 03 / Insights" data-preview-sub="Tactile Honesty and Hand-Trowelled Finishes in Modern Interiors">
+                        <div class="mega-journal-thumb"><img src="jnl4.png" alt="Vol. 03 Thumbnail"></div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 03</span>
+                          <span class="mega-journal-title">Tactile Honesty and Hand-Trowelled Finishes in Modern Interiors</span>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mega-preview-pane d-none d-lg-flex">
+                  <div class="mega-preview-img-wrap">
+                    <img id="megaServicesImg" src="build121.png" alt="Service Preview">
+                  </div>
+                  <div class="mega-preview-caption">
+                    <span id="megaServicesTag" class="mega-preview-tag">01 / Residential Interior</span>
+                    <p id="megaServicesDesc" class="mega-preview-desc mb-0">Bespoke Homes &amp; Private Estates</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- PROJECTS DROPDOWN -->
+          <li class="has-dropdown">
+            <input type="checkbox" id="projects-toggle" class="dropdown-checkbox">
+            <a href="projects5.html" class="dropdown-link">
+              <label for="projects-toggle" class="accordion-trigger">
+                Projects <span class="angle-bracket"></span>
+              </label>
+            </a>
+
+            <div class="dropdown-menu-box mega-dropdown-box" data-preview-img-id="megaProjectsImg" data-preview-tag-id="megaProjectsTag" data-preview-desc-id="megaProjectsDesc">
+              <div class="mega-grid-layout">
+                <div class="mega-projects-stack">
+                  <div class="mega-links-grid">
+                    <a href="projects5.html#project-01" class="mega-item is-active" data-preview-img="build101.webp" data-preview-title="01 / Residential Works" data-preview-sub="Residential Estates">
+                      <span class="mega-num">01</span>
+                      <div>
+                        <span class="item-title">Residential Works</span>
+                        <span class="item-sub">Residential Estates</span>
+                      </div>
+                    </a>
+
+                    <a href="projects5.html#project-02" class="mega-item" data-preview-img="build141.jpg" data-preview-title="02 / Commercial Works" data-preview-sub="Commercial Metros">
+                      <span class="mega-num">02</span>
+                      <div>
+                        <span class="item-title">Commercial Works</span>
+                        <span class="item-sub">Commercial Metros</span>
+                      </div>
+                    </a>
+
+                    <a href="projects5.html#project-03" class="mega-item" data-preview-img="build151.webp" data-preview-title="03 / Corporate Works" data-preview-sub="Corporate Offices">
+                      <span class="mega-num">03</span>
+                      <div>
+                        <span class="item-title">Corporate Works</span>
+                        <span class="item-sub">Corporate Offices</span>
+                      </div>
+                    </a>
+                  </div>
+
+                  <div class="mega-journal-feature">
+                    <div class="mega-journal-head">
+                      <span class="mega-journal-kicker">Featured Journal &mdash; Vol. 01 &ndash; 03</span>
+                      <a href="journal.html" class="mega-menu-link">All Entries &rarr;</a>
+                    </div>
+
+                    <div class="mega-journal-row">
+                      <a href="journal.html#vol-1" class="mega-journal-card" data-preview-img="jnl1.jpg" data-preview-title="Vol. 01 / Projects" data-preview-sub="Monolithic Travertine Residence Set to Anchor Cape Town Coastline">
+                        <div class="mega-journal-thumb"><img src="jnl1.jpg" alt="Vol. 01 Thumbnail"></div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 01</span>
+                          <span class="mega-journal-title">Monolithic Travertine Residence Set to Anchor Cape Town Coastline</span>
+                        </div>
+                      </a>
+
+                      <a href="journal.html#vol-2" class="mega-journal-card" data-preview-img="art2.jpg" data-preview-title="Vol. 02 / Studio" data-preview-sub="Shaping Timeless Spaces Across Southern Africa and Beyond">
+                        <div class="mega-journal-thumb"><img src="art2.jpg" alt="Vol. 02 Thumbnail"></div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 02</span>
+                          <span class="mega-journal-title">Shaping Timeless Spaces Across Southern Africa and Beyond</span>
+                        </div>
+                      </a>
+
+                      <a href="journal.html#vol-3" class="mega-journal-card" data-preview-img="jnl4.png" data-preview-title="Vol. 03 / Insights" data-preview-sub="Tactile Honesty and Hand-Trowelled Finishes in Modern Interiors">
+                        <div class="mega-journal-thumb"><img src="jnl4.png" alt="Vol. 03 Thumbnail"></div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 03</span>
+                          <span class="mega-journal-title">Tactile Honesty and Hand-Trowelled Finishes in Modern Interiors</span>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mega-preview-pane d-none d-lg-flex">
+                  <div class="mega-preview-img-wrap">
+                    <img id="megaProjectsImg" src="build101.webp" alt="Project Preview">
+                  </div>
+                  <div class="mega-preview-caption">
+                    <span id="megaProjectsTag" class="mega-preview-tag">01 / Residential Works</span>
+                    <p id="megaProjectsDesc" class="mega-preview-desc mb-0">Residential Estates</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li><a href="gallerry3.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 2: HERO BANNER
+       ========================================================= -->
+  <section class="hero-monograph">
+    <div class="hero-carousel-wrap">
+      <div id="heroCarousel" class="carousel slide carousel-fade w-100 h-100" data-bs-ride="carousel" data-bs-interval="3800">
+        <div class="carousel-inner w-100 h-100">
+          <div class="carousel-item active w-100 h-100">
+            <img src="build137.png" class="w-100 h-100" alt="Shaw Interiors Architecture and Interior Design">
+          </div>
+          <div class="carousel-item w-100 h-100">
+            <img src="build13.jpg" class="w-100 h-100" alt="Bespoke Interior Architecture">
+          </div>
+          <div class="carousel-item w-100 h-100">
+            <img src="build91.png" class="w-100 h-100" alt="Architectural Materiality and Space">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scrim"></div>
+
+    <div class="container position-relative h-100 d-flex align-items-end pb-5" style="z-index: 2;">
+      <div class="row w-100 align-items-end g-4">
+        <div class="col-lg-8">
+          <span class="hero-kicker d-block mb-2">
+            <span class="mask-line"><span class="mask-line-inner gsap-hero-line">Design Services &mdash; Architecture &amp; Interiors</span></span>
+          </span>
+          <h1 class="hero-title mb-0">
+            <span class="mask-line"><span class="mask-line-inner gsap-hero-line">Form follows stillness.</span></span>
+          </h1>
+        </div>
+       
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3: STUDIO OPENING
+       ========================================================= -->
+  <section class="container py-5">
+    <div class="row align-items-start g-4 g-lg-5">
+      <div class="col-lg-5">
+        <span class="eyebrow-tag mb-2">
+          <span class="mask-line"><span class="mask-line-inner gsap-reveal-line">00 / Our Approach</span></span>
+        </span>
+        <h2 class="display-statement mb-0">
+          <span class="mask-line"><span class="mask-line-inner gsap-reveal-line">Proportion, light, and</span></span>
+          <span class="mask-line"><span class="mask-line-inner gsap-reveal-line">quiet material craft.</span></span>
+        </h2>
+      </div>
+      <div class="col-lg-7">
+        <p class="lead-copy mb-3 gsap-fade">
+          Each service below unfolds through its own dedicated architectural plate on the left as you scroll—connecting spatial planning, bespoke joinery, lighting, and natural materials into a cohesive whole.
+        </p>
+        <div class="story-rule"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 4: LEFT IMAGE + RIGHT SCROLLING SERVICES (01 - 09)
+       ========================================================= -->
+  <section id="services-story" class="container services-story-section">
+    <div class="row align-items-start g-4 g-lg-5">
+
+      <!-- Left Column: Sticky Masked Image Paired With Active Service -->
+      <div class="col-lg-5">
+        <div class="left-image-sticky">
+          <span class="eyebrow-tag mb-2">Service Monograph</span>
+          <div class="service-stage-box" id="serviceStageBox">
+            <img id="serviceStageImg" src="build121.png" alt="Residential Interior Architecture">
+          </div>
+          <div class="service-stage-meta">
+            <span id="serviceStageLabel" class="service-stage-label">01 / Residential Interior Architecture</span>
+            <a id="serviceStageLink" href="contact.html?service=01-residential" class="agency-cta">Inquire &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Scrolling Service Stories (01 - 09) -->
+      <div class="col-lg-7">
+
+        <!-- 01 -->
+        <article id="service-01" class="service-story-item is-current" data-img="build121.png" data-label="01 / Residential Interior Architecture" data-href="contact.html?service=01-residential">
+          <span class="mask-line"><span class="mask-line-inner gsap-reveal-line service-num">01 / Residential</span></span>
+          <h3 class="mask-line service-title"><span class="mask-line-inner gsap-reveal-line">Residential Interior Architecture</span></h3>
+          <p class="lead-copy small mb-3 gsap-fade">
+            White-glove spatial zoning, bespoke furniture schedules, and refined styling tailored to private homes and family estates.
+          </p>
+          <div class="service-pills gsap-fade">
+            <span>Spatial Zoning &amp; Flow</span>
+            <span>Bespoke Furniture</span>
+            <span>Turnkey Styling</span>
+          </div>
+          <a href="contact.html?service=01-residential" class="agency-cta gsap-fade">Inquire Service &rarr;</a>
+        </article>
+
+        <!-- 02 -->
+        <article id="service-02" class="service-story-item" data-img="build120.png" data-label="02 / Commercial Interior Spaces" data-href="contact.html?service=02-commercial">
+          <span class="mask-line"><span class="mask-line-inner gsap-reveal-line service-num">02 / Commercial</span></span>
+          <h3 class="mask-line service-title"><span class="mask-line-inner gsap-reveal-line">Commercial Interior Spaces</span></h3>
+          <p class="lead-copy small mb-3 gsap-fade">
+            Retail and hospitality environments where distinct spatial identity meets intuitive circulation and durable surfaces.
+          </p>
+          <div class="service-pills gsap-fade">
+            <span>Retail &amp; Hospitality Identity</span>
+            <span>Dwell &amp; Sightline Flow</span>
+            <span>Commercial Finishes</span>
+          </div>
+          <a href="contact.html?service=02-commercial" class="agency-cta gsap-fade">Inquire Service &rarr;</a>
+        </article>
+
+        <!-- 03 -->
+        <article id="service-03" class="service-story-item" data-img="build128.png" data-label="03 / Corporate Interior Workspaces" data-href="contact.html?service=03-corporate">
+          <span class="mask-line"><span class="mask-line-inner gsap-reveal-line service-num">03 / Corporate</span></span>
+          <h3 class="mask-line service-title"><span class="mask-line-inner gsap-reveal-line">Corporate Interior Workspaces</span></h3>
+          <p class="lead-copy small mb-3 gsap-fade">
+            Executive offices, boardrooms, and collaborative suites calibrated for acoustic poise, focus, and institutional clarity.
+          </p>
+          <div class="service-pills gsap-fade">
+            <span>Acoustic Zoning</span>
+            <span>Executive &amp; Reception Suites</span>
+            <span>Collaboration Zones</span>
+          </div>
+          <a href="contact.html?service=03-corporate" class="agency-cta gsap-fade">Inquire Service &rarr;</a>
+        </article>
+
+        <!-- 04 -->
+        <article id="service-04" class="service-story-item" data-img="build129.png" data-label="04 / Custom Kitchen Architecture" data-href="contact.html?service=04-kitchen">
+          <span class="mask-line"><span class="mask-line-inner gsap-reveal-line service-num">04 / Culinary</span></span>
+          <h3 class="mask-line service-title"><span class="mask-line-inner gsap-reveal-line">Custom Kitchen Architecture</span></h3>
+          <p class="lead-copy small mb-3 gsap-fade">
+            Kitchens and sculleries planned around stone monoliths, ergonomic prep flow, and flush joinery built for gathering.
+          </p>
+          <div class="service-pills gsap-fade">
+            <span>Work-Triangle &amp; Scullery</span>
+            <span>Monolithic Stone Islands</span>
+            <span>Integrated Hardware</span>
+          </div>
+          <a href="contact.html?service=04-kitchen" class="agency-cta gsap-fade">Inquire Service &rarr;</a>
+        </article>
+
+        <!-- 05 -->
+        <article id="service-05" class="service-story-item" data-img="build41.jpg" data-label="05 / Master Suite Sanctuaries" data-href="contact.html?service=05-suites">
+          <span class="mask-line"><span class="mask-line-inner gsap-reveal-line service-num">05 / Master Suites</span></span>
+          <h3 class="mask-line service-title"><span class="mask-line-inner gsap-reveal-line">Master Suite Sanctuaries</span></h3>
+          <p class="lead-copy small mb-3 gsap-fade">
+            Restorative bedroom suites uniting soft wall planes, tailored dressing spaces, and calm evening illumination.
+          </p>
+          <div class="service-pills gsap-fade">
+            <span>Upholstered Wall Panels</span>
+            <span>Dressing &amp; Wardrobes</span>
+            <span>Evening Light Scenes</span>
+          </div>
+          <a href="contact.html?service=05-suites" class="agency-cta gsap-fade">Inquire Service &rarr;</a>
+        </article>
+
+        <!-- 06 -->
+        <article id="service-06" class="service-story-item" data-img="build101.png" data-label="06 / Architectural Millwork & Joinery" data-href="contact.html?service=06-joinery">
+          <span class="mask-line"><span class="mask-line-inner gsap-reveal-line service-num">06 / Millwork</span></span>
+          <h3 class="mask-line service-title"><span class="mask-line-inner gsap-reveal-line">Architectural Millwork &amp; Joinery</span></h3>
+          <p class="lead-copy small mb-3 gsap-fade">
+            Handcrafted timber joinery, fluted panelling, and concealed storage detailed to shadow-gap tolerances.
+          </p>
+          <div class="service-pills gsap-fade">
+            <span>Shop Drawings &amp; Grain Match</span>
+            <span>Concealed Doors &amp; Libraries</span>
+            <span>Shadow-Gap Detailing</span>
+          </div>
+          <a href="contact.html?service=06-joinery" class="agency-cta gsap-fade">Inquire Service &rarr;</a>
+        </article>
+
+        <!-- 07 -->
+        <article id="service-07" class="service-story-item" data-img="build62.jpg" data-label="07 / Atmospheric Lighting Design" data-href="contact.html?service=07-lighting">
+          <span class="mask-line"><span class="mask-line-inner gsap-reveal-line service-num">07 / Lighting</span></span>
+          <h3 class="mask-line service-title"><span class="mask-line-inner gsap-reveal-line">Atmospheric Lighting Design</span></h3>
+          <p class="lead-copy small mb-3 gsap-fade">
+            Layered lighting plans that reveal stone texture, sculpt room volume, and transition smoothly from day to night.
+          </p>
+          <div class="service-pills gsap-fade">
+            <span>Reflected Ceiling Plans</span>
+            <span>Warm Dimming Scenes</span>
+            <span>Covings &amp; Pendants</span>
+          </div>
+          <a href="contact.html?service=07-lighting" class="agency-cta gsap-fade">Inquire Service &rarr;</a>
+        </article>
+
+        <!-- 08 -->
+        <article id="service-08" class="service-story-item" data-img="build54.jpg" data-label="08 / Spa & Bath Architecture" data-href="contact.html?service=08-wellness">
+          <span class="mask-line"><span class="mask-line-inner gsap-reveal-line service-num">08 / Spa &amp; Bath</span></span>
+          <h3 class="mask-line service-title"><span class="mask-line-inner gsap-reveal-line">Spa &amp; Bath Architecture</span></h3>
+          <p class="lead-copy small mb-3 gsap-fade">
+            Restorative bathing spaces crafted with natural travertine, micro-cement, steam enclosures, and stone basins.
+          </p>
+          <div class="service-pills gsap-fade">
+            <span>Stone Basins &amp; Wet Rooms</span>
+            <span>Steam &amp; Thermal Zones</span>
+            <span>Architectural Tapware</span>
+          </div>
+          <a href="contact.html?service=08-wellness" class="agency-cta gsap-fade">Inquire Service &rarr;</a>
+        </article>
+
+        <!-- 09 -->
+        <article id="service-09" class="service-story-item" data-img="build103.png" data-label="09 / Material & Texture Curation" data-href="contact.html?service=09-materials">
+          <span class="mask-line"><span class="mask-line-inner gsap-reveal-line service-num">09 / Materials</span></span>
+          <h3 class="mask-line service-title"><span class="mask-line-inner gsap-reveal-line">Material &amp; Texture Curation</span></h3>
+          <p class="lead-copy small mb-3 gsap-fade">
+            Cohesive palettes of lime plaster, raw linen, wool, and patinated metal curated and tested in natural light.
+          </p>
+          <div class="service-pills gsap-fade">
+            <span>Lime Plaster &amp; Stone</span>
+            <span>Linen, Wool &amp; Metals</span>
+            <span>Daylight Sample Boards</span>
+          </div>
+          <a href="contact.html?service=09-materials" class="agency-cta gsap-fade">Inquire Service &rarr;</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 5: NUMBERED 10 / THE PROCESS
+       ========================================================= -->
+  <section id="process-10" class="process-band">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-4">
+          <span class="eyebrow-tag mb-2">
+            <span class="mask-line"><span class="mask-line-inner gsap-reveal-line">10 / The Process</span></span>
+          </span>
+          <h2 class="display-statement mb-3">
+            <span class="mask-line"><span class="mask-line-inner gsap-reveal-line">From first sketch</span></span>
+            <span class="mask-line"><span class="mask-line-inner gsap-reveal-line">to final handover.</span></span>
+          </h2>
+          <p class="lead-copy small mb-4 gsap-fade">
+            A clear three-stage progression keeping spatial intent intact through every drawing, sample, and site milestone.
+          </p>
+          <div class="d-flex flex-wrap gap-3 gsap-fade">
+            <a href="contact.html" class="custom-btn">Start a Project Brief</a>
+            <a href="#consult-callback" class="btn btn-outline-dark rounded-0 px-4 py-2 text-uppercase fs-8 tracking-wider">Request Call Back</a>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="row g-4">
+            <div class="col-md-4 gsap-fade">
+              <div class="process-step-box">
+                <div class="service-num mb-2">01 / Discovery &amp; Zoning</div>
+                <h3 class="service-title" style="font-size: 1.12rem;">Brief &amp; Spatial Flow</h3>
+                <p class="lead-copy small mb-0">
+                  Site review, layout testing, and brief definition shaped around how you live or operate.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4 gsap-fade">
+              <div class="process-step-box">
+                <div class="service-num mb-2">02 / Materialization</div>
+                <h3 class="service-title" style="font-size: 1.12rem;">Drawings &amp; Palettes</h3>
+                <p class="lead-copy small mb-0">
+                  Joinery details, lighting plans, and tactile material boards evaluated in natural light.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4 gsap-fade">
+              <div class="process-step-box">
+                <div class="service-num mb-2">03 / Turnkey Installation</div>
+                <h3 class="service-title" style="font-size: 1.12rem;">Execution &amp; Styling</h3>
+                <p class="lead-copy small mb-0">
+                  Maker coordination, site supervision, furniture installation, and final spatial styling.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 6: EXTENDED FOOTER & INQUIRY FORM
+       ========================================================= -->
+  <div id="contact" class="overflow-hidden">
+    <footer class="arrcc-footer text-white py-5">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+
+          <div class="col-lg-6 pe-lg-5 text-center text-lg-start gsap-fade">
+            <div class="d-flex align-items-center justify-content-center justify-content-lg-start" style="min-height: 38px;">
+              <img src="logo-4.png" class="foot-logo" alt="Shaw Interiors Logo">
+            </div>
+
+            <div class="row g-4 my-2 pt-3">
+              <div class="col-sm-6">
+                <h6 class="text-white text-uppercase fw-bold mb-2 fs-8 tracking-wider">Cape Town Studio</h6>
+                <div class="text-white-50 small leading-relaxed mb-3">
+                  12 Waterkant Street, Studio 401<br>
+                  Cape Town, 8001, South Africa
+                </div>
+                <div class="text-white fw-bold fs-8 mb-1">+27 (0)11 200 0000</div>
+                <div class="text-white fw-bold fs-8">Email: info.ct@shawint.co.za</div>
+              </div>
+
+              <div class="col-sm-6">
+                <h6 class="text-white text-uppercase fw-bold mb-2 fs-8 tracking-wider">Johannesburg Studio</h6>
+                <div class="text-white-50 small leading-relaxed mb-3">
+                  45 Rosebank Road, Suite 12<br>
+                  Rosebank, 2196, South Africa
+                </div>
+                <div class="text-white fw-bold fs-8 mb-1">+27 (0)11 200 0000</div>
+                <div class="text-white fw-bold fs-8">Email: info.jb@shawint.co.za</div>
+              </div>
+            </div>
+
+            <div class="my-4 pt-2">
+              <h6 class="text-white text-uppercase fw-bold mb-3 mt-2 fs-8 tracking-wider">Quick Navigational Links</h6>
+              <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-1 gap-md-4 small">
+                <a href="index.html" class="footer-nav-link text-white-50 fs-7 text-decoration-none">Home</a>
+                <a href="profile2.html" class="footer-nav-link text-white-50 fs-7 text-decoration-none">About</a>
+                <a href="services3.html" class="footer-nav-link text-white-50 fs-7 text-decoration-none">Services</a>
+                <a href="projects5.html" class="footer-nav-link text-white-50 fs-7 text-decoration-none">Projects</a>
+                <a href="gallerry3.html" class="footer-nav-link text-white-50 fs-7 text-decoration-none">Gallery</a>
+                <a href="contact.html" class="footer-nav-link text-white-50 fs-7 text-decoration-none">Contact</a>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <h6 class="text-white fs-8 text-uppercase fw-bold mb-3 tracking-wider mt-4">Connect with us</h6>
+              <div class="social-icons-wrapper d-flex justify-content-center justify-content-lg-start gap-2">
+                <a href="#" class="square-social-icon" aria-label="Instagram">
+                  <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a3.81 3.81 0 1 0 0 7.619 3.81 3.81 0 0 0 0-7.619zm0 1.441a2.368 2.368 0 1 1 0 4.736 2.368 2.368 0 0 1 0-4.736z"/></svg>
+                </a>
+                <a href="#" class="square-social-icon" aria-label="LinkedIn">
+                  <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+                </a>
+                <a href="#" class="square-social-icon" aria-label="Facebook">
+                  <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div id="consult-callback" class="col-lg-6 ps-lg-4 text-center text-lg-start gsap-fade">
+            <div class="d-flex align-items-center justify-content-center justify-content-lg-start" style="min-height: 38px;">
+              <div class="text-uppercase fw-bold text-white mb-0 fs-2 mt-2 mt-lg-4">Consult call back</div>
+            </div>
+
+            <div class="text-white-50 mb-4 mt-3 mx-auto mx-lg-0" style="max-width: 540px; font-size: 0.93em;">
+              Prefer a direct conversation? Leave your details below and a senior SHAW Interiors design consultant will call you back to discuss your spatial parameters.
+            </div>
+
+            <div class="w-100">
+              <form>
+                <div class="row g-3 mt-1">
+                  <div class="col-md-6 mb-3 text-center text-lg-start">
+                    <label for="servicesFooterName" class="form-label text-uppercase text-white fs-8 fw-bold mb-1 tracking-wider d-block">Your Name *</label>
+                    <input type="text" class="form-control arrcc-input text-center text-lg-start" id="servicesFooterName" placeholder="e.g. John Doe" required>
+                  </div>
+
+                  <div class="col-md-6 mb-3 text-center text-lg-start">
+                    <label for="servicesFooterPhone" class="form-label text-uppercase text-white fs-8 mb-1 fw-bold tracking-wider d-block">Phone Number *</label>
+                    <input type="tel" class="form-control arrcc-input text-center text-lg-start" id="servicesFooterPhone" autocomplete="tel" placeholder="+27 00 000 0000" required>
+                  </div>
+                </div>
+
+                <div class="mb-4 text-center mt-2 text-lg-start">
+                  <label for="servicesFooterMessage" class="form-label text-uppercase text-white fs-8 mb-1 tracking-wider fw-bold d-block">Project Details / Message *</label>
+                  <textarea class="form-control arrcc-input text-center text-lg-start" id="servicesFooterMessage" rows="4" placeholder="Tell us about location, project type, and timeline..." required></textarea>
+                </div>
+
+                <div class="d-flex justify-content-center justify-content-lg-start">
+                  <button type="submit" class="btn btn-arrcc-submit text-uppercase rounded-0">
+                    Submit Inquiry
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bottom Legal Bar -->
+    <div class="ft-bg py-3">
+      <div class="container">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center text-white-50 fs-8 text-center text-sm-start">
+          <div class="mb-2 fs-8 mb-sm-0">&copy; 2026 Shaw Interiors. All Rights Reserved.</div>
+          <div class="d-flex gap-4">
+            <a href="#" class="text-white-50 fs-8 text-decoration-none footer-nav-link">Privacy Policy</a>
+            <a href="#" class="text-white-50 fs-8 text-decoration-none footer-nav-link">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button id="backToTopBtn" aria-label="Back to Top" class="btn btn-dark square-btn position-fixed shadow">
+    &uarr;
+  </button>
+
+  <!-- Lenis & GSAP Scripts (No fade in scroll.js) -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="back to top.js"></script>
+  <script src="desktop header peek.js"></script>
+
+  <!-- WHOLE-PAGE LENIS + GSAP MASKING & STORYTELLING CONTROLLER -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Initialize Lenis smooth scroll and sync with GSAP ScrollTrigger
+      let lenis = null;
+      if (typeof Lenis !== "undefined" && !prefersReducedMotion) {
+        lenis = new Lenis({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true
+        });
+        window.lenis = lenis;
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      // Page transition curtain
+      const curtain = document.querySelector(".gsap-page-curtain");
+      if (curtain) {
+        if (prefersReducedMotion) {
+          gsap.set(curtain, { opacity: 0, pointerEvents: "none" });
+        } else {
+          gsap.set(curtain, { opacity: 1, pointerEvents: "auto" });
+          gsap.to(curtain, {
+            opacity: 0,
+            duration: 0.65,
+            ease: "power2.out",
+            onComplete: () => gsap.set(curtain, { pointerEvents: "none" })
+          });
+
+          document.addEventListener("click", (e) => {
+            const link = e.target.closest("a[href]");
+            if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+
+            const url = new URL(link.href, location.href);
+            if (url.origin !== location.origin) return;
+
+            if (url.pathname === location.pathname && url.search === location.search && url.hash) {
+              const samePageTarget = document.querySelector(decodeURIComponent(url.hash));
+              if (samePageTarget) {
+                e.preventDefault();
+                if (lenis) {
+                  lenis.scrollTo(samePageTarget, { offset: -90 });
+                } else {
+                  samePageTarget.scrollIntoView({ behavior: "smooth" });
+                }
+              }
+              return;
+            }
+
+            if (url.pathname === location.pathname && url.search === location.search) return;
+
+            e.preventDefault();
+            if (url.hash) {
+              sessionStorage.setItem("pendingAnchor", url.hash);
+            } else {
+              sessionStorage.removeItem("pendingAnchor");
+            }
+
+            gsap.set(curtain, { pointerEvents: "auto" });
+            gsap.to(curtain, {
+              opacity: 1,
+              duration: 0.45,
+              ease: "power2.inOut",
+              onComplete: () => {
+                window.location.href = url.href;
+              }
+            });
+          });
+        }
+      }
+
+      if (prefersReducedMotion) {
+        gsap.set(".mask-line-inner, .gsap-fade", { y: 0, opacity: 1 });
+        gsap.set(".story-rule", { scaleX: 1 });
+        return;
+      }
+
+      // 1. Hero line-mask entrance + scroll parallax
+      gsap.fromTo(
+        ".gsap-hero-line",
+        { yPercent: 105, opacity: 0.01 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.85,
+          stagger: 0.1,
+          ease: "power3.out",
+          delay: 0.2
+        }
+      );
+
+      const heroWrap = document.querySelector(".hero-carousel-wrap");
+      if (heroWrap) {
+        gsap.to(heroWrap, {
+          yPercent: 14,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".hero-monograph",
+            start: "top top",
+            end: "bottom top",
+            scrub: true
+          }
+        });
+      }
+
+      // 2. Whole-page masked line reveals
+      document.querySelectorAll(".gsap-reveal-line").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { yPercent: 106, opacity: 0.01 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.72,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: el.closest(".mask-line") || el,
+              start: "top 90%",
+              once: true
+            }
+          }
+        );
+      });
+
+      // 3. Whole-page GSAP fade/slide reveals (replaces fade in scroll.js)
+      document.querySelectorAll(".gsap-fade").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 90%",
+              once: true
+            }
+          }
+        );
+      });
+
+      // 4. Rule line draw
+      document.querySelectorAll(".story-rule").forEach((rule) => {
+        gsap.to(rule, {
+          scaleX: 1,
+          duration: 0.8,
+          ease: "power2.inOut",
+          scrollTrigger: {
+            trigger: rule,
+            start: "top 90%",
+            once: true
+          }
+        });
+      });
+
+      // 5. Pair each service (01-09) with the left stage image via masked layer wipe
+      const stageBox = document.getElementById("serviceStageBox");
+      const stageLabel = document.getElementById("serviceStageLabel");
+      const stageLink = document.getElementById("serviceStageLink");
+      const storyItems = Array.from(document.querySelectorAll(".service-story-item"));
+
+      let activeSrc = document.getElementById("serviceStageImg")?.getAttribute("src") || "";
+      let swapTl = null;
+
+      function pairServiceImage(item) {
+        if (!stageBox || !item) return;
+
+        storyItems.forEach((el) => el.classList.toggle("is-current", el === item));
+
+        const nextSrc = item.dataset.img;
+        const nextLabel = item.dataset.label;
+        const nextHref = item.dataset.href;
+
+        if (stageLabel && nextLabel) stageLabel.textContent = nextLabel;
+        if (stageLink && nextHref) stageLink.setAttribute("href", nextHref);
+
+        if (!nextSrc || nextSrc === activeSrc) return;
+        activeSrc = nextSrc;
+
+        if (swapTl) swapTl.kill();
+
+        const incoming = document.createElement("img");
+        incoming.src = nextSrc;
+        incoming.alt = nextLabel || "Service plate";
+        incoming.style.zIndex = "2";
+        incoming.style.clipPath = "inset(0% 0% 100% 0%)";
+        incoming.style.transform = "scale(1.05)";
+        stageBox.appendChild(incoming);
+
+        swapTl = gsap.timeline({
+          onComplete: () => {
+            const imgs = stageBox.querySelectorAll("img");
+            imgs.forEach((img) => {
+              if (img !== incoming) img.remove();
+            });
+            incoming.style.zIndex = "1";
+            incoming.id = "serviceStageImg";
+          }
+        });
+
+        swapTl
+          .to(incoming, {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 0.55,
+            ease: "power3.inOut"
+          })
+          .to(
+            incoming,
+            {
+              scale: 1,
+              duration: 0.65,
+              ease: "power2.out"
+            },
+            "<0.08"
+          );
+      }
+
+      storyItems.forEach((item) => {
+        ScrollTrigger.create({
+          trigger: item,
+          start: "top 55%",
+          end: "bottom 45%",
+          onEnter: () => pairServiceImage(item),
+          onEnterBack: () => pairServiceImage(item)
+        });
+      });
+
+      // Cross-page anchor handling
+      const savedAnchor = sessionStorage.getItem("pendingAnchor");
+      const destinationHash = savedAnchor || window.location.hash;
+
+      if (destinationHash) {
+        sessionStorage.removeItem("pendingAnchor");
+        setTimeout(() => {
+          const target = document.querySelector(decodeURIComponent(destinationHash));
+          if (!target) return;
+
+          ScrollTrigger.refresh();
+          if (lenis) {
+            lenis.scrollTo(target, { duration: 1.0, offset: -90 });
+          } else {
+            target.scrollIntoView({ behavior: "smooth" });
+          }
+          setTimeout(() => ScrollTrigger.refresh(), 700);
+        }, 300);
+      }
+
+      ScrollTrigger.refresh();
+    });
+
+    window.addEventListener("load", () => {
+      if (typeof ScrollTrigger !== "undefined") {
+        ScrollTrigger.refresh();
+      }
+    });
+  </script>
+
+  <!-- MEGA DROPDOWN PREVIEW CROSSFADE -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".mega-dropdown-box").forEach((box) => {
+        const currentImg = document.getElementById(box.dataset.previewImgId);
+        const tag = document.getElementById(box.dataset.previewTagId);
+        const desc = document.getElementById(box.dataset.previewDescId);
+        if (!currentImg) return;
+
+        const wrap = currentImg.parentElement;
+        let requestId = 0;
+        let displayedSrc = currentImg.getAttribute("src");
+        let lastTarget = null;
+
+        box.addEventListener("mouseover", (e) => {
+          const target = e.target.closest(".mega-item, .mega-journal-card");
+          if (!target || !box.contains(target) || target === lastTarget) return;
+
+          lastTarget = target;
+          box.querySelectorAll(".mega-item, .mega-journal-card").forEach((el) => {
+            el.classList.toggle("is-active", el === target);
+          });
+
+          const nextSrc = target.dataset.previewImg;
+          const thisRequest = ++requestId;
+
+          if (nextSrc && nextSrc !== displayedSrc) {
+            const preload = new Image();
+            preload.onload = () => {
+              if (thisRequest !== requestId) return;
+
+              const nextImg = document.createElement("img");
+              nextImg.alt = currentImg.alt || "Preview";
+              nextImg.src = preload.src;
+              nextImg.style.opacity = "0";
+              wrap.appendChild(nextImg);
+
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  if (thisRequest !== requestId) {
+                    nextImg.remove();
+                    return;
+                  }
+                  nextImg.style.opacity = "1";
+                });
+              });
+
+              const cleanUp = () => {
+                if (thisRequest !== requestId) return;
+                wrap.querySelectorAll("img").forEach((img) => {
+                  if (img !== nextImg) img.remove();
+                });
+                displayedSrc = nextSrc;
+              };
+
+              nextImg.addEventListener("transitionend", (event) => {
+                if (event.propertyName === "opacity") cleanUp();
+              }, { once: true });
+
+              setTimeout(cleanUp, 380);
+            };
+            preload.src = nextSrc;
+          }
+
+          if (tag && target.dataset.previewTitle) tag.textContent = target.dataset.previewTitle;
+          if (desc && target.dataset.previewSub) desc.textContent = target.dataset.previewSub;
+        });
+
+        box.addEventListener("mouseleave", () => {
+          lastTarget = null;
+          requestId++;
+        });
+      });
+    });
+  </script>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1838,9 +1838,8 @@ html.lenis {
   text-decoration: none;
   font-weight: 500;
   position: relative;
-  display: inline-block;
+  display: inline;
   transition: color 0.3s ease;
-  text-decoration:none;
 }
 
 .text-link::after {
@@ -1856,12 +1855,10 @@ html.lenis {
   transform: scaleX(0);
 }
 
-/* Text color changes on the link itself */
 .text-link:hover {
   color: #1a1a1a;
 }
 
-/* Underline slides in and matches the dark text color */
 .text-link:hover::after {
   transform: scaleX(1);
   transform-origin: left;
