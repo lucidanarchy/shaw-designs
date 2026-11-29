@@ -850,7 +850,11 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
     </div> 
   </div>
 
- <!-- =========================================================
+
+
+
+
+<!-- =========================================================
      SECTION 2: HERO BANNER CAROUSEL (BOTTOM-ALIGNED EDITORIAL + BUOYANT MASK)
      ========================================================= -->
 <div class="position-relative overflow-hidden text-white pb-2 pb-sm-3 gsap-hero-stage" style="margin-top: 0px;">
@@ -862,15 +866,15 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
         <div class="carousel-inner w-100 h-100">
           <!-- Slide 1 -->
           <div class="carousel-item active w-100 h-100">
-            <img src="build108.webp" class="editorial-img w-100 h-100 filt" alt="Banner 1">
+            <img src="build94.webp" class="editorial-img w-100 h-100 filt" alt="Banner 1">
           </div>
           <!-- Slide 2 -->
           <div class="carousel-item w-100 h-100">
-            <img src="build117.webp" class="editorial-img w-100 h-100 filt" alt="Banner 2">
+            <img src="build150.webp" class="editorial-img w-100 h-100 filt" alt="Banner 2">
           </div>
           <!-- Slide 3 -->
           <div class="carousel-item w-100 h-100">
-            <img src="build135.webp" class="editorial-img w-100 h-100 filt" alt="Banner 3">
+            <img src="build117.webp" class="editorial-img w-100 h-100 filt" alt="Banner 3">
           </div>
         </div>
       </div>
@@ -881,8 +885,8 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
    <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end pb-4 pb-md-5" style="z-index: 2;">
       <div class="row w-100 align-items-end g-4">
         <div class="col-lg-8">
-          <span class="mask-line bg-transparent mb-3" style="display: inline-block;">
-   <span class="mask-line bg-transparent mb-1 mb-sm-3" style="display: inline-block;">
+          <span class="mask-line bg-transparent mb-1 mb-sm-3" style="display: inline-block;">
+  <span class="mask-line-inner bg-transparent gsap-hero-line" style="display: inline-block;">
     <span class="hero-kicker2">Practice &amp; Philosophy &mdash; Architecture &amp; Interiors</span>
   </span>
 </span>
@@ -894,6 +898,15 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
     </div>
 
 </div>
+
+
+
+
+
+
+
+
+
 
   <!-- =========================================================
        SECTION 3: INTRO HEADER
@@ -1781,60 +1794,6 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
     }
   });
 </script>
-  
-  
-  
-  
-  <!-- GSAP Horizontal Slide Hash Jump Fix -->
-<script>
-  window.addEventListener("load", () => {
-    if (window.location.hash) {
-      const target = document.querySelector(window.location.hash);
-      if (target) {
-        setTimeout(() => {
-          ScrollTrigger.refresh();
-          
-          const slideItem = target.closest('.horizontal-slide-item');
-          const horizontalSection = target.closest('.gsap-horizontal-track');
-          
-          if (slideItem && horizontalSection) {
-            // Find the active ScrollTrigger instance for this horizontal section
-            const st = ScrollTrigger.getAll().find(st => st.trigger === horizontalSection);
-            if (st) {
-              const track = horizontalSection.querySelector('.gallery-track');
-              const slides = track.querySelectorAll('.horizontal-slide-item');
-              const index = Array.from(slides).indexOf(slideItem);
-              
-              // Calculate the exact vertical scroll position where this specific slide is active
-              const progress = index / (slides.length - 1);
-              const scrollPos = st.start + (st.end - st.start) * progress;
-              
-              window.scrollTo({
-                top: scrollPos,
-                behavior: 'smooth'
-              });
-              return;
-            }
-          }
-          
-          // Fallback for regular sections
-          const targetTop = target.getBoundingClientRect().top + window.pageYOffset;
-          window.scrollTo({
-            top: targetTop - 80,
-            behavior: 'smooth'
-          });
-        }, 350);
-      }
-    }
-  });
-
-
-
-
- 
-
-
-</script>
 
 
 
@@ -1971,52 +1930,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
   
   
   
-  </script>
-  
-  
-  
-  
-  <script>
-window.addEventListener("load", function () {
-
-  if (!window.location.hash) return;
-
-  const hash = decodeURIComponent(
-    window.location.hash.substring(1)
-  );
-
-  const target = document.getElementById(hash);
-
-  if (!target) return;
-
-  // Wait for GSAP and page layout
-  setTimeout(function () {
-
-    if (window.ScrollTrigger) {
-      ScrollTrigger.refresh();
-    }
-
-    // Perform the actual anchor jump
-    requestAnimationFrame(function () {
-
-      if (window.lenis) {
-        window.lenis.scrollTo(target, {
-          immediate: true,
-          force: true
-        });
-      } else {
-        target.scrollIntoView({
-          behavior: "instant",
-          block: "start"
-        });
-      }
-
-    });
-
-  }, 800);
-
-});
-</script> 
+  </script> 
   
   
   
@@ -2224,6 +2138,67 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <!-- Global Lenis Initialization -->
 <script src="lenis-global.js"></script>
+
+<!-- Accurate gallery hash navigation for pinned desktop tracks and mobile layout -->
+<script>
+(() => {
+  const findHashTarget = () => {
+    if (!location.hash) return null;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); }
+    catch (_) { id = location.hash.slice(1); }
+    return document.getElementById(id);
+  };
+
+  const goToHash = () => {
+    const target = findHashTarget();
+    if (!target) return;
+
+    const slide = target.closest('.horizontal-slide-item');
+    const section = target.closest('.gsap-horizontal-track');
+    const track = section && section.querySelector('.gallery-track');
+    const isDesktop = window.matchMedia('(min-width: 576px)').matches;
+
+    if (slide && section && track && isDesktop && window.ScrollTrigger) {
+      ScrollTrigger.refresh();
+      const trigger = ScrollTrigger.getAll().find(item => item.trigger === section);
+      if (trigger) {
+        const styles = getComputedStyle(track);
+        const rightPadding = parseFloat(styles.paddingRight) || 0;
+        const maxHorizontalTravel = Math.max(1, track.scrollWidth - window.innerWidth + rightPadding);
+        const firstSlide = track.querySelector('.horizontal-slide-item');
+        const targetOffset = Math.max(0, slide.offsetLeft - (firstSlide ? firstSlide.offsetLeft : 0));
+        const progress = Math.max(0, Math.min(1, targetOffset / maxHorizontalTravel));
+        const verticalPosition = trigger.start + (trigger.end - trigger.start) * progress;
+        if (window.lenis) {
+          window.lenis.scrollTo(verticalPosition, { immediate: true, force: true });
+        } else {
+          window.scrollTo(0, verticalPosition);
+        }
+        return;
+      }
+    }
+
+    // Mobile uses a normal vertical stack, so use the element's actual position.
+    const top = target.getBoundingClientRect().top + window.pageYOffset - 80;
+    if (window.lenis) window.lenis.scrollTo(top, { immediate: true, force: true });
+    else window.scrollTo(0, top);
+  };
+
+  window.addEventListener('load', () => {
+    if (!location.hash) return;
+    [100, 400, 850, 1300].forEach(delay => setTimeout(goToHash, delay));
+  });
+
+  window.addEventListener('hashchange', () => setTimeout(goToHash, 100));
+  window.addEventListener('popstate', () => setTimeout(goToHash, 100));
+
+  // Recalculate after responsive layout changes.
+  window.addEventListener('resize', () => {
+    if (location.hash) setTimeout(goToHash, 200);
+  });
+})();
+</script>
   
   
   

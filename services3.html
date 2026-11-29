@@ -237,9 +237,11 @@
       height: 100vh;
       background-color: #0f0f0f;
       z-index: 99999;
-      /* Fail open: the page stays visible if GSAP or its CDN fails. */
-      opacity: 0;
-      pointer-events: none;
+      /* Start covered before first paint to prevent the page flashing visible
+         before GSAP applies the entrance transition. The GSAP controller fades
+         this curtain away after DOMContentLoaded. */
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .f-sz {
@@ -653,13 +655,13 @@
         <div id="heroCarousel" class="carousel slide carousel-fade w-100 h-100" data-bs-ride="carousel" data-bs-interval="3500">
           <div class="carousel-inner w-100 h-100">
             <div class="carousel-item active w-100 h-100">
-              <img src="build137.png" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 1" style="background: rgba(0,0,0,0.8)!important;">
+              <img src="build137.webp" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 1" style="background: rgba(0,0,0,0.8)!important;">
             </div>
             <div class="carousel-item w-100 h-100">
-              <img src="build13.jpg" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 2">
+              <img src="build58.webp" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 2">
             </div>
             <div class="carousel-item w-100 h-100">
-              <img src="build91.png" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 3">
+              <img src="build135.webp" class="editorial-img w-100 h-100 filt" alt="Shaw Interiors Design Services Banner 3">
             </div>
           </div>
         </div>

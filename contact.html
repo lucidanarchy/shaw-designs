@@ -245,7 +245,29 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
 </style>
   
   
-  
+ <!-- =========================================================
+       buoyant image wrapper
+       ========================================================= -->
+
+
+<style>
+
+
+.buoyant-image-container {
+    overflow: hidden;
+    height: 355px;
+    position: relative;
+}
+
+.buoyant-image-container img {
+    width: 100%;
+    height: 125% !important;
+    object-fit: cover;
+    display: block;
+}
+
+
+</style> 
   
   
   
@@ -547,7 +569,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
 
 
 
-   <!-- =========================================================
+  <!-- =========================================================
      SECTION 2: HERO BANNER CAROUSEL (BOTTOM-ALIGNED EDITORIAL + BUOYANT MASK)
      ========================================================= -->
 <div class="position-relative overflow-hidden text-white pb-2 pb-sm-3 gsap-hero-stage" style="margin-top: 0px;">
@@ -559,15 +581,15 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
         <div class="carousel-inner w-100 h-100">
           <!-- Slide 1 -->
           <div class="carousel-item active w-100 h-100">
-            <img src="build108.webp" class="editorial-img w-100 h-100 filt" alt="Banner 1">
+            <img src="build89.webp" class="editorial-img w-100 h-100 filt" alt="Banner 1">
           </div>
           <!-- Slide 2 -->
           <div class="carousel-item w-100 h-100">
-            <img src="build117.webp" class="editorial-img w-100 h-100 filt" alt="Banner 2">
+            <img src="build107.webp" class="editorial-img w-100 h-100 filt" alt="Banner 2">
           </div>
           <!-- Slide 3 -->
           <div class="carousel-item w-100 h-100">
-            <img src="build135.webp" class="editorial-img w-100 h-100 filt" alt="Banner 3">
+            <img src="build138.webp" class="editorial-img w-100 h-100 filt" alt="Banner 3">
           </div>
         </div>
       </div>
@@ -575,11 +597,11 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
   </div>
 
   <!-- BOTTOM-ALIGNED EDITORIAL TEXT CONTENT -->
-    <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end pb-4 pb-md-5" style="z-index: 2;">
+   <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end pb-4 pb-md-5" style="z-index: 2;">
       <div class="row w-100 align-items-end g-4">
         <div class="col-lg-8">
-          <span class="mask-line bg-transparent mb-3" style="display: inline-block;">
-  <span class="mask-line bg-transparent mb-1 mb-sm-3" style="display: inline-block;">
+          <span class="mask-line bg-transparent mb-1 mb-sm-3" style="display: inline-block;">
+  <span class="mask-line-inner bg-transparent gsap-hero-line" style="display: inline-block;">
     <span class="hero-kicker2">Practice &amp; Philosophy &mdash; Architecture &amp; Interiors</span>
   </span>
 </span>
@@ -628,8 +650,18 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
         <p class="text-muted leading-relaxed text-justify mb-4">
           Our structured consultation phase balances functional scope with architectural elegance, ensuring custom joinery, material selects, and atmospheric lighting harmonize from conception to completion.
         </p>
-        <img src="build133.png" class="w-100 shadow-sm mt-2" alt="Shaw Interiors Design Consultation" style="height: 355px; object-fit: cover;">
-      </div>
+		
+		
+		
+        <div class="buoyant-image-container">
+    
+	<img src="build133.png" class="w-100 shadow-sm mt-2 gsap-image-buoyant" alt="Shaw Interiors Design Consultation" style="height: 355px; object-fit: cover;">
+      
+	  </div>
+   
+	  
+	  
+	  </div>
 
       <!-- Right Column: Full Elaborated Form -->
       <div class="col-lg-7"  id="project-inquiry" >
@@ -1330,6 +1362,62 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 </script>
+ 
+ 
+ 
+ 
+ 
+<script>
+   
+
+   // STRONG BUOYANT IMAGE PARALLAX
+	
+	
+
+gsap.registerPlugin(ScrollTrigger);
+
+document.querySelectorAll(".gsap-image-buoyant").forEach(image => {
+
+    gsap.fromTo(image,
+        {
+            yPercent: -30,
+            scale: 1.25
+        },
+        {
+            yPercent: 30,
+            scale: 1.25,
+            ease: "none",
+            scrollTrigger: {
+                trigger: image,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.5
+            }
+        }
+    );
+
+});
+	
+	
+	
+	
+</script> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  
  
  
