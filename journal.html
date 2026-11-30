@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <title>The Journal | SHAW Interiors</title>
@@ -8,9 +8,127 @@
     <!-- CSS Stylesheets -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="service.css">
-  <link rel="stylesheet" href="profile.css">
-  <!-- Global Lenis Smooth Scroll CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;500;600&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --journal-bg: #fff; --journal-text: #111; --journal-muted: #666; --journal-line: #e5e5e5; }
+  html { width: 100%; min-width: 0; scroll-behavior: smooth; }
+  body { width: 100%; min-width: 0; margin: 0; overflow-x: clip; background: var(--journal-bg); color: var(--journal-text); font-family: 'Montserrat', sans-serif; letter-spacing: -.01em; }
+  img { max-width: 100%; }
+  .gsap-page-curtain { position: fixed; inset: 0; width: 100%; height: 100vh; background: #0f0f0f; z-index: 99999; opacity: 1; pointer-events: none; }
+
+  /* Original full-height carousel hero and GSAP hooks */
+  .gsap-hero-stage { position: relative; width: 100%; overflow: hidden; }
+  .hero-monograph-img { position: relative; width: 100%; height: 100vh; overflow: hidden; background: #222; }
+  .hero-carousel-layer, #heroCarousel, #heroCarousel .carousel-inner, #heroCarousel .carousel-item { width: 100%; height: 100%; }
+  .hero-carousel-layer { will-change: transform; }
+  .editorial-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .filt { filter: brightness(.65) contrast(1.05) grayscale(13%); }
+  .mask-line { display: block; overflow: hidden; }
+  .mask-line-inner { display: block; will-change: transform, opacity; }
+  .hero-kicker2 { display: inline-block; padding: 4px 8px; background: rgba(106,106,106,.35); color: rgba(255,255,255,.95); font-family: 'Montserrat',sans-serif; font-size: clamp(.58rem,1.1vw,.9rem); line-height: 20px; letter-spacing: .24em; text-transform: uppercase; }
+  .hero-title { margin: 0; color: #fff; font-family: 'Cormorant Garamond',serif; font-size: clamp(2rem,5.2vw,4.5rem); font-weight: 400; line-height: 1.05; }
+  @media (max-width: 991.98px) { .hero-monograph-img { height: 60vh; } }
+  @media (max-width: 575.98px) { .hero-monograph-img { height: 50vh; } .hero-kicker2 { background: transparent; } }
+
+  /* Journal heading */
+  .journal-heading-block {  padding-bottom: 2rem; margin-bottom: 1rem; }
+  .journal-section-kicker { display: inline-block; padding: 4px 8px; background: #6a6a6a; color: #fff; font-size: .7rem; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; }
+  .journal-heading-block  { font-family: 'Montserrat',sans-serif; font-size: calc(1.475rem + 2.7vw); font-weight: 300; line-height: 1.2; letter-spacing: .1em; }
+
+  /* Journal cards */
+  .journal-content { padding: 0 12px 100px; }
+  @media (min-width: 576px) { .journal-content { padding-left: 12px; padding-right: 12px; } }
+  .article { min-width: 0; scroll-margin-top: 24px; }
+  .featured { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: clamp(28px,5vw,70px); align-items: center; padding-bottom: 68px; border-bottom: 1px solid var(--journal-line); }
+  .article-image { min-width: 0; overflow: hidden; background: #f4f4f4; }
+  .article-image img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%); transition: filter .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
+  .article:hover .article-image img { filter: grayscale(0); transform: scale(1.02); }
+  .featured .article-image { aspect-ratio: 1.12 / 1; }
+  .article-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 17px; color: var(--journal-muted); font-family: 'Montserrat',sans-serif; font-size: .7rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+  .article-meta span:last-child { white-space: nowrap; }
+  .article-title { margin: 0 0 16px; font-family: 'Montserrat',sans-serif; font-weight: 400; line-height: 1.25; letter-spacing: .02em; text-transform: uppercase; }
+  .featured .article-title { font-size: 2rem; }
+  .article-grid:not(.article-grid--three) .article-title, .article-grid:last-child .article-title { font-size: 1.5rem; }
+  .article-grid--three .article-title { font-size: 1.25rem; }
+  .article-summary { margin: 0 0 18px; color: var(--journal-muted); font-family: 'Montserrat',sans-serif; font-size: 13px; line-height: 1.7; }
+  .featured .article-summary { font-size: 1.025rem; }
+  .article-grid:not(.article-grid--three) .article-summary, .article-grid:last-child .article-summary { font-size: .975rem; }
+  .article-grid--three .article-summary { font-size: .875rem; }
+  .article-expansion { max-height: 0; overflow: hidden; opacity: 0; margin: 0; color: var(--journal-muted); font-family: 'Montserrat',sans-serif; font-size: .95rem; line-height: 1.8; transition: max-height .5s cubic-bezier(.16,1,.3,1), opacity .4s ease, margin .4s ease; }
+  .article-expansion.is-open { max-height: 1200px; opacity: 1; margin: 0 0 18px; }
+  .article-expansion p { margin: 0 0 12px; }
+  .article-grid:not(.article-grid--three) .article-expansion, .article-grid:last-child .article-expansion { font-size: .925rem; line-height: 1.75; }
+  .article-grid--three .article-expansion { font-size: .875rem; line-height: 1.7; }
+
+  /* Original editorial link hover treatment */
+  .read-more { position: relative; display: inline-block; padding: 0; border: 0; background: transparent; color: #9a9a9a; cursor: pointer; font-family: 'Montserrat',sans-serif; font-size: .78rem; font-weight: 500; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; transition: color .3s ease; }
+  .read-more::after { content: ''; position: absolute; width: 100%; height: 1px; bottom: -2px; left: 0; background: #9a9a9a; transform: scaleX(0); transform-origin: right; transition: transform .3s ease, background-color .3s ease; }
+  .read-more:hover { color: #1a1a1a; }
+  .read-more:hover::after { transform: scaleX(1); transform-origin: left; background: #1a1a1a; }
+  .read-more span { margin-left: 7px; }
+  .article-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 62px 34px; padding-top: 68px; }
+  .article-grid .article-image { aspect-ratio: 1.48 / 1; margin-bottom: 22px; }
+  .article-grid--three { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 48px 26px; padding-top: 68px; }
+  .article-grid--three .article-image { aspect-ratio: 1.25 / 1; margin-bottom: 18px; }
+  .section-rule { margin: 68px 0 0; border: 0; border-top: 1px solid var(--journal-line); }
+
+  @media (max-width: 991.98px) { .featured { grid-template-columns: minmax(0,1fr); gap: 26px; } }
+  @media (max-width: 991.98px) {
+    .journal-content { padding-bottom: 70px; }
+    .featured { grid-template-columns: minmax(0,1fr); gap: 26px; padding-bottom: 44px; }
+    .featured .article-image { aspect-ratio: 1.2 / 1; }
+    .article-grid, .article-grid--three { grid-template-columns: minmax(0,1fr); gap: 42px; padding-top: 44px; }
+    .article-grid .article-image, .article-grid--three .article-image { aspect-ratio: 1.3 / 1; margin-bottom: 18px; }
+    .section-rule { margin-top: 44px; }
+  }
+  @media (max-width: 575.98px) {
+    .journal-heading-block { margin-top: 2rem !important; padding-bottom: 2rem; margin-bottom: 2rem; }
+    .journal-heading-block  { font-size: 2rem; }
+    .featured .article-title { font-size: 1.65rem; }
+    .article-grid:not(.article-grid--three) .article-title, .article-grid:last-child .article-title { font-size: 1.35rem; }
+    .article-grid--three .article-title { font-size: 1.2rem; }
+    .article-meta { font-size: .62rem; letter-spacing: .11em; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  
+  
+  
+ .jnl-head {
+ 
+ 
+ font-size:3.3em;
+ letter-spacing: 1px;
+ font-weight:300;
+ line-height:1.1;
+ }
+  
+  
+  
+  
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Global Lenis Smooth Scroll CSS -->
 <link rel="stylesheet" href="lenis-global.css">
   
   <!-- Include GSAP Core and ScrollTrigger CDN -->
@@ -18,351 +136,12 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   
   <!-- Google Fonts Import -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg-primary: #ffffff;
-      --text-main: #111111;
-      --text-muted: #666666;
-      --border-color: #e5e5e5;
-    }
-
-    body {
-      //font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-main);
-      letter-spacing: -0.01em;
-    }
-
-    /* Editorial Typography & Spacing */
-    .tracking-widest { letter-spacing: 0.2em; }
-    .tracking-wider { letter-spacing: 0.1em; }
-    .fs-9 { font-size: 0.7rem; }
-    .fs-8 { font-size: 0.78rem; }
-
-    .journal-header {
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 4rem;
-      margin-bottom: 4rem;
-    }
-
-    /* Article Cards & Hover States */
-    .journal-item {
-      position: relative;
-    }
-
-    .image-wrapper {
-      overflow: hidden;
-      background-color: #f4f4f4;
-    }
-
-    .journal-img {
-      height: 440px;
-      object-fit: cover;
-      filter: grayscale(20%);
-      transition: filter 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .journal-item:hover .journal-img {
-      filter: grayscale(0%);
-      transform: scale(1.02);
-    }
-
-    .journal-img-compact {
-      height: 280px;
-    }
-
-    /* Minimalist Editorial Links */
-    .editorial-link {
-      color: #9a9a9a;
-      text-decoration: none;
-      font-weight: 500;
-      position: relative;
-      display: inline-block;
-      transition: color 0.3s ease;
-    }
-
-    .editorial-link::after {
-      content: '';
-      position: absolute;
-      width: 100%;
-      height: 1px;
-      bottom: -2px;
-      left: 0;
-      background-color: #9a9a9a;
-      transition: transform 0.3s ease, background-color 0.3s ease;
-      transform-origin: right;
-      transform: scaleX(0);
-    }
-
-    .editorial-link:hover {
-      color: #1a1a1a;
-    }
-
-    .editorial-link:hover::after {
-      transform: scaleX(1);
-      transform-origin: left;
-      background-color: #1a1a1a;
-    }
-
-    /* Hairline Dividers */
-    .editorial-divider {
-      border-top: 1px solid var(--border-color);
-      margin: 4rem 0;
-    }
-
-    /* Expandable Article Text */
-    .article-expansion {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
-      opacity: 0;
-    }
-
-    .article-expansion.expanded {
-      max-height: 600px;
-      opacity: 1;
-    }
-
-    /* Category Tag pill */
-    .category-tag {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .gsap-page-curtain {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-      background-color: #0f0f0f;
-      z-index: 99999;
-      opacity: 1;
-      pointer-events: none;
-    }
-  </style>
-  
-  
-  
-  
-<style>
-
-
- .hero-img-wrapper {
-      position: relative;
-      overflow: hidden;
-      background-color: #f4f4f4;
-    }
-
-    .hero-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center center;
-      filter: grayscale(12%);
-      transition: filter 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
- 
-
-    .hero-monograph-img {
-      height: 100vh;
-      //min-height: 460px;
-	  
-    }
-
-.filt  {
-
-filter: brightness(0.65) contrast(1.05) grayscale(13%);
-
-
-}
-
-
-
-@media (max-width: 991.98px) {
-      .hero-monograph-img { height: 60vh;  }
-  
-    }
-
-  
-
-    @media (max-width: 575.98px) {
-    
-      .hero-monograph-img { height: 50vh;  }
-    
-    }
-
-
-
-
-</style>  
-  
-  
-  
-  
- 
-  
-  
-  
-<style>
-
-
-.mask-line {
-  display: block;
-  overflow: hidden;
-  background-color: #FFFFFF;
-}
-
-.mask-line-inner {
-  display: block;
-  background-color: #FFFFFF;
-  will-change: transform, opacity;
-}
-
-.hero-carousel-layer {
-  width: 100%;
-  height: 100%;
-  will-change: transform;
-}
-
-.parallax-divider-wrap {
-  position: relative;
-  overflow: hidden;
-}
-
- .hero-kicker {
-      font-family: 'Work Sans', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.85);
-    }
-	
-	
-	
-	
-	
-	
-	
-	.hero-kicker2 {
-     
-      //font-size: 0.85rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.95);
-	  padding: 4px 8px;
-	  // background-color: #6a6a6a;
-	   background-color: rgba(106, 106, 106, 0.35);
-	   //background-color: rgba(0, 0, 0, 0.35);
-	   display: inline-block;
-	   font-size: clamp(0.58rem, 1.1vw, 0.90rem);
-	   line-height:20px;
-    }
-
-	
-	
-	
-	
-
- 
- //@media (max-width: 767px) {
-
-   
-
-    .hero-monograph-img {
-       
-        height: 40svh;
-      
-    }
-
-   
-} 
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-
-    .hero-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 5.2vw, 4.5rem);
-      font-weight: 400;
-      line-height: 1.05;
-      color: #FFFFFF;
-    }
-
-
-
-
- @media (max-width: 576px) {
-      
-	  
-	  .hero-kicker2 {
-     
-   
-	    background-color: rgba(106, 106, 106, 0);
-	
-    }
-	  
-	  
-	  
-	  
-    }
-
-
-
-
-
-
-
-
-
-
-
-</style>  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   
   
   
 </head>
-
 <body>
   <div class="gsap-page-curtain"></div>
-
  <!-- =========================================================
        SECTION 1: GLOBAL NAVIGATION HEADER
        ========================================================= -->
@@ -713,225 +492,143 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
 
 
 
+<section class="container  py-5 my-3">
 
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-  
-  
-  
-  
-  
-  
-  
-  
-
-  <!-- HEADER / HERO -->
-  <div class="container journal-header pt-5 mt-5">
     <div class="row align-items-end">
-      <div class="col-lg-8">
-        <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">Studio Archives</span>
-        <h1 class="display-4 fw-light mt-4 text-uppercase tracking-wider mb-0">shaw's Journal</h1>
-      </div>
-      <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
-        <p class="text-secondary  tracking-wider mb-2">The Journal 2026</p>
-        
-      </div>
-    </div>
-  </div>
 
-  <!-- JOURNAL FLOW CONTAINER -->
-  <div class="container pb-5 mb-5">
+        <div class="col-lg-8">
 
-    <!-- FEATURED HERO ENTRY (Article 1) -->
-    <div id = "vol-1" class="row journal-item mb-5 pb-5 border-bottom">
-      <div class="col-lg-7 mb-4 mb-lg-0">
-        <div class="image-wrapper">
-          <img src="jnl1.jpg" alt="Monolithic Travertine Residence" class="w-100 journal-img">
+            <span class="journal-section-kicker">
+                THE SHAW EDITION &nbsp; / &nbsp; VOL. 01
+            </span>
+
+            <div class=" mt-3 jnl-head mb-0">
+               Studio Archive Stories <br>& journals 
+                
+                
+            </div>
+
         </div>
-      </div>
-      <div class="col-lg-5 d-flex flex-column justify-content-center ps-lg-5">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <span class="category-tag">vol. 01 / projects</span>
-          <span class="fs-9 text-muted tracking-widest text-uppercase">nov 2026</span>
+
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+
+            <p class=" mb-0 fs-7 fw-light">
+                ARCHITECTURE<br>
+                INTERIORS<br>
+                DESIGN CULTURE<br>
+                <span>2026 EDITION</span>
+            </p>
+
         </div>
-        <h2 class="fw-normal text-uppercase fs-2 mb-3" style="line-height: 1.25;">MONOLITHIC TRAVERTINE RESIDENCE SET TO ANCHOR CAPE TOWN COASTLINE</h2>
-        <p class="text-secondary mb-4" style="line-height: 1.7; font-size: 1.025rem;">
-          SHAW Interiors' latest private commission explores raw stone proportion and deep coastal thresholds, designed to age quietly alongside the Atlantic landscape.
-        </p>
-        <div class="article-expansion text-secondary mb-4" style="font-size: 0.95rem; line-height: 1.8;">
-          <p class="mb-3">Positioned along the wind-carved granite slopes of the Atlantic Seaboard, SHAW Interiors' latest private residential commission is conceived as an exercise in geological permanence. Rather than competing with the dramatic ocean horizon, the architecture recedes into a series of cantilevered stone planes and sheltered courtyards.</p>
-          <p class="mb-3">Every interior threshold has been calibrated to temper harsh western glare. Honed unfilled travertine slabs run continuously from external terraces into the primary living volumes, dissolving the boundary between shelter and landscape while allowing shifting daylight to animate the raw pores of the stone.</p>
-          <p>Custom blackened bronze screens and monolithic timber joinery anchor the open plan, creating intimate zones of quiet retreat without interrupting spatial sightlines.</p>
-        </div>
-        <div>
-          <button type="button" class="btn btn-link p-0 text-uppercase fs-8 tracking-wider editorial-link toggle-article border-0 bg-transparent">[ Read Full Monograph ]</button>
-        </div>
-      </div>
+
     </div>
 
-    <!-- TWO COLUMN STREAM: ARTICLES 2 & 3 -->
-    <div class="row g-5">
-      <!-- Article 2 -->
-      <div id = "vol-2" class="col-lg-6 journal-item">
-        <div class="image-wrapper mb-4">
-          <img src="art2.jpg" alt="Shaping Timeless Spaces Across Southern Africa" class="w-100 journal-img journal-img-compact">
+</section>
+	
+	
+	
+ <hr class=" border-1 opacity-25 my-2">	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+    <section class="container journal-content mt-5 pt-5 px-3" aria-label="Journal articles">
+      <article class="article featured" id="vol-1">
+        <div class="article-image"><img src="jnl1.jpg" alt="Monolithic Travertine Residence" loading="lazy"></div>
+        <div class="article-copy">
+          <div class="article-meta"><span>Vol. 01 / Projects</span><span>Nov 2026</span></div>
+          <h2 class="article-title">Monolithic Travertine Residence Set to Anchor Cape Town Coastline</h2>
+          <p class="article-summary">SHAW Interiors' latest private commission explores raw stone proportion and deep coastal thresholds, designed to age quietly alongside the Atlantic landscape.</p>
+          <div class="article-expansion">
+            <p>Positioned along the wind-carved granite slopes of the Atlantic Seaboard, SHAW Interiors' latest private residential commission is conceived as an exercise in geological permanence. Rather than competing with the dramatic ocean horizon, the architecture recedes into a series of cantilevered stone planes and sheltered courtyards.</p>
+            <p>Every interior threshold has been calibrated to temper harsh western glare. Honed unfilled travertine slabs run continuously from external terraces into the primary living volumes, dissolving the boundary between shelter and landscape while allowing shifting daylight to animate the raw pores of the stone.</p>
+            <p>Custom blackened bronze screens and monolithic timber joinery anchor the open plan, creating intimate zones of quiet retreat without interrupting spatial sightlines.</p>
+          </div>
+          <button class="read-more" type="button" aria-expanded="false">Read full monograph <span aria-hidden="true">↗</span></button>
         </div>
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <span class="category-tag">vol. 02 / studio</span>
-          <span class="fs-9 text-muted tracking-widest text-uppercase">oct 2026</span>
-        </div>
-        <h3 class="fw-normal text-uppercase fs-4 mb-3" style="line-height: 1.3;">SHAPING TIMELESS SPACES ACROSS SOUTHERN AFRICA AND BEYOND</h3>
-        <p class="text-secondary mb-3" style="font-size: 0.975rem; line-height: 1.7;">
-          With roots in Cape Town and Johannesburg, our multidisciplinary practice combines architectural restraint, bespoke fabrication, and people-centred spatial calm.
-        </p>
-        <div class="article-expansion text-secondary mb-3" style="font-size: 0.925rem; line-height: 1.75;">
-          <p class="mb-2">Operating between our studios in Cape Town and Johannesburg, SHAW Interiors approaches each commission as a dialogue between structural discipline and sensory warmth. Our multidisciplinary team bridges interior architecture, bespoke furniture fabrication, and spatial curation.</p>
-          <p>From private coastal estates to flagship commercial spaces, our studio oversees every stage from initial spatial proportioning to final artisan installation.</p>
-        </div>
-        <button type="button" class="btn btn-link p-0 text-uppercase fs-8 tracking-wider editorial-link toggle-article border-0 bg-transparent">[ Read Full Monograph ]</button>
+      </article>
+
+      <div class="article-grid">
+        <article class="article" id="vol-2">
+          <div class="article-image"><img src="art2.jpg" alt="Shaping Timeless Spaces Across Southern Africa" loading="lazy"></div>
+          <div class="article-meta"><span>Vol. 02 / Studio</span><span>Oct 2026</span></div>
+          <h2 class="article-title">Shaping Timeless Spaces Across Southern Africa and Beyond</h2>
+          <p class="article-summary">With roots in Cape Town and Johannesburg, our multidisciplinary practice combines architectural restraint, bespoke fabrication, and people-centred spatial calm.</p>
+          <div class="article-expansion"><p>Operating between our studios in Cape Town and Johannesburg, SHAW Interiors approaches each commission as a dialogue between structural discipline and sensory warmth. Our multidisciplinary team bridges interior architecture, bespoke furniture fabrication, and spatial curation.</p><p>From private coastal estates to flagship commercial spaces, our studio oversees every stage from initial spatial proportioning to final artisan installation.</p></div>
+          <button class="read-more" type="button" aria-expanded="false">Read full monograph <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="article" id="vol-3">
+          <div class="article-image"><img src="jnl4.png" alt="Tactile Honesty and Hand-Trowelled Finishes" loading="lazy"></div>
+          <div class="article-meta"><span>Vol. 03 / Insights</span><span>Sep 2026</span></div>
+          <h2 class="article-title">Tactile Honesty and Hand-Trowelled Finishes in Modern Interiors</h2>
+          <p class="article-summary">Collaborating directly with master stone masons and metalworkers allows raw lime plasters and patinated bronze to define the true atmosphere of a room.</p>
+          <div class="article-expansion"><p>In an era dominated by synthetic uniformity, the human eye instinctively seeks subtle imperfection. When a wall is finished with mineral lime plaster applied by hand, light breaks softly across micro-variations in texture rather than reflecting off a flat painted plane.</p><p>Where two materials meet, stone against timber, or brass recessed into plaster, we eliminate decorative trim in favour of crisp shadow gaps that celebrate structural honesty.</p></div>
+          <button class="read-more" type="button" aria-expanded="false">Read full monograph <span aria-hidden="true">↗</span></button>
+        </article>
       </div>
 
-      <!-- Article 3 -->
-      <div id = "vol-3" class="col-lg-6 journal-item">
-        <div class="image-wrapper mb-4">
-          <img src="jnl4.png" alt="Tactile Honesty and Hand-Trowelled Finishes" class="w-100 journal-img journal-img-compact">
-        </div>
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <span class="category-tag">vol. 03 / insights</span>
-          <span class="fs-9 text-muted tracking-widest text-uppercase">sep 2026</span>
-        </div>
-        <h3 class="fw-normal text-uppercase fs-4 mb-3" style="line-height: 1.3;">TACTILE HONESTY AND HAND-TROWWELLED FINISHES IN MODERN INTERIORS</h3>
-        <p class="text-secondary mb-3" style="font-size: 0.975rem; line-height: 1.7;">
-          Collaborating directly with master stone masons and metalworkers allows raw lime plasters and patinated bronze to define the true atmosphere of a room.
-        </p>
-        <div class="article-expansion text-secondary mb-3" style="font-size: 0.925rem; line-height: 1.75;">
-          <p class="mb-2">In an era dominated by synthetic uniformity, the human eye instinctively seeks subtle imperfection. When a wall is finished with mineral lime plaster applied by hand, light breaks softly across micro-variations in texture rather than reflecting off a flat painted plane.</p>
-          <p>Where two materials meet—stone against timber, or brass recessed into plaster—we eliminate decorative trim in favour of crisp shadow gaps that celebrate structural honesty.</p>
-        </div>
-        <button type="button" class="btn btn-link p-0 text-uppercase fs-8 tracking-wider editorial-link toggle-article border-0 bg-transparent">[ Read Full Monograph ]</button>
-      </div>
-    </div>
-
-    <div class="editorial-divider"></div>
-
-    <!-- THREE COLUMN / ASYMMETRIC STREAM: ARTICLES 4, 5, 6 -->
-    <div class="row g-4">
-      <!-- Article 4 -->
-      <div class="col-lg-4 journal-item">
-        <div class="image-wrapper mb-3">
-          <img src="jnl2.jpg" alt="Beyond Borders Turnkey Commissions" class="w-100 journal-img" style="height: 240px;">
-        </div>
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <span class="category-tag">vol. 04 / insights</span>
-          <span class="fs-9 text-muted tracking-widest text-uppercase">aug 2026</span>
-        </div>
-        <h4 class="fw-normal text-uppercase fs-5 mb-2" style="line-height: 1.3;">BEYOND BORDERS: CURATING TURNKEY PRIVATE COMMISSIONS GLOBALLY</h4>
-        <p class="text-secondary mb-3 small" style="line-height: 1.6;">
-          In this reflection, we unpack how a studio deeply rooted in South African materiality translates contextual architecture for international residences.
-        </p>
-        <div class="article-expansion text-secondary mb-3 small" style="line-height: 1.7;">
-          <p>When delivering turnkey residences abroad, our studio pairs custom-fabricated signature pieces from our Cape Town workshops with locally quarried stone and regional timber species, ensuring seamless execution from architectural shell to final styling.</p>
-        </div>
-        <button type="button" class="btn btn-link p-0 text-uppercase fs-8 tracking-wider editorial-link toggle-article border-0 bg-transparent">[ Read Full Monograph ]</button>
+      <hr class="section-rule">
+      <div class="article-grid article-grid--three">
+        <article class="article" id="vol-4">
+          <div class="article-image"><img src="jnl2.jpg" alt="Beyond Borders Turnkey Commissions" loading="lazy"></div>
+          <div class="article-meta"><span>Vol. 04 / Insights</span><span>Aug 2026</span></div>
+          <h2 class="article-title">Beyond Borders: Curating Turnkey Private Commissions Globally</h2>
+          <p class="article-summary">In this reflection, we unpack how a studio deeply rooted in South African materiality translates contextual architecture for international residences.</p>
+          <div class="article-expansion"><p>When delivering turnkey residences abroad, our studio pairs custom-fabricated signature pieces from our Cape Town workshops with locally quarried stone and regional timber species, ensuring seamless execution from architectural shell to final styling.</p></div>
+          <button class="read-more" type="button" aria-expanded="false">Read full monograph <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="article" id="vol-5">
+          <div class="article-image"><img src="build105.jpg" alt="Hospitality and Spatial Silence" loading="lazy"></div>
+          <div class="article-meta"><span>Vol. 05 / Hospitality</span><span>Jun 2026</span></div>
+          <h2 class="article-title">Collaboration &amp; Craft: Atmospheric Hospitality Interiors</h2>
+          <p class="article-summary">How measured lighting, acoustic restraint, and tactile stone shape intimate hospitality environments.</p>
+          <div class="article-expansion"><p>Hospitality design thrives when spatial proportion and material warmth work together without excess ornament, allowing guests to experience calm and presence from arrival to departure.</p></div>
+          <button class="read-more" type="button" aria-expanded="false">Read full monograph <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="article" id="vol-6">
+          <div class="article-image"><img src="build131.png" alt="Architectural Millwork and Joinery" loading="lazy"></div>
+          <div class="article-meta"><span>Vol. 06 / Millwork</span><span>May 2026</span></div>
+          <h2 class="article-title">Precision Joinery and Bespoke Architectural Millwork</h2>
+          <p class="article-summary">Why custom cabinetry, timber grain alignment, and concealed hardware anchor modern living volumes.</p>
+          <div class="article-expansion"><p>By treating millwork as an extension of the architecture rather than applied furniture, clean shadow lines and continuous timber planes bring quiet order to daily living.</p></div>
+          <button class="read-more" type="button" aria-expanded="false">Read full monograph <span aria-hidden="true">↗</span></button>
+        </article>
       </div>
 
-      <!-- Article 5 -->
-      <div class="col-lg-4 journal-item">
-        <div class="image-wrapper mb-3">
-          <img src="build105.jpg" alt="Hospitality & Spatial Silence" class="w-100 journal-img" style="height: 240px;">
-        </div>
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <span class="category-tag">vol. 05 / hospitality</span>
-          <span class="fs-9 text-muted tracking-widest text-uppercase">jun 2026</span>
-        </div>
-        <h4 class="fw-normal text-uppercase fs-5 mb-2" style="line-height: 1.3;">COLLABORATION &amp; CRAFT: ATMOSPHERIC HOSPITALITY INTERIORS</h4>
-        <p class="text-secondary mb-3 small" style="line-height: 1.6;">
-          How measured lighting, acoustic restraint, and tactile stone shape intimate hospitality environments.
-        </p>
-        <div class="article-expansion text-secondary mb-3 small" style="line-height: 1.7;">
-          <p>Hospitality design thrives when spatial proportion and material warmth work together without excess ornament, allowing guests to experience calm and presence from arrival to departure.</p>
-        </div>
-        <button type="button" class="btn btn-link p-0 text-uppercase fs-8 tracking-wider editorial-link toggle-article border-0 bg-transparent">[ Read Full Monograph ]</button>
+      <hr class="section-rule">
+      <div class="article-grid">
+        <article class="article" id="vol-7">
+          <div class="article-image"><img src="build132.png" alt="Urban Interiors and Daylight" loading="lazy"></div>
+          <div class="article-meta"><span>Vol. 07 / Urbanism</span><span>Apr 2026</span></div>
+          <h2 class="article-title">Designing for an Evolving Urban &amp; Commercial Landscape</h2>
+          <p class="article-summary">Reflections on how contemporary workspaces and mixed-use environments balance structural clarity with human comfort.</p>
+          <div class="article-expansion"><p>Whether shaping an executive studio or a private residence, enduring spatial design prioritizes natural light, honest finishes, and calm flow over passing trends.</p></div>
+          <button class="read-more" type="button" aria-expanded="false">Read full monograph <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="article" id="vol-8">
+          <div class="article-image"><img src="build134.png" alt="Built for Generations" loading="lazy"></div>
+          <div class="article-meta"><span>Vol. 08 / Philosophy</span><span>Mar 2026</span></div>
+          <h2 class="article-title">Built for the Long Game: Foundational Principles of Our Practice</h2>
+          <p class="article-summary">A reflection on material longevity, disciplined execution, and why restrained architecture ages with quiet authority.</p>
+          <div class="article-expansion"><p>True refinement never relies on excess. Every surface, proportion, and joint is resolved so the space remains relevant and deeply livable across generations.</p></div>
+          <button class="read-more" type="button" aria-expanded="false">Read full monograph <span aria-hidden="true">↗</span></button>
+        </article>
       </div>
+    </section>
+  </main>
 
-      <!-- Article 6 -->
-      <div class="col-lg-4 journal-item">
-        <div class="image-wrapper mb-3">
-          <img src="build131.png" alt="Architectural Millwork & Joinery" class="w-100 journal-img" style="height: 240px;">
-        </div>
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <span class="category-tag">vol. 06 / millwork</span>
-          <span class="fs-9 text-muted tracking-widest text-uppercase">may 2026</span>
-        </div>
-        <h4 class="fw-normal text-uppercase fs-5 mb-2" style="line-height: 1.3;">PRECISION JOINERY AND BESPOKE ARCHITECTURAL MILLWORK</h4>
-        <p class="text-secondary mb-3 small" style="line-height: 1.6;">
-          Why custom cabinetry, timber grain alignment, and concealed hardware anchor modern living volumes.
-        </p>
-        <div class="article-expansion text-secondary mb-3 small" style="line-height: 1.7;">
-          <p>By treating millwork as an extension of the architecture rather than applied furniture, clean shadow lines and continuous timber planes bring quiet order to daily living.</p>
-        </div>
-        <button type="button" class="btn btn-link p-0 text-uppercase fs-8 tracking-wider editorial-link toggle-article border-0 bg-transparent">[ Read Full Monograph ]</button>
-      </div>
-    </div>
-
-    <div class="editorial-divider"></div>
-
-    <!-- TWO SPLIT FINAL STREAM: ARTICLES 7 & 8 -->
-    <div class="row g-5">
-      <!-- Article 7 -->
-      <div class="col-lg-6 journal-item">
-        <div class="image-wrapper mb-4">
-          <img src="build132.png" alt="Urban Interiors & Daylight" class="w-100 journal-img journal-img-compact">
-        </div>
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <span class="category-tag">vol. 07 / urbanism</span>
-          <span class="fs-9 text-muted tracking-widest text-uppercase">apr 2026</span>
-        </div>
-        <h3 class="fw-normal text-uppercase fs-4 mb-3" style="line-height: 1.3;">DESIGNING FOR AN EVOLVING URBAN &amp; COMMERCIAL LANDSCAPE</h3>
-        <p class="text-secondary mb-3" style="font-size: 0.975rem; line-height: 1.7;">
-          Reflections on how contemporary workspaces and mixed-use environments balance structural clarity with human comfort.
-        </p>
-        <div class="article-expansion text-secondary mb-3" style="font-size: 0.925rem; line-height: 1.75;">
-          <p>Whether shaping an executive studio or a private residence, enduring spatial design prioritizes natural light, honest finishes, and calm flow over passing trends.</p>
-        </div>
-        <button type="button" class="btn btn-link p-0 text-uppercase fs-8 tracking-wider editorial-link toggle-article border-0 bg-transparent">[ Read Full Monograph ]</button>
-      </div>
-
-      <!-- Article 8 -->
-      <div class="col-lg-6 journal-item">
-        <div class="image-wrapper mb-4">
-          <img src="build134.png" alt="Built For Generations" class="w-100 journal-img journal-img-compact">
-        </div>
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <span class="category-tag">vol. 08 / philosophy</span>
-          <span class="fs-9 text-muted tracking-widest text-uppercase">mar 2026</span>
-        </div>
-        <h3 class="fw-normal text-uppercase fs-4 mb-3" style="line-height: 1.3;">BUILT FOR THE LONG GAME: FOUNDATIONAL PRINCIPLES OF OUR PRACTICE</h3>
-        <p class="text-secondary mb-3" style="font-size: 0.975rem; line-height: 1.7;">
-          A reflection on material longevity, disciplined execution, and why restrained architecture ages with quiet authority.
-        </p>
-        <div class="article-expansion text-secondary mb-3" style="font-size: 0.925rem; line-height: 1.75;">
-          <p>True refinement never relies on excess. Every surface, proportion, and joint is resolved so the space remains relevant and deeply livable across generations.</p>
-        </div>
-        <button type="button" class="btn btn-link p-0 text-uppercase fs-8 tracking-wider editorial-link toggle-article border-0 bg-transparent">[ Read Full Monograph ]</button>
-      </div>
-    </div>
-
-  </div>
-
-    <!-- SECTION 4: EXTENDED FOOTER & INQUIRY FORM -->
+  <!-- SECTION 4: EXTENDED FOOTER & INQUIRY FORM -->
   <div id="contact" class="overflow-hidden">
     <footer class="arrcc-footer text-white py-5">
       <div class="container">
@@ -1052,7 +749,15 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
     &uarr;
   </button>
 
-  <!-- =========================================================
+
+
+
+
+
+
+
+
+ <!-- =========================================================
        JAVASCRIPT LOGIC & COMPONENT CONTROLLERS
        ========================================================= -->
   <script src="back to top.js"></script>
@@ -1063,18 +768,16 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
   <!-- Smooth Accordion/Expansion Script -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      document.querySelectorAll('.toggle-article').forEach(button => {
-        button.addEventListener('click', (e) => {
-          const item = e.target.closest('.journal-item');
-          const expansion = item.querySelector('.article-expansion');
-
-          if (!expansion.classList.contains('expanded')) {
-            expansion.classList.add('expanded');
-            e.target.textContent = '[ Close Monograph ]';
-          } else {
-            expansion.classList.remove('expanded');
-            e.target.textContent = '[ Read Full Monograph ]';
-          }
+      document.querySelectorAll(".article .read-more").forEach(button => {
+        button.addEventListener("click", () => {
+          const article = button.closest(".article");
+          const expansion = article && article.querySelector(".article-expansion");
+          if (!expansion) return;
+          const isOpen = expansion.classList.toggle("is-open");
+          button.setAttribute("aria-expanded", String(isOpen));
+          button.innerHTML = isOpen
+            ? 'Close Monograph <span aria-hidden="true">−</span>'
+            : 'Read Full Monograph <span aria-hidden="true">↗</span>';
         });
       });
     });
@@ -1269,18 +972,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const heroMedia = document.querySelector(".gsap-hero-media");
     if (heroMedia) {
       gsap.fromTo(
-        heroMedia,
-        { scale: 1.14, yPercent: 0 },
-        {
-          yPercent: 25,
-          scale: 1.14,
-          ease: "none",
-          scrollTrigger: { trigger: ".gsap-hero-stage", start: "top top", end: "bottom top", scrub: 0.6 }
+    heroMedia,
+    { scale: 1.04, yPercent: 0 },
+    {
+        yPercent: 25,
+        scale: 1.04,
+        ease: "none",
+        scrollTrigger: {
+            trigger: ".gsap-hero-stage",
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6
         }
-      );
+    }
+);
+
     }
 
-    document.querySelectorAll(".parallax-divider-wrap").forEach(divider => {
+        document.querySelectorAll(".parallax-divider-wrap").forEach(divider => {
       const dividerMasks = divider.querySelectorAll(".gsap-divider-buoyant");
       if (dividerMasks.length) {
         gsap.fromTo(
@@ -1323,6 +1032,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 </script>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   
@@ -1388,5 +1119,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   <!-- Bootstrap Bundle JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+
+
+
 </body>
 </html>
