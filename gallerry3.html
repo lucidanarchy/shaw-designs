@@ -503,6 +503,10 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
     }
 	
 	
+	
+	
+	
+	
 	.hero-kicker2 {
      
       //font-size: 0.85rem;
@@ -514,15 +518,46 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
 	   background-color: rgba(106, 106, 106, 0.35);
 	   //background-color: rgba(0, 0, 0, 0.35);
 	   display: inline-block;
-	   font-size: clamp(0.66rem, 1.1vw, 0.90rem);
+	   font-size: clamp(0.58rem, 1.1vw, 0.90rem);
 	   line-height:20px;
     }
+
+	
+	
+	
+	
+
+ 
+ @media (max-width: 767px) {
+
+   
+
+    .hero-monograph-img {
+       
+        height: 40svh;
+      
+    }
+
+   
+} 
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 
     .hero-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+      font-size: clamp(2rem, 5.2vw, 4.5rem);
       font-weight: 400;
       line-height: 1.05;
       color: #FFFFFF;
@@ -891,7 +926,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
   </span>
 </span>
           <h1 class="hero-title mb-0">
-            <span class="mask-line-inner bg-transparent gsap-hero-line mb-2 pb-2 mb-sm-5 pb-sm-3">Form follows stillness.</span>
+            <span class="mask-line-inner bg-transparent gsap-hero-line mb-2 pb-2 mb-sm-5 pb-sm-3">Form follows stillness</span>
           </h1>
         </div>
       </div>
@@ -1450,20 +1485,35 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
           Thank you for exploring our curated exhibition. To discuss bringing this standard of spatial balance, quiet luxury, and bespoke materiality to your next project, connect with our studio.
         </p>
 
-        <div class="row g-3 pt-3 border-top border-dark border-opacity-25 text-uppercase text-center text-lg-start trigger1">
-          <div class="col-4">
-            <span class="d-block text-dark" style="font-weight: 300; font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: 0.05em; line-height: 1.1;">12</span>
-            <span class="d-block text-muted mt-1" style="font-size: 0.72rem; letter-spacing: 0.18em;">Projects</span>
-          </div>
-          <div class="col-4">
-            <span class="d-block text-dark" style="font-weight: 300; font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: 0.05em; line-height: 1.1;">02</span>
-            <span class="d-block text-muted mt-1" style="font-size: 0.72rem; letter-spacing: 0.18em;">Studios (SA)</span>
-          </div>
-          <div class="col-4">
-            <span class="d-block text-dark" style="font-weight: 300; font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: 0.05em; line-height: 1.1;">100%</span>
-            <span class="d-block text-muted mt-1" style="font-size: 0.72rem; letter-spacing: 0.18em;">Bespoke</span>
-          </div>
-        </div>
+       <div class="row g-3 pt-3 border-top border-dark border-opacity-25 text-uppercase text-center text-lg-start trigger1">
+
+    <div class="col-4">
+        <span class="d-block text-dark closing-stat-number"
+              data-target="50"
+              style="font-weight: 300; font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: 0.05em; line-height: 1.1;">50</span>
+
+        <span class="d-block text-muted mt-1" style="font-size: 0.72rem; letter-spacing: 0.18em;">Projects</span>
+    </div>
+
+    <div class="col-4">
+        <span class="d-block text-dark closing-stat-number"
+              data-target="2"
+              data-prefix="0"
+              style="font-weight: 300; font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: 0.05em; line-height: 1.1;">02</span>
+
+        <span class="d-block text-muted mt-1" style="font-size: 0.72rem; letter-spacing: 0.18em;">Studios (SA)</span>
+    </div>
+
+    <div class="col-4">
+        <span class="d-block text-dark closing-stat-number"
+              data-target="100"
+              data-suffix="%"
+              style="font-weight: 300; font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: 0.05em; line-height: 1.1;">100%</span>
+
+        <span class="d-block text-muted mt-1" style="font-size: 0.72rem; letter-spacing: 0.18em;">Bespoke</span>
+    </div>
+
+</div>
       </div>
 
       <!-- Right Action Column -->
@@ -2121,7 +2171,58 @@ document.addEventListener("DOMContentLoaded", () => {
   
   
   
-  
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const counters = document.querySelectorAll(".closing-stat-number");
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (!entry.isIntersecting) return;
+
+            const counter = entry.target;
+
+            if (counter.dataset.animated) return;
+            counter.dataset.animated = "true";
+
+            const target = Number(counter.dataset.target);
+            const prefix = counter.dataset.prefix || "";
+            const suffix = counter.dataset.suffix || "";
+
+            const duration = 2000;
+            const start = performance.now();
+
+            function animate(now) {
+
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+
+                const value = Math.floor(target * eased);
+
+                counter.textContent =
+                    prefix + value + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    counter.textContent =
+                        prefix + target + suffix;
+                }
+            }
+
+            requestAnimationFrame(animate);
+
+            observer.unobserve(counter);
+        });
+
+    }, { threshold: 0.3 });
+
+    counters.forEach(counter => observer.observe(counter));
+
+});
+</script>  
   
   
   

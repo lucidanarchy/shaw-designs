@@ -256,7 +256,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
 	   background-color: rgba(106, 106, 106, 0.35);
 	   //background-color: rgba(0, 0, 0, 0.35);
 	   display: inline-block;
-	   font-size: clamp(0.66rem, 1.1vw, 0.90rem);
+	   font-size: clamp(0.58rem, 1.1vw, 0.90rem);
 	   line-height:20px;
     }
 
@@ -266,7 +266,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
 
     .hero-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+      font-size: clamp(2rem, 5.2vw, 4.5rem);
       font-weight: 400;
       line-height: 1.05;
       color: #FFFFFF;
@@ -336,11 +336,25 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
   </style>
   
   
+ 
+<style>
+
+ 
+ @media (max-width: 767px) {
+
+   
+
+    .hero-monograph-img {
+       
+        height: 40svh;
+      
+    }
+
+   
+} 
   
   
-  
-  
-  
+ </style> 
   
   
   
@@ -673,7 +687,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
   </span>
 </span>
           <h1 class="hero-title mb-0">
-            <span class="mask-line-inner bg-transparent gsap-hero-line mb-2 pb-2 mb-sm-5 pb-sm-3">Form follows stillness.</span>
+            <span class="mask-line-inner bg-transparent gsap-hero-line mb-2 pb-2 mb-sm-5 pb-sm-3">Form follows stillness</span>
           </h1>
         </div>
       </div>
@@ -962,39 +976,77 @@ border-right:0;
 
 
       <div class="row pt-5 opacity-fade-block">
-        <div class="col-lg-3 mb-3 mb-lg-0">
-          <div class="project-sticky-inner">
+    <div class="col-lg-3 mb-3 mb-lg-0">
+        <div class="project-sticky-inner">
             <span class="text-uppercase text-white fw-medium monograph-tag" style="background-color: #5a5a5a;">
-              05 / Global Reach
+                05 / Global Reach
             </span>
             <div class="mt-3 monograph-rule"></div>
-          </div>
         </div>
-        <div class="col-lg-9">
-          <h3 class="text-uppercase mb-3 trigger1" style="font-weight: 300; font-size: 2.2rem; letter-spacing: 0.04em;">Global Footprint</h3>
-          <p class="text-secondary mb-4 trigger1" style="font-weight: 300; font-size: 1.05rem; line-height: 1.85; max-width: 65ch;">
-            From coastal African estates to international private residences, our spatial interventions respond directly to site, climate, and architectural context.
-          </p>
+    </div>
 
-          <div class="row g-4 pt-2  trigger1">
+    <div class="col-lg-9">
+        <h3 class="text-uppercase mb-3 trigger1" style="font-weight: 300; font-size: 2.2rem; letter-spacing: 0.04em;">
+            Global Footprint
+        </h3>
+
+        <p class="text-secondary mb-4 trigger1" style="font-weight: 300; font-size: 1.05rem; line-height: 1.85; max-width: 65ch;">
+            From coastal African estates to international private residences, our spatial interventions respond directly to site, climate, and architectural context.
+        </p>
+
+        <div class="row g-4 pt-2 trigger1">
+
             <div class="col-sm-4">
-              <div class="text-dark fw-light" style="font-size: 1.75rem; letter-spacing: 0.06em;">33.92&deg; S</div>
-              <span class="d-block text-uppercase text-dark fw-semibold mt-1" style="font-size: 0.72rem; letter-spacing: 0.15em;">Cape Town Studio</span>
-              <span class="d-block text-muted small mt-1" style="font-weight: 300;">Headquarters &amp; Fabrication</span>
+                <div class="global-stat-number text-dark fw-light"
+                     data-target="33.92"
+                     data-suffix="° S"
+                     style="font-size: 1.75rem; letter-spacing: 0.06em;">
+                    0.00° S
+                </div>
+
+                <span class="d-block text-uppercase text-dark fw-semibold mt-1" style="font-size: 0.72rem; letter-spacing: 0.15em;">
+                    Cape Town Studio
+                </span>
+
+                <span class="d-block text-muted small mt-1" style="font-weight: 300;">
+                    Headquarters &amp; Fabrication
+                </span>
             </div>
+
             <div class="col-sm-4">
-              <div class="text-dark fw-light" style="font-size: 1.75rem; letter-spacing: 0.06em;">26.04&deg; E</div>
-              <span class="d-block text-uppercase text-dark fw-semibold mt-1" style="font-size: 0.72rem; letter-spacing: 0.15em;">Johannesburg</span>
-              <span class="d-block text-muted small mt-1" style="font-weight: 300;">Commercial &amp; Urban Architecture</span>
+                <div class="global-stat-number text-dark fw-light"
+                     data-target="26.04"
+                     data-suffix="° E"
+                     style="font-size: 1.75rem; letter-spacing: 0.06em;">
+                    0.00° E
+                </div>
+
+                <span class="d-block text-uppercase text-dark fw-semibold mt-1" style="font-size: 0.72rem; letter-spacing: 0.15em;">
+                    Johannesburg
+                </span>
+
+                <span class="d-block text-muted small mt-1" style="font-weight: 300;">
+                    Commercial &amp; Urban Architecture
+                </span>
             </div>
+
             <div class="col-sm-4">
-              <div class="text-dark fw-light" style="font-size: 1.75rem; letter-spacing: 0.06em;">Global</div>
-              <span class="d-block text-uppercase text-dark fw-semibold mt-1" style="font-size: 0.72rem; letter-spacing: 0.15em;">Private Projects</span>
-              <span class="d-block text-muted small mt-1" style="font-weight: 300;">Select Turnkey Commissions</span>
+                <div class="text-dark fw-light" style="font-size: 1.75rem; letter-spacing: 0.06em;">
+                    Global
+                </div>
+
+                <span class="d-block text-uppercase text-dark fw-semibold mt-1" style="font-size: 0.72rem; letter-spacing: 0.15em;">
+                    Private Projects
+                </span>
+
+                <span class="d-block text-muted small mt-1" style="font-weight: 300;">
+                    Select Turnkey Commissions
+                </span>
             </div>
-          </div>
+
         </div>
-      </div>
+    </div>
+</div>
     </div>
   </section>
 
@@ -1473,7 +1525,54 @@ document.querySelectorAll(".buoyant-image img").forEach(image => {
 
 
 
+<script>
+document.addEventListener("DOMContentLoaded", () => {
 
+    const section = document.querySelector(".global-stat-number")?.closest(".row");
+    if (!section) return;
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (!entry.isIntersecting) return;
+
+            section.querySelectorAll(".global-stat-number").forEach(counter => {
+
+                if (counter.dataset.animated) return;
+                counter.dataset.animated = "true";
+
+                const target = parseFloat(counter.dataset.target);
+                const suffix = counter.dataset.suffix || "";
+                const duration = 2000;
+                const start = performance.now();
+
+                function animate(now) {
+                    const progress = Math.min((now - start) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+
+                    counter.textContent =
+                        (target * eased).toFixed(2) + suffix;
+
+                    if (progress < 1) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        counter.textContent = target.toFixed(2) + suffix;
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            });
+
+            observer.disconnect();
+        });
+
+    }, { threshold: 0.3 });
+
+    observer.observe(section);
+
+});
+</script>
 
 
 
