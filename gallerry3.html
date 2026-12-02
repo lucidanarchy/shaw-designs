@@ -313,7 +313,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
 
 
 @media (max-width: 991.98px) {
-      .hero-monograph-img { height: 60vh;  }
+      .hero-monograph-img { height: 50vh;  }
   
     }
 
@@ -321,7 +321,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
 
     @media (max-width: 575.98px) {
     
-      .hero-monograph-img { height: 50vh; }
+      .hero-monograph-img { height: 42vh; }
     
     }
 
@@ -555,13 +555,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
 	
 	
 
-    .hero-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 5.2vw, 4.5rem);
-      font-weight: 400;
-      line-height: 1.05;
-      color: #FFFFFF;
-    }
+
 
 
 
@@ -582,10 +576,73 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
 
 
 
+.hero-img-wrapper {
+      position: relative;
+      overflow: hidden;
+	   width: 100%;
+      
+    }
+
+
+ .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 5.2vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: #FFFFFF;
+	  max-width: 16ch;
+	  padding-bottom:1.6em;
+    }
+  
+  
+  
+  
+  
+  @media (max-width: 991px) {
+      
+	  
+	
+		 .hero-title {
+    
+	max-width: 16ch;
+	  padding-bottom:1.3em;
+    }
+  
+    }
+  
+  
+  
+  
+  
+  @media (max-width: 767px) {
+      
+	  
+	
+		 .hero-title {
+    
+	max-width: 16ch;
+	  padding-bottom:1.5em;
+    }
+  
+    }
+  
 
 
 
 
+  @media (max-width: 576px) {
+      
+	  
+	
+		.hero-title {
+    
+	max-width: 16ch;
+	  padding-bottom:1.3em;
+    }
+	
+    	  
+	  
+    }
 
 
 
@@ -895,7 +952,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
 <div class="position-relative overflow-hidden text-white pb-2 pb-sm-3 gsap-hero-stage" style="margin-top: 0px;">
 
   <!-- HERO CAROUSEL FRAME -->
-  <div class="editorial-img-wrapper hero-monograph-img position-relative w-100">
+  <div class="hero-img-wrapper hero-monograph-img ">
     <div class="hero-carousel-layer gsap-hero-media">
       <div id="heroCarousel" class="carousel slide carousel-fade w-100 h-100" data-bs-ride="carousel" data-bs-interval="3500">
         <div class="carousel-inner w-100 h-100">
@@ -917,16 +974,16 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
   </div>
 
   <!-- BOTTOM-ALIGNED EDITORIAL TEXT CONTENT -->
-   <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end pb-4 pb-md-5" style="z-index: 2;">
+   <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end " style="z-index: 2;">
       <div class="row w-100 align-items-end g-4">
         <div class="col-lg-8">
-          <span class="mask-line bg-transparent mb-1 mb-sm-3" style="display: inline-block;">
+          <span class="mask-line bg-transparent mb-1 mb-sm-2" style="display: inline-block;">
   <span class="mask-line-inner bg-transparent gsap-hero-line" style="display: inline-block;">
-    <span class="hero-kicker2">Practice &amp; Philosophy &mdash; Architecture &amp; Interiors</span>
+    <span class="hero-kicker2">Architecture &amp; Interior Design</span>
   </span>
 </span>
-          <h1 class="hero-title mb-0">
-            <span class="mask-line-inner bg-transparent gsap-hero-line mb-2 pb-2 mb-sm-5 pb-sm-3">Form follows stillness</span>
+          <h1 class="hero-title ">
+            <span class="mask-line-inner bg-transparent gsap-hero-line ">Form follows stillness</span>
           </h1>
         </div>
       </div>

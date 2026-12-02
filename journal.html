@@ -9,6 +9,12 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;500;600&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <!-- Google Fonts Import -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
 <style>
   :root { --journal-bg: #fff; --journal-text: #111; --journal-muted: #666; --journal-line: #e5e5e5; }
   html { width: 100%; min-width: 0; scroll-behavior: smooth; }
@@ -26,9 +32,9 @@
   .mask-line { display: block; overflow: hidden; }
   .mask-line-inner { display: block; will-change: transform, opacity; }
   .hero-kicker2 { display: inline-block; padding: 4px 8px; background: rgba(106,106,106,.35); color: rgba(255,255,255,.95); font-family: 'Montserrat',sans-serif; font-size: clamp(.58rem,1.1vw,.9rem); line-height: 20px; letter-spacing: .24em; text-transform: uppercase; }
-  .hero-title { margin: 0; color: #fff; font-family: 'Cormorant Garamond',serif; font-size: clamp(2rem,5.2vw,4.5rem); font-weight: 400; line-height: 1.05; }
-  @media (max-width: 991.98px) { .hero-monograph-img { height: 60vh; } }
-  @media (max-width: 575.98px) { .hero-monograph-img { height: 50vh; } .hero-kicker2 { background: transparent; } }
+  
+ 
+
 
   /* Journal heading */
   .journal-heading-block {  padding-bottom: 2rem; margin-bottom: 1rem; }
@@ -39,29 +45,44 @@
   .journal-content { padding: 0 12px 100px; }
   @media (min-width: 576px) { .journal-content { padding-left: 12px; padding-right: 12px; } }
   .article { min-width: 0; scroll-margin-top: 24px; }
-  .featured { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: clamp(28px,5vw,70px); align-items: center; padding-bottom: 68px; border-bottom: 1px solid var(--journal-line); }
+  
   .article-image { min-width: 0; overflow: hidden; background: #f4f4f4; }
   .article-image img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%); transition: filter .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
   .article:hover .article-image img { filter: grayscale(0); transform: scale(1.02); }
-  .featured .article-image { aspect-ratio: 1.12 / 1; }
+  
   .article-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 17px; color: var(--journal-muted); font-family: 'Montserrat',sans-serif; font-size: .7rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
   .article-meta span:last-child { white-space: nowrap; }
   .article-title { margin: 0 0 16px; font-family: 'Montserrat',sans-serif; font-weight: 400; line-height: 1.25; letter-spacing: .02em; text-transform: uppercase; }
-  .featured .article-title { font-size: 2rem; }
+
   .article-grid:not(.article-grid--three) .article-title, .article-grid:last-child .article-title { font-size: 1.5rem; }
   .article-grid--three .article-title { font-size: 1.25rem; }
   .article-summary { margin: 0 0 18px; color: var(--journal-muted); font-family: 'Montserrat',sans-serif; font-size: 13px; line-height: 1.7; }
-  .featured .article-summary { font-size: 1.025rem; }
+
   .article-grid:not(.article-grid--three) .article-summary, .article-grid:last-child .article-summary { font-size: .975rem; }
   .article-grid--three .article-summary { font-size: .875rem; }
-  .article-expansion { max-height: 0; overflow: hidden; opacity: 0; margin: 0; color: var(--journal-muted); font-family: 'Montserrat',sans-serif; font-size: .95rem; line-height: 1.8; transition: max-height .5s cubic-bezier(.16,1,.3,1), opacity .4s ease, margin .4s ease; }
-  .article-expansion.is-open { max-height: 1200px; opacity: 1; margin: 0 0 18px; }
+  
   .article-expansion p { margin: 0 0 12px; }
   .article-grid:not(.article-grid--three) .article-expansion, .article-grid:last-child .article-expansion { font-size: .925rem; line-height: 1.75; }
   .article-grid--three .article-expansion { font-size: .875rem; line-height: 1.7; }
 
   /* Original editorial link hover treatment */
-  .read-more { position: relative; display: inline-block; padding: 0; border: 0; background: transparent; color: #9a9a9a; cursor: pointer; font-family: 'Montserrat',sans-serif; font-size: .78rem; font-weight: 500; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; transition: color .3s ease; }
+  .read-more { position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #9a9a9a;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .78rem;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color .3s ease; }
   .read-more::after { content: ''; position: absolute; width: 100%; height: 1px; bottom: -2px; left: 0; background: #9a9a9a; transform: scaleX(0); transform-origin: right; transition: transform .3s ease, background-color .3s ease; }
   .read-more:hover { color: #1a1a1a; }
   .read-more:hover::after { transform: scaleX(1); transform-origin: left; background: #1a1a1a; }
@@ -72,11 +93,11 @@
   .article-grid--three .article-image { aspect-ratio: 1.25 / 1; margin-bottom: 18px; }
   .section-rule { margin: 68px 0 0; border: 0; border-top: 1px solid var(--journal-line); }
 
-  @media (max-width: 991.98px) { .featured { grid-template-columns: minmax(0,1fr); gap: 26px; } }
+  
   @media (max-width: 991.98px) {
     .journal-content { padding-bottom: 70px; }
-    .featured { grid-template-columns: minmax(0,1fr); gap: 26px; padding-bottom: 44px; }
-    .featured .article-image { aspect-ratio: 1.2 / 1; }
+ 
+    
     .article-grid, .article-grid--three { grid-template-columns: minmax(0,1fr); gap: 42px; padding-top: 44px; }
     .article-grid .article-image, .article-grid--three .article-image { aspect-ratio: 1.3 / 1; margin-bottom: 18px; }
     .section-rule { margin-top: 44px; }
@@ -101,6 +122,293 @@
  font-weight:300;
  line-height:1.1;
  }
+  
+ 
+
+
+.hero-img-wrapper {
+      position: relative;
+      overflow: hidden;
+	   width: 100%;
+      
+    }
+
+
+ .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 5.2vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: #FFFFFF;
+	  max-width: 16ch;
+	  padding-bottom:1.6em;
+    }
+  
+  
+  
+  
+  
+  @media (max-width: 991px) {
+      
+	  
+	
+		 .hero-title {
+    
+	max-width: 16ch;
+	  padding-bottom:1.3em;
+    }
+  
+    }
+  
+  
+  
+  
+  
+  @media (max-width: 767px) {
+      
+	  
+	
+		 .hero-title {
+    
+	max-width: 16ch;
+	  padding-bottom:1.5em;
+    }
+  
+    }
+  
+
+
+
+
+  @media (max-width: 576px) {
+      
+	  
+	
+		.hero-title {
+    
+	max-width: 16ch;
+	  padding-bottom:1.3em;
+    }
+	
+    	  
+	  
+    }
+
+
+ @media (max-width: 991.98px) {
+      .hero-monograph-img { height: 50vh; }
+    }
+
+    @media (max-width: 575.98px) {
+      .hero-monograph-img { height: 42vh; }
+    }
+
+
+ 
+ 
+ 
+ 
+ .featured {
+    display: grid;
+    grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr);
+    gap: clamp(32px,5vw,70px);
+    align-items: start;
+}
+
+
+
+.featured .article-image {
+    aspect-ratio: 1.08 / 1;
+    overflow: hidden;
+}
+
+.featured .article-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+.featured .article-image {
+    transition: transform .8s cubic-bezier(.16,1,.3,1);
+}
+
+.featured.expanded .article-image {
+    transform: scale(.96);
+}
+
+
+
+.featured .article-copy {
+    display:flex;
+    flex-direction:column;
+    gap: 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+.featured .read-more {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    width: fit-content;
+    margin-top: 1.5rem;
+}
+
+.article-section-title {
+    margin: 2.5rem 0 1rem;
+    font-family: 'Montserrat'!important;
+    font-size: 1.6rem;
+    font-weight: 400 !important;
+    line-height: 1.3;
+    color: #111;
+	margin-bottom:0.75em;
+}
+    
+@media (max-width: 991.98px) {
+
+    .featured {
+        grid-template-columns: 1fr;
+    }
+
+    .featured .article-image img {
+        min-height: auto;
+        height: auto;
+    }
+
+    .article-preview {
+        overflow: visible;
+    }
+
+    .article:not(.expanded) .article-preview::after {
+        display: none;
+    }
+}
+ 
+ 
+.article-fade {
+    position: relative;
+    //margin-bottom: 3rem;
+}
+
+.article-fade::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2rem;
+    height: 120px;
+    pointer-events: none;
+    z-index: 2;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,.75) 55%,
+        rgba(255,255,255,1) 100%
+    );
+}
+
+/* hide fade when article is open */
+.article-expansion.is-open ~ .article-fade::after {
+    display: none;
+}
+ 
+ 
+ 
+ .featured .read-more {
+    position: relative;
+    z-index: 3;
+}
+ 
+ 
+ .article.featured.expanded .article-fade::after {
+    opacity: 0;
+}
+ 
+ 
+ 
+
+@media (min-width: 992px) {
+
+    .featured.expanded {
+        align-items: start;
+    }
+
+    .featured .article-image {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+}
+
+}
+ 
+ 
+  
+  
+ .article-expansion {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin: 0;
+    transition:
+        max-height .8s cubic-bezier(.16,1,.3,1),
+        opacity .5s ease,
+        margin .5s ease;
+}
+
+.article-expansion.is-open {
+    max-height: 10000px;
+    opacity: 1;
+    margin: 0 0 18px;
+}
+  
+  
+  
+  
+  
+  
+ .featured .read-more {
+    margin: 1.5rem 0 0;
+} 
+  
+  
+  
+  
+  
+@media (max-width: 991.98px) {
+
+    .featured .article-image {
+        aspect-ratio: auto;
+        background: transparent;
+    }
+
+    .featured .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+}  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   
@@ -449,7 +757,7 @@
 <div class="position-relative overflow-hidden text-white pb-2 pb-sm-3 gsap-hero-stage" style="margin-top: 0px;">
 
   <!-- HERO CAROUSEL FRAME -->
-  <div class="editorial-img-wrapper hero-monograph-img position-relative w-100">
+   <div class="hero-img-wrapper hero-monograph-img ">
     <div class="hero-carousel-layer gsap-hero-media">
       <div id="heroCarousel" class="carousel slide carousel-fade w-100 h-100" data-bs-ride="carousel" data-bs-interval="3500">
         <div class="carousel-inner w-100 h-100">
@@ -470,21 +778,28 @@
     </div>
   </div>
 
-  <!-- BOTTOM-ALIGNED EDITORIAL TEXT CONTENT -->
-   <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end pb-4 pb-md-5" style="z-index: 2;">
+ 	
+	
+	 <!-- BOTTOM-ALIGNED EDITORIAL TEXT CONTENT -->
+   <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end " style="z-index: 2;">
       <div class="row w-100 align-items-end g-4">
         <div class="col-lg-8">
-          <span class="mask-line bg-transparent mb-1 mb-sm-3" style="display: inline-block;">
+          <span class="mask-line bg-transparent mb-1 mb-sm-2" style="display: inline-block;">
   <span class="mask-line-inner bg-transparent gsap-hero-line" style="display: inline-block;">
     <span class="hero-kicker2">Studio Archives & journals</span>
   </span>
 </span>
-          <h1 class="hero-title mb-0">
-            <span class="mask-line-inner bg-transparent gsap-hero-line mb-2 pb-2 mb-sm-5 pb-sm-3">CURATED PERSPECTIVES</span>
+          <h1 class="hero-title ">
+            <span class="mask-line-inner bg-transparent gsap-hero-line ">CURATED PERSPECTIVES</span>
           </h1>
         </div>
       </div>
     </div>
+	
+	
+	
+		
+	
 
 </div>
 
@@ -534,7 +849,158 @@
 	
 	
 	
-	
+	<article class="article featured mb-3 container journal-content mt-4 pt-4 mt-md-5 pt-md-5 px-3" id="vol-1">
+
+    <div class="article-image">
+        <img src="jnl1.jpg" alt="SHAW Magazine Launch Edition" loading="lazy">
+    </div>
+
+    <div class="article-copy">
+
+        <div class="article-meta">
+            <span>Vol. 01 / Editorial</span>
+            <span>Nov 2026</span>
+        </div>
+
+        <h2 class="article-title">
+            Introducing SHAW Magazine: The Launch of a New Design Publication
+        </h2>
+
+        <p class="fs-7 fw-light">
+            The inaugural edition of SHAW Magazine marks the beginning of a new editorial platform dedicated to architecture, design culture, visual storytelling, and the ideas shaping the contemporary built environment.
+        </p>
+
+        <h3 class="article-section-title">
+            Documenting Design Beyond the Image
+        </h3>
+
+        <p class="article-fade">
+            At a time when architecture and design are increasingly consumed through fleeting images, short-form content, and algorithm-driven trends, the need for thoughtful editorial discourse has never been greater. While the industry continues to produce extraordinary work, much of the conversation surrounding it has been reduced to surface-level observation.
+        </p>
+
+        <span class="article-expansion">
+
+            <p>
+                Projects are viewed but rarely examined. Spaces are admired but seldom understood. SHAW Magazine was created as a response to that condition. Conceived by SHAW Designs, the publication represents a commitment to documenting the ideas, research, influences and creative processes that shape contemporary design.
+            </p>
+
+            <h3 class="article-section-title">
+                The Editorial Vision
+            </h3>
+
+            <p>
+                More than a project showcase, the magazine exists as a platform for exploration. One where architecture, interiors, visual communication, digital culture and design thinking can be discussed with greater depth and permanence.
+            </p>
+
+            <p>
+                The design industry has become increasingly visual. While this accessibility has opened architecture and design to wider audiences than ever before, it has also created a culture where images often exist independently of context. Buildings become photographs. Interiors become mood boards. Design is judged within seconds rather than understood through investigation.
+            </p>
+
+            <p>
+                Yet behind every meaningful project lies something far more substantial. There are questions of place, materiality, proportion, culture and time. There are decisions that determine how a space will age, how daylight will move through a room, how materials weather, and how people inhabit an environment years after completion.
+            </p>
+
+            <p>
+                These are the conversations that most interest us. SHAW Magazine exists to create a platform where design can be explored with greater depth, clarity and permanence.
+            </p>
+
+            <h3 class="article-section-title">
+                A Platform for Design Culture
+            </h3>
+
+            <p>
+                At its core, SHAW Magazine is built around a simple belief: design matters because it shapes the way people experience the world. Architecture influences how cities emerge. Interiors affect how we live, work and connect. The objects, materials and environments that surround us contribute to our daily rituals and perceptions in ways both obvious and subtle.
+            </p>
+
+            <p>
+                Future editions will present a carefully curated mix of project features, essays, interviews, material studies, architectural commentary and design analysis. The publication will examine emerging movements, revisit influential precedents and investigate the ideas shaping contemporary practice across multiple disciplines.
+            </p>
+
+            <p>
+                Rather than pursuing trends, our editorial focus remains fixed on longevity, craftsmanship, innovation and cultural relevance.
+            </p>
+
+            <h3 class="article-section-title">
+                The SHAW Perspective
+            </h3>
+
+            <p>
+                The scope of SHAW Magazine extends beyond the boundaries of any single design discipline. Today's creative landscape is increasingly interconnected. Architecture influences branding. Digital design shapes physical experiences. Technology changes the way projects are conceived and communicated.
+            </p>
+
+            <p>
+                Recognising this shift, SHAW Magazine embraces a multidisciplinary perspective. Alongside architecture and interiors, future editions will explore visual communication, design technology, conceptual projects, creative strategy and emerging forms of contemporary expression.
+            </p>
+
+            <p>
+                Since its inception, SHAW Designs has been guided by an interest in timelessness over trend. Our work is rooted in the belief that enduring design is achieved not through excess, but through clarity. The most compelling solutions are often those defined by restraint, where proportion, light and craftsmanship take precedence over temporary fashion.
+            </p>
+
+            <h3 class="article-section-title">
+                Building an Archive
+            </h3>
+
+            <p>
+                Perhaps the most important ambition behind SHAW Magazine is its role as an archive. Publications have long served as cultural records, documenting the ideas, projects and movements that define different generations.
+            </p>
+
+            <p>
+                SHAW Magazine is intended to become a lasting record of creative exploration. Each edition will capture a moment in time, documenting projects, research, innovations and observations from within the studio and beyond.
+            </p>
+
+            <p>
+                Over the years, these volumes will form an evolving collection of work and ideas, charting the development of both SHAW Designs and the broader design landscape.
+            </p>
+
+            <h3 class="article-section-title">
+                The First Edition
+            </h3>
+
+            <p>
+                The launch edition establishes the editorial foundation upon which future volumes will build. Within these pages, readers will discover a curated selection of projects, studies and perspectives that reflect the values central to SHAW Designs: integrity of form, material authenticity, careful craftsmanship and a deep respect for the relationship between design and place.
+            </p>
+
+            <p>
+                Together, these features present a snapshot of where we are today while offering insight into where we believe design is heading tomorrow.
+            </p>
+
+            <h3 class="article-section-title">
+                A New Chapter
+            </h3>
+
+            <p>
+                The launch of SHAW Magazine represents more than the introduction of a publication. It marks the establishment of a new platform for documenting, questioning and celebrating design at its highest level.
+            </p>
+
+            <p>
+                As the publication evolves, it will continue to explore the projects, people, materials and ideas shaping the future of the built environment while remaining grounded in the values that define SHAW Designs: clarity, craftsmanship, innovation and enduring relevance.
+            </p>
+
+            <p>
+                This is the first volume. The first chapter. The first entry in what we hope will become a lasting archive of design thinking and creative exploration.
+            </p>
+
+            <p>
+                <strong>Welcome to SHAW Magazine.</strong><br>
+                A journal of architecture, design, culture and ideas.<br>
+                Volume One.<br>
+                The archive begins here.
+            </p>
+
+        </span>
+
+        <button class="read-more" type="button" aria-expanded="false">
+            Read Editorial <span aria-hidden="true">↗</span>
+        </button>
+
+    </div>
+
+</article>
+
+
+
+
+ <hr class=" border-1 opacity-25 my-2">	
 	
 	
 	
@@ -543,21 +1009,12 @@
 	
 	
 
-    <section class="container journal-content mt-5 pt-5 px-3" aria-label="Journal articles">
-      <article class="article featured" id="vol-1">
-        <div class="article-image"><img src="jnl1.jpg" alt="Monolithic Travertine Residence" loading="lazy"></div>
-        <div class="article-copy">
-          <div class="article-meta"><span>Vol. 01 / Projects</span><span>Nov 2026</span></div>
-          <h2 class="article-title">Monolithic Travertine Residence Set to Anchor Cape Town Coastline</h2>
-          <p class="article-summary">SHAW Interiors' latest private commission explores raw stone proportion and deep coastal thresholds, designed to age quietly alongside the Atlantic landscape.</p>
-          <div class="article-expansion">
-            <p>Positioned along the wind-carved granite slopes of the Atlantic Seaboard, SHAW Interiors' latest private residential commission is conceived as an exercise in geological permanence. Rather than competing with the dramatic ocean horizon, the architecture recedes into a series of cantilevered stone planes and sheltered courtyards.</p>
-            <p>Every interior threshold has been calibrated to temper harsh western glare. Honed unfilled travertine slabs run continuously from external terraces into the primary living volumes, dissolving the boundary between shelter and landscape while allowing shifting daylight to animate the raw pores of the stone.</p>
-            <p>Custom blackened bronze screens and monolithic timber joinery anchor the open plan, creating intimate zones of quiet retreat without interrupting spatial sightlines.</p>
-          </div>
-          <button class="read-more" type="button" aria-expanded="false">Read full monograph <span aria-hidden="true">↗</span></button>
-        </div>
-      </article>
+    <section class="container journal-content mt-3 pt-4 px-3" aria-label="Journal articles">
+    
+
+
+
+
 
       <div class="article-grid">
         <article class="article" id="vol-2">
@@ -765,23 +1222,25 @@
   <script src="image parallax.js"></script>
   <script src="desktop header peek.js"></script>
 
-  <!-- Smooth Accordion/Expansion Script -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      document.querySelectorAll(".article .read-more").forEach(button => {
-        button.addEventListener("click", () => {
-          const article = button.closest(".article");
-          const expansion = article && article.querySelector(".article-expansion");
-          if (!expansion) return;
-          const isOpen = expansion.classList.toggle("is-open");
-          button.setAttribute("aria-expanded", String(isOpen));
-          button.innerHTML = isOpen
-            ? 'Close Monograph <span aria-hidden="true">−</span>'
-            : 'Read Full Monograph <span aria-hidden="true">↗</span>';
-        });
-      });
-    });
-  </script>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
 
   <!-- =========================================================
        GSAP FADE-TO-BLACK PAGE TRANSITION CONTROLLER
@@ -1036,7 +1495,87 @@ document.addEventListener("DOMContentLoaded", () => {
   
   
   
-  
+ <script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    document.querySelectorAll('.read-more').forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            const article = button.closest('.article');
+            const expansion = article.querySelector('.article-expansion');
+
+            if (!expansion) return;
+
+            const isOpen = expansion.classList.toggle('is-open');
+
+            article.classList.toggle('expanded', isOpen);
+
+            const isFeatured = article.id === 'vol-1';
+
+            /*
+             * LOCK FEATURED ARTICLE TOP
+             * Prevents the text from visually shooting upward
+             */
+
+            if (isOpen && isFeatured && window.lenis) {
+
+                requestAnimationFrame(() => {
+
+                    window.lenis.scrollTo(article, {
+                        offset: -120,
+                        immediate: true
+                    });
+
+                });
+
+            }
+
+            button.setAttribute(
+                'aria-expanded',
+                String(isOpen)
+            );
+
+            button.innerHTML = isFeatured
+                ? (isOpen
+                    ? 'Close Editorial <span aria-hidden="true">−</span>'
+                    : 'Read Editorial <span aria-hidden="true">↗</span>')
+                : (isOpen
+                    ? 'Close Monograph <span aria-hidden="true">−</span>'
+                    : 'Read Full Monograph <span aria-hidden="true">↗</span>');
+
+            /*
+             * RETURN TO TOP OF FEATURED ARTICLE WHEN CLOSING
+             */
+
+            if (!isOpen && isFeatured) {
+
+                if (window.lenis) {
+
+                    window.lenis.scrollTo(article, {
+                        offset: -120,
+                        duration: 1,
+                        easing: t => 1 - Math.pow(1 - t, 4)
+                    });
+
+                } else {
+
+                    window.scrollTo({
+                        top: article.offsetTop - 120,
+                        behavior: 'smooth'
+                    });
+
+                }
+
+            }
+
+        });
+
+    });
+
+});
+</script>
+
   
   
   
