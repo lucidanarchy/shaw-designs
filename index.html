@@ -969,18 +969,7 @@ border-bottom: 20px solid #1a1a1a;
 </style>
 
 
-<style>
 
-
-
-
-
-
-
-
-
-
-</style>
 
 
 
@@ -1473,26 +1462,6 @@ border-bottom: 20px solid #1a1a1a;
  
  
  
- 
-
-
-
-
-
-
-
-
-
-<!-- =========================================================
-     DARK ARCHITECTURAL DIVIDER STRIP
-     ========================================================= 
-<div id="after-intro" class="container-fluid py-3  py-md-3 text-center position-relative divider-strip " style="z-index: 10; background-color:#1a1a1a;">
-  <div class="container d-flex align-items-center justify-content-center gap-4 ">
-    <div style="height: 1px; width: 60px; background: rgba(255,255,255,0.4);"></div>
-    <span class="slide-t-size" style="letter-spacing: 0.3em; ">shaw design 2026 &mdash; Architectural interior</span>
-    <div style="height: 1px; width: 60px; background: rgba(255,255,255,0.4);"></div>
-  </div>
-</div>-->
 
 
 
@@ -1510,13 +1479,13 @@ border-bottom: 20px solid #1a1a1a;
           </div>
         </div>
         <div class="col-lg-8">
-          <h2 class="text-uppercase  mb-4 trigger1" style="font-weight: 300; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.35; letter-spacing: 0.04em;">
-            Equilibrium of monolithic form and lived interior architecture.
-          </h2>
-          <p class=" mb-0 trigger1 " style="font-weight: 300; font-size: 1.1rem; line-height: 1.9; max-width: 65ch;">
-            From private residences to commercial landmarks, we design enduring environments grounded in honest materials, measured light, and architectural calm. Across our nine core disciplines—spanning interior architecture, custom millwork, lighting, and surface curation—every detail is resolved to age with quiet authority.
-          </p>
-        </div>
+  <h2 class="text-uppercase mb-4  scroll-word-reveal" style="font-weight: 300; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.35; letter-spacing: 0.04em; max-width: 40ch; ">
+    Equilibrium of monolithic form and lived interior architecture.
+  </h2>
+  <p class="mb-0  scroll-word-reveal" style="font-weight: 300; font-size: 1.1rem; line-height: 1.9; max-width: 65ch;">
+    From private residences to commercial landmarks, we design enduring environments grounded in honest materials, measured light, and architectural calm. Across our nine core disciplines—spanning interior architecture, custom millwork, lighting, and surface curation—every detail is resolved to age with quiet authority.
+  </p>
+</div>
       </div>
     </div>
 
@@ -1554,8 +1523,8 @@ border-bottom: 20px solid #1a1a1a;
             <p class="pullquote-large-text2 mb-0 px-3">
               &ldquo; We are bespoke interior architects, we curate the subtle texture of human living.&rdquo;
             </p>
-            <footer class="text-uppercase tracking-wider mb-0 mt-3 pt-2 px-3">
-              <strong class="text-dark fs-8 pl-2">Shaw Interiors</strong> &mdash; <span class="text-muted fs-8">Design Manifesto</span>
+            <footer class="text-uppercase tracking-wider mb-0 mt-2 pt-2 px-3">
+              <strong class="text-dark fs-8 pl-2">Shaw Designs</strong> &mdash; <span class="text-muted fs-8">Design Manifesto</span>
             </footer>
           </blockquote>
         </div>
@@ -1596,64 +1565,6 @@ border-bottom: 20px solid #1a1a1a;
   
 
 
-  
-  
-  
-  
-  
-<!-- =========================================================
-     AUTO-SLIDING ARCHITECTURAL BANNER STRIP (CONFLICT-FREE)
-     ========================================================= 
-<div class="container-fluid py-4 py-md-5 my-2 my-md-5 text-center position-relative overflow-hidden trigger1" style="z-index: 10; background-color:#1a1a1a;">
-  <div class="shaw-text-slider-wrap">
-    <div class="shaw-text-slider-track">
-      
-    
-      <div class="shaw-text-slide">
-        <div class="container d-flex align-items-center justify-content-center gap-4">
-          
-          <span class="slide-t-size" style="letter-spacing: 0.3em;">&mdash; 01. known for Design &mdash;</span>
-         
-        </div>
-      </div>
-
-   
-      <div class="shaw-text-slide">
-        <div class="container d-flex align-items-center justify-content-center gap-4">
-       
-          <span class="slide-t-size" style="letter-spacing: 0.3em;">&mdash; 02. Bespoke desin Architecture &mdash;</span>
-        
-        </div>
-      </div>
-
-   
-      <div class="shaw-text-slide">
-        <div class="container d-flex align-items-center justify-content-center gap-4">
-         
-          <span class="slide-t-size" style="letter-spacing: 0.3em;">&mdash; 03. Timeless Spatial Curation &mdash;</span>
-        
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div> --> 
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   
   
   
@@ -3954,7 +3865,71 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
 
+    document.querySelectorAll(".col-lg-8").forEach((col) => {
+      const targets = col.querySelectorAll(".scroll-word-reveal");
+      if (!targets.length) return;
+
+      const allWords = [];
+
+      targets.forEach((el) => {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) {
+          if (walker.currentNode.nodeValue.trim()) {
+            textNodes.push(walker.currentNode);
+          }
+        }
+
+        textNodes.forEach((node) => {
+          const frag = document.createDocumentFragment();
+          const parts = node.nodeValue.split(/(\s+)/);
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const span = document.createElement("span");
+              span.className = "sw-word";
+              span.textContent = part;
+              frag.appendChild(span);
+              allWords.push(span);
+            }
+          });
+          node.parentNode.replaceChild(frag, node);
+        });
+      });
+
+      if (!allWords.length) return;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: col,
+          start: "top 82%",
+          end: "bottom 50%",
+          scrub: 0.2,
+          invalidateOnRefresh: true
+        }
+      });
+
+      tl.fromTo(
+        allWords,
+        { color: "#b8b8b8" },
+        {
+          color: "#1a1a1a",
+          stagger: { each: 0.55, from: "start" },
+          ease: "none"
+        }
+      );
+    });
+
+    ScrollTrigger.refresh();
+  });
+</script>
 
 
 

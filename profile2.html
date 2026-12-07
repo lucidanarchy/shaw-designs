@@ -158,7 +158,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
     }
 
     @media (max-width: 991.98px) {
-      .hero-monograph-img { height: 50vh;  }
+      .hero-monograph-img { height: 60vh;  }
       .profile-feature-tall { height: 420px; }
       .profile-plate-tall { height: 440px; min-height: 340px; }
       .profile-closing-img { height: 420px; }
@@ -175,7 +175,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
         margin-left: 0 !important;
         margin-right: 0 !important;
       }
-      .hero-monograph-img { height: 42vh;  }
+      .hero-monograph-img { height: 50vh;  }
       .profile-feature-tall { height: 340px; }
       .profile-plate-tall { height: 320px; min-height: 280px; }
       .profile-closing-img { height: 300px; }
@@ -269,65 +269,77 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
     }
 
 
-     .hero-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.6rem, 5.2vw, 4.5rem);
-      font-weight: 400;
-      line-height: 1.05;
-      color: #FFFFFF;
-	  max-width: 16ch;
-	  padding-bottom:1.6em;
+    .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 5.2vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: #FFFFFF;
+    max-width: 16ch;
+}
+  
+  
+  
+  
+  
+  
+ .hero-content-wrap {
+    padding-bottom: clamp(120px, 12vh, 220px);
+}
+
+@media (max-height: 850px) {
+
+    .hero-content-wrap {
+        padding-bottom: 80px;
     }
+
+}
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   
   
   
   @media (max-width: 991px) {
-      
-	  
-	
-		 .hero-title {
-    
-	max-width: 16ch;
-	  padding-bottom:1.3em;
-    }
-  
-    }
-  
-  
-  
-  
-  
-  @media (max-width: 767px) {
-      
-	  
-	
-		 .hero-title {
-    
-	max-width: 16ch;
-	  padding-bottom:1.5em;
-    }
-  
-    }
-  
 
-
-
-
-  @media (max-width: 576px) {
-      
-	  
-	
-		.hero-title {
-    
-	max-width: 16ch;
-	  padding-bottom:1.3em;
+    .hero-content-wrap {
+        padding-bottom: 60px;
     }
-	
-    	  
-	  
+
+}
+
+@media (max-width: 767px) {
+
+    .hero-content-wrap {
+        padding-bottom: 50px;
     }
+
+}
+
+@media (max-width: 576px) {
+
+    .hero-content-wrap {
+        padding-bottom: 40px;
+    }
+
+}
+  
+  
+  
+ 
+  
+  
+  
+  
+  
+  
   
   
   
@@ -735,7 +747,7 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
   </div>
 
   <!-- BOTTOM-ALIGNED EDITORIAL TEXT CONTENT -->
-   <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end " style="z-index: 2;">
+   <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end hero-content-wrap" style="z-index: 2;">
       <div class="row w-100 align-items-end g-4">
         <div class="col-lg-8">
           <span class="mask-line bg-transparent mb-1 mb-sm-2" style="display: inline-block;">
@@ -787,10 +799,10 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
           </div>
         </div>
         <div class="col-lg-8">
-          <h2 class="text-uppercase mb-4 trigger1" style="font-weight: 300; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.35; letter-spacing: 0.04em;">
+          <h2 class="text-uppercase mb-4 scroll-word-reveal" style="font-weight: 300; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.35; letter-spacing: 0.04em; max-width: 40ch;">
             We curate the subtle texture of human living through raw geometry.
           </h2>
-          <p class="text-secondary mb-0 trigger1" style="font-weight: 300; font-size: 1.05rem; line-height: 1.9; max-width: 65ch;">
+          <p class="scroll-word-reveal mb-0 " style="font-weight: 300; font-size: 1.05rem; line-height: 1.9; max-width: 65ch;">
             Operating across South Africa and international destinations, SHAW Interiors approaches spatial design as an immersive dialogue between structural proportion, light movement, and sensory warmth.
           </p>
         </div>
@@ -1632,7 +1644,71 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
 
+    document.querySelectorAll(".col-lg-8").forEach((col) => {
+      const targets = col.querySelectorAll(".scroll-word-reveal");
+      if (!targets.length) return;
+
+      const allWords = [];
+
+      targets.forEach((el) => {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) {
+          if (walker.currentNode.nodeValue.trim()) {
+            textNodes.push(walker.currentNode);
+          }
+        }
+
+        textNodes.forEach((node) => {
+          const frag = document.createDocumentFragment();
+          const parts = node.nodeValue.split(/(\s+)/);
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const span = document.createElement("span");
+              span.className = "sw-word";
+              span.textContent = part;
+              frag.appendChild(span);
+              allWords.push(span);
+            }
+          });
+          node.parentNode.replaceChild(frag, node);
+        });
+      });
+
+      if (!allWords.length) return;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: col,
+          start: "top 82%",
+          end: "bottom 50%",
+          scrub: 0.2,
+          invalidateOnRefresh: true
+        }
+      });
+
+      tl.fromTo(
+        allWords,
+        { color: "#b8b8b8" },
+        {
+          color: "#1a1a1a",
+          stagger: { each: 0.55, from: "start" },
+          ease: "none"
+        }
+      );
+    });
+
+    ScrollTrigger.refresh();
+  });
+</script>
 
 
 

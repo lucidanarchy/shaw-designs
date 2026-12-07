@@ -24,6 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
   
   <!-- GSAP & ScrollTrigger CDNs -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -32,44 +33,12 @@
   
    <style>
     body {
-      background-color: #0d0d0d;
-      color: #1D1D1D;
+      
       font-family: 'Montserrat', sans-serif;
       
     }
 
-    .bg-dark-pillar { background-color: #35322F; }
-    .bg-dark-pillar-right { background-color: #45403B; }
     
-    .label-line::before {
-      content: '';
-      display: inline-block;
-      width: 20px;
-      height: 1px;
-      background-color: #62605D;
-      margin-right: 8px;
-      vertical-align: middle;
-    }
-
-    .top-right-dark-panel {
-      background: linear-gradient(160deg, #383431 0%, #2e2a27 60%, #433932 100%);
-      position: relative;
-    }
-
-    .btn-view-project {
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .btn-view-project:hover {
-      background-color: #1D1D1D !important;
-      color: #FFFFFF !important;
-    }
-
-    .hero-image-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
 
     /* =========================================================
    GSAP SCROLL IMAGE REVEAL STYLES (ENFORCED WHITE BACKING)
@@ -94,9 +63,7 @@
   
   <style>
   
- html {
-    scroll-behavior: smooth;
-}
+
 
 .gsap-page-curtain {
     position: fixed;
@@ -122,47 +89,7 @@
   
   
  <style>
-    html, body {
-      width: 100%;
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden !important;
-      background-color: #ffffff;
-      color: #111111;
-      font-family: 'Montserrat', sans-serif;
-      scroll-behavior: smooth;
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-      font-family: 'Montserrat', sans-serif !important;
-	  //font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
-      font-weight: 300 !important;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    /* Fluid Monograph Title Scaling */
-    .monograph-main-title {
-      font-size: clamp(1.65rem, 4.2vw, 2.85rem);
-      line-height: 1.2;
-      letter-spacing: 3px;
-    }
-
-    .tracking-widest { letter-spacing: 0.25em; }
-    .tracking-wider { letter-spacing: 0.1em; }
-    .fs-9 { font-size: 0.7rem; }
-    .fs-8 { font-size: 0.78rem; }
-
-    /* Anchor Scroll Offset for Fixed Header */
-    section[id] {
-      scroll-margin-top: 75px;
-    }
-
-    /* Asymmetrical Monograph Layout Styles */
-    .monograph-header {
-      border-bottom: 1px solid #e5e5e5;
-      padding: 5rem 0 3rem 0;
-    }
+    
 
     .editorial-img-wrapper {
       position: relative;
@@ -185,7 +112,7 @@
     }
 
     /* Responsive Asymmetrical Heights */
-    .hero-monograph-img { height: 110vh; min-height: 500px; }
+    .hero-monograph-img { height: 100vh; min-height: 500px; }
     .feature-monograph-img { height: 95vh; }
     
     /* Asymmetrical Detail Grid Heights */
@@ -454,7 +381,126 @@ height: 105vh;
 </style>
 
 
+<style>
 
+.hero-kicker2 {
+     
+      //font-size: 0.85rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.95);
+	  padding: 4px 8px;
+	  // background-color: #6a6a6a;
+	   background-color: rgba(106, 106, 106, 0.35);
+	   //background-color: rgba(0, 0, 0, 0.35);
+	   display: inline-block;
+	   font-size: clamp(0.58rem, 1.1vw, 0.90rem);
+	   line-height:20px;
+    }
+
+
+.hero-img-wrapper {
+      position: relative;
+      overflow: hidden;
+	   width: 100%;
+      
+    }
+
+
+    .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 5.2vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: #FFFFFF;
+    max-width: 16ch;
+	text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+  
+  
+  
+  
+  
+  
+ .hero-content-wrap {
+    padding-bottom: clamp(120px, 12vh, 220px);
+}
+
+@media (max-height: 850px) {
+
+    .hero-content-wrap {
+        padding-bottom: 80px;
+    }
+
+}
+  
+  
+
+  
+  
+  @media (max-width: 991px) {
+
+    .hero-content-wrap {
+        padding-bottom: 60px;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .hero-content-wrap {
+        padding-bottom: 50px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .hero-content-wrap {
+        padding-bottom: 40px;
+    }
+
+}
+  
+
+
+
+
+
+
+
+
+.hero-dark-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.32) 55%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  opacity: 1;
+  transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+//.gsap-hero-stage:hover .hero-dark-scrim {
+  opacity: 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
 
 
   
@@ -660,7 +706,7 @@ height: 105vh;
                       </div>
                     </a>
 
-                    <a href="projects5.html#project-02" class="mega-item" data-preview-img="build141.jpg" data-preview-title="02 / Commercial Works" data-preview-sub="Commercial Metros">
+                    <a href="projects5.html#project-02" class="mega-item" data-preview-img="build106.webp" data-preview-title="02 / Commercial Works" data-preview-sub="Commercial Metros">
                       <span class="mega-num">02</span>
                       <div>
                         <span class="item-title">Commercial Works</span>
@@ -762,11 +808,34 @@ height: 105vh;
        ========================================================================= -->
   <section id="commercial" class="bg-white text-dark">
     <!-- 1. FULL-BLEED HERO PHOTOGRAPH -->
-    <div class="container-fluid px-0">
-      <div class="editorial-img-wrapper" >
-        <img src="build101.webp" alt="The Concrete Monolith Hero" class="editorial-img hero-monograph-img" >
+   <!-- 1. FULL-BLEED HERO PHOTOGRAPH -->
+<div class="container-fluid px-0 position-relative gsap-hero-stage" style="overflow: hidden;">
+  <div class="editorial-img-wrapper">
+    <img src="build101.webp" alt="The Concrete Monolith Hero" class="editorial-img hero-monograph-img gsap-hero-media">
+  </div>
+
+
+<div class="hero-dark-scrim"></div>
+
+
+  <!-- BOTTOM-ALIGNED EDITORIAL TEXT CONTENT -->
+  <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end hero-content-wrap" style="z-index: 2;">
+    <div class="row w-100 align-items-end g-4">
+      <div class="col-lg-8">
+        <span class=" bg-transparent mb-1 mb-sm-2" style="display: inline-block;">
+          <span class="mask-line-inner bg-transparent gsap-hero-line" style="display: inline-block;">
+            <span class="hero-kicker2">Structural Mass &amp; Form</span>
+          </span>
+        </span>
+        <h1 class="hero-title">
+          <span class=" bg-transparent" style="display: block;">
+            <span class="mask-line-inner bg-transparent gsap-hero-line" style="display: block;">Cast concrete & framed</span>
+          </span>
+        </h1>
       </div>
     </div>
+  </div>
+</div>
 
 
 
@@ -839,17 +908,15 @@ height: 105vh;
           </div>
         </div>
         <div class="col-lg-8">
-          <h2 class="text-uppercase  mb-4 trigger1" style="font-weight: 300; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.35; letter-spacing: 0.04em;">
+          <h2 class="mn-pg-heading  mb-4 scroll-word-reveal" >
             Defining a Contemporary Urban Landmark & topography
           </h2>
-          <p class=" mb-0 trigger1 " style="font-weight: 300; font-size: 1.1rem; line-height: 1.9; max-width: 65ch;">
+          <p class=" mb-0 mn-pg-txt scroll-word-reveal " >
             The project centres on a commercial building that establishes its identity through height, transparency and a disciplined façade composition. The tower's reflective exterior creates a changing relationship with the sky, while the lower podium provides a more immediate connection to the surrounding urban environment.
           </p>
         </div>
       </div>
     </div>
-
-
 
 
 
@@ -869,9 +936,10 @@ height: 105vh;
           <div class="gsap-reveal-box trigger1" >
             <img src="build101.webp" alt="The Design Approach" class="gsap-reveal-img  project-tall-img1 trigger1">
           </div>
-          <span class="d-block text-uppercase text-muted mt-3 trigger1" style="font-size: 0.68rem; letter-spacing: 0.2em;">
-            Plate 01 &mdash; Western Facade Elevation
-          </span>
+         <div class="d-flex justify-content-between border-top border-dark border-opacity-25 pt-2 mt-3 trigger1">
+              <span class="text-uppercase text-muted" style="font-size: 0.68rem; letter-spacing: 0.18em;">Photo 01</span>
+              <span class="text-uppercase text-dark" style="font-size: 0.68rem; letter-spacing: 0.15em;">front street view</span>
+            </div>
         </div>
 
         <div class="col-lg-5 ps-lg-5">
@@ -879,27 +947,27 @@ height: 105vh;
             <span class="text-uppercase text-white trigger1   fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">
               02 / Methodology
             </span>
-            <h3 class="text-uppercase trigger1 mb-5 pt-4 " style="font-weight: 300; font-size: 2em; line-height: 1.3; letter-spacing: 0.04em;">
+            <h3 class="text-uppercase trigger1 mb-5 pt-4 meth-spat-pal-hd " >
               Three Core Principles
             </h3>
             <div class=" pt-2 mb-4 ">
               <div class="d-flex justify-content-between align-items-baseline mb-2">
-                <h5 class="text-uppercase mb-0 fw-semibold trigger1" style="font-size: 1rem;  letter-spacing: 0.15em; color:#5a5a5a">Materiality</h5>
-                <span class="text-secondry fw-semibold" style="font-size: 0.9rem; letter-spacing: 0.15em;">01</span>
+                <h5 class="core-prin-subhd mb-0  trigger1" >Materiality</h5>
+                <span class="text-secondry fw-semibold trigger1" style="font-size: 0.9rem; letter-spacing: 0.15em;">01</span>
               </div>
               <p class=" small trigger1 mb-0" style="line-height: 1.75; font-weight: 300;">Exposed board-marked concrete and structural low-iron glass establish a distinctive, tactile architectural language.</p>
             </div>
-            <div class="border-top border-dark border-opacity-25 pt-3 mb-4 ">
+            <div class="border-top border-dark border-opacity-25 pt-3 mb-4 trigger1 ">
               <div class="d-flex justify-content-between align-items-baseline mb-2">
-                <h5 class="text-uppercase mb-0 trigger1 fw-semibold" style="font-size: 0.9em;  letter-spacing: 0.15em; color:#5a5a5a">Composition</h5>
-                <span class="text-secondry fw-semibold" style="font-size: 0.9rem; letter-spacing: 0.15em;">02</span>
+                <h5 class="core-prin-subhd mb-0 trigger1 " >Composition</h5>
+                <span class="text-secondry fw-semibold trigger1" style="font-size: 0.9rem; letter-spacing: 0.15em;">02</span>
               </div>
               <p class=" trigger1 small mb-0" style="line-height: 1.75; font-weight: 300;">Strong horizontal slabs and vertical shading louvres create rigorous visual structure and dynamic shadow play.</p>
             </div>
-            <div class="border-top border-dark border-opacity-25 pt-3 ">
+            <div class="border-top border-dark border-opacity-25 pt-3 trigger1 ">
               <div class="d-flex justify-content-between align-items-baseline mb-2">
-                <h5 class="text-uppercase mb-0 trigger1 fw-semibold" style="font-size: 0.9rem;  letter-spacing: 0.15em; color:#5a5a5a">Context</h5>
-                <span class="text-secondry fw-semibold" style="font-size: 0.9rem; letter-spacing: 0.15em;">03</span>
+                <h5 class="core-prin-subhd mb-0 trigger1 " >Context</h5>
+                <span class="text-secondry fw-semibold trigger1" style="font-size: 0.9rem; letter-spacing: 0.15em;">03</span>
               </div>
               <p class=" trigger1 small mb-0" style="line-height: 1.75; font-weight: 300;">The building directly responds to its surrounding urban fabric, balancing monolithic weight with open pedestrian thresholds.</p>
             </div>
@@ -914,7 +982,7 @@ height: 105vh;
         <div class="col-lg-6">
           <div class="project-sticky-inner">
             <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">03 / Spatial</span>
-            <h3 class="text-uppercase mb-0 trigger1 pb-4 mt-3 " style="font-weight: 300; font-size: 2.2rem; letter-spacing: 0.04em;">A Layered Approach to Architecture</h3>
+            <h3 class="text-uppercase mb-0 trigger1 pb-4 mt-3 meth-spat-pal-hd">A Layered Approach to Architecture</h3>
           </div>
         </div>
         <div class="col-lg-6 text-lg-end mt-lg-0">
@@ -949,7 +1017,7 @@ height: 105vh;
           <!-- Fig. 03: Full-width text taking up the entire right column space -->
           <div class="pt-3 ">
             <span class="text-uppercase text-white trigger1  fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">Perspective</span>
-            <h5 class="text-uppercase mb-3 trigger1 mt-4" style="font-weight: 400; font-size: 2rem; letter-spacing: 0.12em;">The Public Arrival <br>Experience</h5>
+            <h5 class="text-uppercase mb-3 trigger1 mt-4 meth-spat-pal-hd" >The Public Arrival <br>Experience</h5>
             <p class=" mb-0 trigger1" style="font-weight: 300; font-size: 1.1rem; line-height: 1.85;">The building's projecting entrance structure establishes a clear architectural threshold. Glazed frontage, sheltered edges and the relationship between the main building and its surrounding landscape contribute to a more legible arrival.</p>
 			
           </div>
@@ -960,12 +1028,12 @@ height: 105vh;
     </div>
 
     <!-- 5. MATERIALS -->
-    <div class="container px-4 px-sm-3 pt-3 pt-md-5 mt-5" style="">
+    <div class="container px-4 px-sm-3 pt-3 pt-md-5 mt-5" >
       <div class="row align-items-start g-5 opacity-fade-block">
         <div class="col-lg-5 order-2 order-lg-1 pe-lg-5">
           <div class="project-sticky-inner">
             <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">04 / Palette</span>
-            <h3 class="text-uppercase mb-4 trigger1 mt-3" style="font-weight: 300; font-size: 2rem; line-height: 1.3; letter-spacing: 0.04em;">Architectural and Structural Expression</h3>
+            <h3 class="text-uppercase mb-4 trigger1 mt-3 meth-spat-pal-hd" >Architectural and Structural Expression</h3>
             <p class=" mb-4 trigger1" style="font-weight: 300; font-size: 0.95rem; line-height: 1.85;">Our material selection rejects superficial finishes in favor of components that age with integrity. Raw cast concrete surfaces capture changing atmospheric conditions throughout the day.</p>
             <div class="border-top border-dark border-opacity-25 pt-3 trigger1">
               <div class="py-2 text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.15em;">01. Light-toned architectural cladding</div>
@@ -979,7 +1047,10 @@ height: 105vh;
           <div class="gsap-reveal-box" >
             <img src="build156.webp" alt="Material Close Up" class="gsap-reveal-img  project-tall-img1 trigger1">
           </div>
-          <span class="d-block text-uppercase text-muted mt-3 text-end trigger1" style="font-size: 0.68rem; letter-spacing: 0.2em;">Plate 02 &mdash; Surface Patina &amp; Joinery Detail</span>
+           <div class="d-flex justify-content-between border-top border-dark border-opacity-25 pt-2 mt-3 trigger1">
+              <span class="text-uppercase text-muted" style="font-size: 0.68rem; letter-spacing: 0.18em;">Photo 02</span>
+              <span class="text-uppercase text-dark" style="font-size: 0.68rem; letter-spacing: 0.15em;">close front view</span>
+            </div>
         </div>
       </div>
     </div>
@@ -987,10 +1058,13 @@ height: 105vh;
     <!-- 6. CONCLUSION -->
     <div class="container px-4 px-sm-3 " style="padding-top: 5rem; padding-bottom: 5rem;">
       <div class="gsap-reveal-box mb-3 opacity-fade-block" >
-        <img src="build157.webp" alt="Final Monograph View" class="gsap-reveal-img  project-tall-img4 trigger1">
+        <img src="build160.avif" alt="Final Monograph View" class="gsap-reveal-img  project-tall-img4 trigger1">
 		
       </div>
-	  <span class="d-block text-uppercase text-muted mt-1 text-end trigger1" style="font-size: 0.68rem; letter-spacing: 0.2em;">Plate 02 &mdash; Surface Patina &amp; Joinery Detail</span>
+	   <div class="d-flex justify-content-between border-top border-dark border-opacity-25 pt-2 mt-3 trigger1">
+              <span class="text-uppercase text-muted" style="font-size: 0.68rem; letter-spacing: 0.18em;">Photo 03</span>
+              <span class="text-uppercase text-dark" style="font-size: 0.68rem; letter-spacing: 0.15em;">front wide view</span>
+            </div>
 	  
       <div class="row pt-5 opacity-fade-block">
         <div class="col-lg-3 mb-3 mb-lg-0">
@@ -1002,8 +1076,8 @@ height: 105vh;
           </div>
         </div>
         <div class="col-lg-7">
-          <h3 class="text-uppercase mb-3 trigger1" style="font-weight: 300; font-size: 2.2rem; letter-spacing: 0.04em;">An Architectural Identity for Public Infrastructure</h3>
-          <p class=" mb-0 trigger1" style="font-weight: 300; font-size: 1.05rem; line-height: 1.85;">The completed building establishes a strong institutional presence through its distinctive roof geometry, layered elevations and extensive glazing. Its architecture combines a recognisable external identity with a clear relationship to the surrounding public environment.</p>
+          <h3 class="mb-3 outc-heading scroll-word-reveal">An Architectural Identity for Public Infrastructure</h3>
+          <p class=" mb-0 outc-txt scroll-word-reveal" >The completed building establishes a strong institutional presence through its distinctive roof geometry, layered elevations and extensive glazing. Its architecture combines a recognisable external identity with a clear relationship to the surrounding public environment.</p>
         </div>
       </div>
     </div>
@@ -1027,11 +1101,52 @@ height: 105vh;
        ========================================================================= -->
   <section id="commercial" class="bg-white text-dark">
     <!-- 1. FULL-BLEED HERO PHOTOGRAPH -->
-     <div class="container-fluid px-0">
-      <div class="editorial-img-wrapper" >
-        <img src="build141.jpg" alt="The Concrete Monolith Hero" class="editorial-img hero-monograph-img" >
+   
+
+<div class="container-fluid px-0 position-relative gsap-hero-stage" style="overflow: hidden;">
+  <div class="editorial-img-wrapper">
+    <img src="build106.webp" alt="The Concrete Monolith Hero" class="editorial-img hero-monograph-img gsap-hero-media">
+  </div>
+
+
+<div class="hero-dark-scrim"></div>
+
+
+
+
+  <!-- BOTTOM-ALIGNED EDITORIAL TEXT CONTENT -->
+  <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end hero-content-wrap" style="z-index: 2;">
+    <div class="row w-100 align-items-end g-4">
+      <div class="col-lg-8">
+        <span class=" bg-transparent mb-1 mb-sm-2" style="display: inline-block;">
+          <span class="mask-line-inner bg-transparent gsap-hero-line" style="display: inline-block;">
+            <span class="hero-kicker2">Coastal Residence • Clifton</span>
+          </span>
+        </span>
+        <h1 class="hero-title">
+          <span class=" bg-transparent" style="display: block;">
+            <span class="mask-line-inner bg-transparent gsap-hero-line" style="display: block;">Anchored to the coast</span>
+          </span>
+        </h1>
       </div>
     </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1101,10 +1216,10 @@ height: 105vh;
           </div>
         </div>
         <div class="col-lg-8">
-          <h2 class="text-uppercase mb-4 trigger1" style="font-weight: 300; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.35; letter-spacing: 0.04em;">
+          <h2 class="text-uppercase mb-4 scroll-word-reveal mn-pg-heading" >
             A New Expression of Coastal Residential Living
           </h2>
-          <p class=" mb-0 trigger1 " style="font-weight: 300; font-size: 1.1rem; line-height: 1.9; max-width: 65ch;">
+          <p class=" mb-0 scroll-word-reveal mn-pg-txt" >
             The development explores a contemporary approach to multi-unit coastal living, bringing together individual residential spaces within a consistent architectural language. Repeated structural frames, recessed balconies and carefully positioned openings create a recognisable identity while allowing each residence a degree of privacy and outdoor connection.
           </p>
         </div>
@@ -1116,11 +1231,12 @@ height: 105vh;
       <div class="row align-items-start g-5 opacity-fade-block">
         <div class="col-lg-7">
           <div class="gsap-reveal-box trigger1" >
-            <img src="build106.webp" alt="The Design Approach" class="gsap-reveal-img project-tall-img1 trigger1">
+            <img src="build158.avif" alt="The Design Approach" class="gsap-reveal-img project-tall-img1 trigger1">
           </div>
-          <span class="d-block text-uppercase text-muted mt-3 trigger1" style="font-size: 0.68rem; letter-spacing: 0.2em;">
-            Plate 01 &mdash; Western Facade Elevation
-          </span>
+           <div class="d-flex justify-content-between border-top border-dark border-opacity-25 pt-2 mt-3 trigger1">
+              <span class="text-uppercase text-muted" style="font-size: 0.68rem; letter-spacing: 0.18em;">Photo 01</span>
+              <span class="text-uppercase text-dark" style="font-size: 0.68rem; letter-spacing: 0.15em;">front angled view</span>
+            </div>
         </div>
 
         <div class="col-lg-5 ps-lg-5">
@@ -1128,27 +1244,27 @@ height: 105vh;
             <span class="text-uppercase text-white trigger1   fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">
               02 / Methodology
             </span>
-            <h3 class="text-uppercase trigger1 mb-5 pt-4 " style="font-weight: 300; font-size: 2em; line-height: 1.3; letter-spacing: 0.04em;">
+            <h3 class="meth-spat-pal-hd trigger1 mb-5 pt-4 ">
               Residential Living Tenets
             </h3>
             <div class=" pt-2 mb-4 ">
-              <div class="d-flex justify-content-between align-items-baseline mb-2">
-                <h5 class="text-uppercase mb-0 fw-semibold trigger1" style="font-size: 1rem;  letter-spacing: 0.15em; color:#5a5a5a">Repetition and Rhythm</h5>
-                <span class="text-secondry fw-semibold" style="font-size: 0.9rem; letter-spacing: 0.15em;">01</span>
+              <div class="d-flex justify-content-between align-items-baseline mb-2 ">
+                <h5 class="core-prin-subhd mb-0  trigger1" >Repetition and Rhythm</h5>
+                <span class="text-secondry fw-semibold trigger1" style="font-size: 0.9rem; letter-spacing: 0.15em;">01</span>
               </div>
-              <p class=" small trigger1 mb-0" style="line-height: 1.75; font-weight: 300;">A consistent arrangement of projecting frames and recessed openings establishes a strong visual rhythm across the residential elevation.</p>
+              <p class=" small trigger1 mb-0 " style="line-height: 1.75; font-weight: 300;">A consistent arrangement of projecting frames and recessed openings establishes a strong visual rhythm across the residential elevation.</p>
             </div>
-            <div class="border-top border-dark border-opacity-25 pt-3 mb-4 ">
+            <div class="border-top border-dark border-opacity-25 pt-3 mb-4 trigger1 ">
               <div class="d-flex justify-content-between align-items-baseline mb-2">
-                <h5 class="text-uppercase mb-0 trigger1 fw-semibold" style="font-size: 0.9em;  letter-spacing: 0.15em; color:#5a5a5a">Privacy and Screening</h5>
-                <span class="text-secondry fw-semibold" style="font-size: 0.9rem; letter-spacing: 0.15em;">02</span>
+                <h5 class="core-prin-subhd mb-0 trigger1 " >Privacy and Screening</h5>
+                <span class="text-secondry fw-semibold trigger1" style="font-size: 0.9rem; letter-spacing: 0.15em;">02</span>
               </div>
               <p class=" trigger1 small mb-0" style="line-height: 1.75; font-weight: 300;">Perforated screens and recessed balcony spaces introduce layers of privacy while allowing daylight and filtered views into the residences.</p>
             </div>
-            <div class="border-top border-dark border-opacity-25 pt-3 ">
+            <div class="border-top border-dark border-opacity-25 pt-3 trigger1 ">
               <div class="d-flex justify-content-between align-items-baseline mb-2">
-                <h5 class="text-uppercase mb-0 trigger1 fw-semibold" style="font-size: 0.9rem;  letter-spacing: 0.15em; color:#5a5a5a">Light and Proportion</h5>
-                <span class="text-secondry fw-semibold" style="font-size: 0.9rem; letter-spacing: 0.15em;">03</span>
+                <h5 class="core-prin-subhd mb-0 trigger1 " >Light and Proportion</h5>
+                <span class="text-secondry fw-semibold trigger1" style="font-size: 0.9rem; letter-spacing: 0.15em;">03</span>
               </div>
               <p class=" trigger1 small mb-0" style="line-height: 1.75; font-weight: 300;">Deep architectural openings create changing patterns of light and shadow, giving the otherwise restrained white exterior additional depth.</p>
             </div>
@@ -1163,7 +1279,7 @@ height: 105vh;
         <div class="col-lg-6">
           <div class="project-sticky-inner">
             <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">03 / Spatial</span>
-            <h3 class="text-uppercase mb-0 trigger1 pb-4 mt-3 " style="font-weight: 300; font-size: 2.2rem; letter-spacing: 0.04em;">The Architecture of <br>Private Living</h3>
+            <h3 class="meth-spat-pal-hd mb-0 trigger1 pb-4 mt-3 " >The Architecture of <br>Private Living</h3>
           </div>
         </div>
         <div class="col-lg-6 text-lg-end mt-lg-0">
@@ -1198,7 +1314,7 @@ height: 105vh;
           <!-- Fig. 03: Full-width text taking up the entire right column space -->
           <div class="pt-3 ">
             <span class="text-uppercase text-white trigger1  fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">Perspective</span>
-            <h5 class="text-uppercase mb-3 trigger1 mt-4" style="font-weight: 400; font-size: 2rem; letter-spacing: 0.12em;">A Connected Residential <br>Community</h5>
+            <h5 class="text-uppercase mb-3 trigger1 mt-4" style="font-weight: 400; font-size: clamp(1.6rem, 2.6vw, 2rem); letter-spacing: 0.12em;">A Connected Residential Community</h5>
             <p class=" mb-0 trigger1" style="font-weight: 300; font-size: 1.1rem; line-height: 1.85;">The repeated arrangement of individual units creates a cohesive residential composition. Ground-level glazing establishes a more open relationship with the surrounding environment, while the upper levels retain a carefully controlled sense of privacy.</p>
 			
           </div>
@@ -1214,7 +1330,7 @@ height: 105vh;
         <div class="col-lg-5 order-2 order-lg-1 pe-lg-5">
           <div class="project-sticky-inner">
             <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">04 / Palette</span>
-            <h3 class="text-uppercase mb-4 trigger1 mt-3" style="font-weight: 300; font-size: 2rem; line-height: 1.3; letter-spacing: 0.04em;">White Geometry and Contrasting Detail</h3>
+            <h3 class="meth-spat-pal-hd mb-4 trigger1 mt-3" >White Geometry and Contrasting Detail</h3>
             <p class=" mb-4 trigger1" style="font-weight: 300; font-size: 0.95rem; line-height: 1.85;">The exterior relies on a restrained combination of white architectural surfaces, dark metalwork and glazed openings. The contrast between solid frames and transparent elements gives the development its distinctive character.</p>
             <div class="border-top border-dark border-opacity-25 pt-3 trigger1">
               <div class="py-2 text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.15em;">01. White rendered architectural surfaces</div>
@@ -1226,9 +1342,12 @@ height: 105vh;
         </div>
         <div class="col-lg-7 order-1 order-lg-2">
           <div class="gsap-reveal-box" >
-            <img src="build141.jpg" alt="Material Close Up" class="gsap-reveal-img project-tall-img1 trigger1">
+            <img src="build106.webp" alt="Material Close Up" class="gsap-reveal-img project-tall-img1 trigger1">
           </div>
-          <span class="d-block text-uppercase text-muted mt-3 text-end trigger1" style="font-size: 0.68rem; letter-spacing: 0.2em;">Plate 02 &mdash; Surface Patina &amp; Joinery Detail</span>
+           <div class="d-flex justify-content-between border-top border-dark border-opacity-25 pt-2 mt-3 trigger1">
+              <span class="text-uppercase text-muted" style="font-size: 0.68rem; letter-spacing: 0.18em;">Photo 02</span>
+              <span class="text-uppercase text-dark" style="font-size: 0.68rem; letter-spacing: 0.15em;">elevated front view</span>
+            </div>
         </div>
       </div>
     </div>
@@ -1236,10 +1355,13 @@ height: 105vh;
     <!-- 6. CONCLUSION -->
     <div class="container px-4 px-sm-3 " style="padding-top: 5rem; padding-bottom: 5rem;">
       <div class="gsap-reveal-box mb-3 opacity-fade-block" >
-        <img src="build106.webp" alt="Final Monograph View" class="gsap-reveal-img  project-tall-img4 trigger1">
+        <img src="build159.avif" alt="Final Monograph View" class="gsap-reveal-img  project-tall-img4 trigger1">
 		
       </div>
-	  <span class="d-block text-uppercase text-muted mt-1 text-end trigger1" style="font-size: 0.68rem; letter-spacing: 0.2em;">Plate 02 &mdash; Surface Patina &amp; Joinery Detail</span>
+	  <div class="d-flex justify-content-between border-top border-dark border-opacity-25 pt-2 mt-3 trigger1">
+              <span class="text-uppercase text-muted" style="font-size: 0.68rem; letter-spacing: 0.18em;">Photo 03</span>
+              <span class="text-uppercase text-dark" style="font-size: 0.68rem; letter-spacing: 0.15em;">back front view</span>
+            </div>
 	  
       <div class="row pt-5 opacity-fade-block">
         <div class="col-lg-3 mb-3 mb-lg-0">
@@ -1251,8 +1373,8 @@ height: 105vh;
           </div>
         </div>
         <div class="col-lg-7">
-          <h3 class="text-uppercase mb-3 trigger1" style="font-weight: 300; font-size: 2.2rem; letter-spacing: 0.04em;">A Timeless Coastal Haven</h3>
-          <p class=" mb-0 trigger1" style="font-weight: 300; font-size: 1.05rem; line-height: 1.85;">A premier coastal residence that effortlessly harmonizes dramatic ocean vistas with absolute privacy, comfort, and sophisticated material integrity..</p>
+          <h3 class="outc-heading mb-3 scroll-word-reveal" >A Timeless Coastal Haven</h3>
+          <p class=" outc-txt mb-0 scroll-word-reveal" >A premier coastal residence that effortlessly harmonizes dramatic ocean vistas with absolute privacy, comfort, and sophisticated material integrity..</p>
         </div>
       </div>
     </div>
@@ -1274,11 +1396,40 @@ height: 105vh;
        ========================================================================= -->
   <section id="commercial" class="bg-white text-dark">
     <!-- 1. FULL-BLEED HERO PHOTOGRAPH -->
-     <div class="container-fluid px-0">
-      <div class="editorial-img-wrapper" >
-        <img src="build151.webp" alt="The Concrete Monolith Hero" class="editorial-img hero-monograph-img" >
+    
+<div class="container-fluid px-0 position-relative gsap-hero-stage" style="overflow: hidden;">
+  <div class="editorial-img-wrapper">
+    <img src="build151.webp" alt="The Concrete Monolith Hero" class="editorial-img hero-monograph-img gsap-hero-media">
+  </div>
+
+
+<div class="hero-dark-scrim"></div>
+
+
+
+  <!-- BOTTOM-ALIGNED EDITORIAL TEXT CONTENT -->
+  <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end hero-content-wrap" style="z-index: 2;">
+    <div class="row w-100 align-items-end g-4">
+      <div class="col-lg-8">
+        <span class=" bg-transparent mb-1 mb-sm-2" style="display: inline-block;">
+          <span class="mask-line-inner bg-transparent gsap-hero-line" style="display: inline-block;">
+            <span class="hero-kicker2">Commercial • Cape Town</span>
+          </span>
+        </span>
+        <h1 class="hero-title">
+          <span class=" bg-transparent" style="display: block;">
+            <span class="mask-line-inner bg-transparent gsap-hero-line" style="display: block;">Built in glass & steel</span>
+          </span>
+        </h1>
       </div>
     </div>
+  </div>
+</div>
+
+
+
+
+
 
 
 
@@ -1351,10 +1502,10 @@ height: 105vh;
           </div>
         </div>
         <div class="col-lg-8">
-          <h2 class="text-uppercase mb-4 trigger1" style="font-weight: 300; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.35; letter-spacing: 0.04em;">
+          <h2 class="mn-pg-heading mb-4 scroll-word-reveal" >
             Defining a Contemporary Urban Landmark.
           </h2>
-          <p class=" mb-0 trigger1 " style="font-weight: 300; font-size: 1.1rem; line-height: 1.9; max-width: 65ch;">
+          <p class=" mn-pg-txt mb-0 scroll-word-reveal " >
             The project centres on a commercial building that establishes its identity through height, transparency and a disciplined façade composition. The tower's reflective exterior creates a changing relationship with the sky, while the lower podium provides a more immediate connection to the surrounding urban environment.
           </p>
         </div>
@@ -1378,27 +1529,27 @@ height: 105vh;
             <span class="text-uppercase text-white trigger1   fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">
               02 / Methodology
             </span>
-            <h3 class="text-uppercase trigger1 mb-5 pt-4 " style="font-weight: 300; font-size: 2em; line-height: 1.3; letter-spacing: 0.04em;">
+            <h3 class="meth-spat-pal-hd trigger1 mb-5 pt-4 " >
               Three Core Principles
             </h3>
             <div class=" pt-2 mb-4 ">
               <div class="d-flex justify-content-between align-items-baseline mb-2">
-                <h5 class="text-uppercase mb-0 fw-semibold trigger1" style="font-size: 1rem;  letter-spacing: 0.15em; color:#5a5a5a">Vertical Expression</h5>
-                <span class="text-secondry fw-semibold" style="font-size: 0.9rem; letter-spacing: 0.15em;">01</span>
+                <h5 class="core-prin-subhd mb-0  trigger1" >Vertical Expression</h5>
+                <span class="text-secondry fw-semibold trigger1" style="font-size: 0.9rem; letter-spacing: 0.15em;">01</span>
               </div>
               <p class=" small trigger1 mb-0" style="line-height: 1.75; font-weight: 300;">The tower's uninterrupted vertical glazing emphasises height and creates a clear architectural identity within the surrounding cityscape.</p>
             </div>
-            <div class="border-top border-dark border-opacity-25 pt-3 mb-4 ">
+            <div class="border-top border-dark border-opacity-25 pt-3 mb-4 trigger1 ">
               <div class="d-flex justify-content-between align-items-baseline mb-2">
-                <h5 class="text-uppercase mb-0 trigger1 fw-semibold" style="font-size: 0.9em;  letter-spacing: 0.15em; color:#5a5a5a">Transparency</h5>
-                <span class="text-secondry fw-semibold" style="font-size: 0.9rem; letter-spacing: 0.15em;">02</span>
+                <h5 class="core-prin-subhd mb-0 trigger1 " >Transparency</h5>
+                <span class="text-secondry fw-semibold trigger1" style="font-size: 0.9rem; letter-spacing: 0.15em;">02</span>
               </div>
               <p class=" trigger1 small mb-0" style="line-height: 1.75; font-weight: 300;">The extensive glazed façade introduces natural light and establishes a visual connection between the building and its urban surroundings.</p>
             </div>
-            <div class="border-top border-dark border-opacity-25 pt-3 ">
+            <div class="border-top border-dark border-opacity-25 pt-3 trigger1 ">
               <div class="d-flex justify-content-between align-items-baseline mb-2">
-                <h5 class="text-uppercase mb-0 trigger1 fw-semibold" style="font-size: 0.9rem;  letter-spacing: 0.15em; color:#5a5a5a">Urban Integration</h5>
-                <span class="text-secondry fw-semibold" style="font-size: 0.9rem; letter-spacing: 0.15em;">03</span>
+                <h5 class="core-prin-subhd mb-0 trigger1 " >Urban Integration</h5>
+                <span class="text-secondry fw-semibold trigger1" style="font-size: 0.9rem; letter-spacing: 0.15em;">03</span>
               </div>
               <p class=" trigger1 small mb-0" style="line-height: 1.75; font-weight: 300;">The lower podium, landscaped edges and street-facing entrances establish a more accessible architectural scale at pedestrian level.</p>
             </div>
@@ -1413,7 +1564,7 @@ height: 105vh;
         <div class="col-lg-6">
           <div class="project-sticky-inner">
             <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">03 / Spatial</span>
-            <h3 class="text-uppercase mb-0 trigger1 pb-4 mt-3 " style="font-weight: 300; font-size: 2.2rem; letter-spacing: 0.04em;">The Architecture of the <br>Workplace</h3>
+            <h3 class=" meth-spat-pal-hd mb-0 trigger1 pb-3 mt-3 " >The Architecture of the<br>Workplace</h3>
           </div>
         </div>
         <div class="col-lg-6 text-lg-end mt-lg-0">
@@ -1448,7 +1599,7 @@ height: 105vh;
           <!-- Fig. 03: Full-width text taking up the entire right column space -->
           <div class="pt-3 ">
             <span class="text-uppercase text-white trigger1  fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">Perspective</span>
-            <h5 class="text-uppercase mb-3 trigger1 mt-4" style="font-weight: 400; font-size: 2rem; letter-spacing: 0.12em;">The Contemporary Workplace</h5>
+            <h5 class="meth-spat-pal-hd mb-3 trigger1 mt-4" >The Contemporary Workplace</h5>
             <p class=" mb-0 trigger1" style="font-weight: 300; font-size: 1.1rem; line-height: 1.85;">The relationship between the tower and its lower-level structure creates an opportunity for a connected commercial environment. Expansive glazing, defined circulation spaces and a strong relationship with the surrounding urban setting form the basis of a contemporary workplace experience.</p>
 			
           </div>
@@ -1464,7 +1615,7 @@ height: 105vh;
         <div class="col-lg-5 order-2 order-lg-1 pe-lg-5">
           <div class="project-sticky-inner">
             <span class="text-uppercase text-white  trigger1 fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">04 / Palette</span>
-            <h3 class="text-uppercase mb-4 trigger1 mt-3" style="font-weight: 300; font-size: 2rem; line-height: 1.3; letter-spacing: 0.04em;">Reflective Glass and <br>Metalwork</h3>
+            <h3 class="meth-spat-pal-hd mb-4 trigger1 mt-3" >Reflective Glass and <br>Metalwork</h3>
             <p class=" mb-4 trigger1" style="font-weight: 300; font-size: 0.95rem; line-height: 1.85;">The architectural language is defined by a precise relationship between glazed surfaces and structural framing. The restrained material palette allows the building's proportions and façade articulation to remain the primary visual features.</p>
             <div class="border-top border-dark border-opacity-25 pt-3 trigger1">
               <div class="py-2 text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.15em;">01. Blue-tinted reflective curtain-wall glazing</div>
@@ -1501,8 +1652,8 @@ height: 105vh;
           </div>
         </div>
         <div class="col-lg-7">
-          <h3 class="text-uppercase mb-3 trigger1" style="font-weight: 300; font-size: 2.2rem; letter-spacing: 0.04em;">A Distinctive Urban Presence</h3>
-          <p class=" mb-0 trigger1" style="font-weight: 300; font-size: 1.05rem; line-height: 1.85;">The tower establishes a recognisable commercial identity through its vertical proportions and reflective façade. Its relationship with the surrounding streetscape gives the building a clear urban presence without relying on unnecessary decorative elements.</p>
+          <h3 class="outc-heading mb-3 scroll-word-reveal" >A Distinctive Urban Presence</h3>
+          <p class=" outc-txt mb-0 scroll-word-reveal" >The tower establishes a recognisable commercial identity through its vertical proportions and reflective façade. Its relationship with the surrounding streetscape gives the building a clear urban presence without relying on unnecessary decorative elements.</p>
         </div>
       </div>
     </div>
@@ -1537,7 +1688,7 @@ height: 105vh;
     <div class="col-lg-3 mb-3 mb-lg-0">
       <div class="project-sticky-inner">
         <span class="text-uppercase text-white fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#5a5a5a;">
-          11 / Practice &amp; Access
+          06 / Practice &amp; Access
         </span>
         <span class="gone-lg"><div class="mt-3 ." style="width: 97%; height: 1px; background-color: rgba(33, 37, 41, 0.50);"></div></span>
       </div>
@@ -1560,7 +1711,7 @@ height: 105vh;
       Explore our design ethos and global studio standards.
     </p>
     <div class="mt-3">
-      <a href="contact.html" class="fs-8 fw-semibold text-uppercase text-link tracking-wider">Discover Profile &rarr;</a>
+      <a href="profile2.html" class="fs-8 fw-semibold text-uppercase text-link tracking-wider">Discover Profile &rarr;</a>
     </div>
   </div>
 
@@ -1571,7 +1722,7 @@ height: 105vh;
       From residential architecture to custom joinery.
     </p>
     <div class="mt-3">
-      <a href="contact.html" class="fs-8 fw-semibold text-uppercase text-link tracking-wider">Explore Services &rarr;</a>
+      <a href="services3.html" class="fs-8 fw-semibold text-uppercase text-link tracking-wider">Explore Services &rarr;</a>
     </div>
   </div>
 
@@ -1589,31 +1740,6 @@ height: 105vh;
     </div>
   </div>
 </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1975,7 +2101,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const tween = ScrollTrigger.create({
                 trigger: row,
-                start: "top top+=200px",
+                start: "top top+=90px",
                 end: () => `+=${row.offsetHeight - stickyInner.offsetHeight - 50}`,
                 pin: stickyInner,
                 pinSpacing: false,
@@ -2205,11 +2331,125 @@ document.addEventListener("DOMContentLoaded", () => {
   
   
   
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.querySelectorAll(".col-lg-8, .col-lg-7").forEach((col) => {
+      const targets = col.querySelectorAll(".scroll-word-reveal");
+      if (!targets.length) return;
+
+      const allWords = [];
+
+      targets.forEach((el) => {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) {
+          if (walker.currentNode.nodeValue.trim()) {
+            textNodes.push(walker.currentNode);
+          }
+        }
+
+        textNodes.forEach((node) => {
+          const frag = document.createDocumentFragment();
+          const parts = node.nodeValue.split(/(\s+)/);
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const span = document.createElement("span");
+              span.className = "sw-word";
+              span.textContent = part;
+              frag.appendChild(span);
+              allWords.push(span);
+            }
+          });
+          node.parentNode.replaceChild(frag, node);
+        });
+      });
+
+      if (!allWords.length) return;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: col,
+          start: "top 82%",
+          end: "bottom 50%",
+          scrub: 0.6,
+          invalidateOnRefresh: true
+        }
+      });
+
+      tl.fromTo(
+        allWords,
+        { color: "#b8b8b8" },
+        {
+          color: "#1a1a1a",
+          stagger: { each: 0.9, from: "start" },
+          ease: "none"
+        }
+      );
+    });
+
+    ScrollTrigger.refresh();
+  });
+</script>  
   
   
   
-  
-  
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    // =========================================
+    // 2. BUOYANT HERO ENTRANCE + PARALLAX SCRUB
+    // =========================================
+    document.querySelectorAll(".gsap-hero-stage").forEach((stage, index) => {
+      const heroMasks = stage.querySelectorAll(".gsap-hero-line");
+      if (heroMasks.length) {
+        gsap.fromTo(
+          heroMasks,
+          { yPercent: 130, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 1.25,
+            stagger: 0.18,
+            ease: "back.out(1.9)",
+            delay: index === 0 ? 0.25 : 0,
+            scrollTrigger: index === 0 ? undefined : {
+              trigger: stage,
+              start: "top 80%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+      }
+
+      const heroMedia = stage.querySelector(".gsap-hero-media");
+      if (heroMedia) {
+        gsap.fromTo(
+          heroMedia,
+          { scale: 1.14, yPercent: index === 0 ? 0 : -10 },
+          {
+            yPercent: 22,
+            scale: 1.14,
+            ease: "none",
+            scrollTrigger: {
+              trigger: stage,
+              start: index === 0 ? "top top" : "top bottom",
+              end: "bottom top",
+              scrub: 0.6
+            }
+          }
+        );
+      }
+    });
+  });
+</script>  
   
   
   
