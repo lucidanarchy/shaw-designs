@@ -2587,3 +2587,18 @@ letter-spacing: 0.15em;
 		   
 		   
 	   }
+	   
+	   
+	   .pic-fig-hd {
+		   
+		color:#212529;
+
+font-size: clamp(0.7rem, 2.6vw, 0.83rem);
+
+		
+		letter-spacing: 0.1em;   
+		   
+		   
+		   
+		   
+	   }
