@@ -1128,6 +1128,7 @@ max-width: 576px;
   color: #4a4a4a !important;
   //font-style:italic;
   font-weight: 100;
+ 
 }
 
 
@@ -1178,8 +1179,10 @@ max-width: 576px;
 .bquote-border {
   position: relative;
   //border-left: 7px solid #ecc542;
-  border-left: 2px solid #cccccc;
-  padding-left: 40px;
+ border-left: 3px solid #cccccc;
+  //border-left: 3px solid #8a8a8a;
+  //padding-left: 40px;
+  padding-left: 20px;
 }
 
 
@@ -2544,3 +2547,43 @@ max-width: 110ch;
    }
    
    
+   
+   
+   
+   /* =========================================================
+   picture labels
+   ========================================================= */
+   
+   .pic-lbl-contain  {
+	   
+	display:flex;
+justify-content:space-between;
+border-top:1px solid rgba(33, 37, 41, 0.35);	
+	   
+	   }
+	   
+	   .left-photo-txt  {
+		   
+		//color:#999999;
+		color:#495057;
+//font-size: 0.68rem; 
+font-size: clamp(0.55rem, 2.6vw, 0.68rem);
+letter-spacing: 0.18em;		
+		   
+		   
+		   
+		   
+	   }
+	   
+	   
+	   .right-photo-txt  {
+		   
+		color:#212529;
+
+font-size: clamp(0.55rem, 2.6vw, 0.68rem); 
+letter-spacing: 0.15em;		
+		   
+		   
+		   
+		   
+	   }
