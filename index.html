@@ -1459,7 +1459,7 @@ border-bottom: 20px solid #1a1a1a;
 
 
 
-<hr class="gone border-1 opacity-50 my-2 pb-4">
+<hr class=" border-1 opacity-50 my-2 pb-4">
 
  
 
@@ -2343,7 +2343,7 @@ font-family: 'serif', Georgia, serif;
      OUR COMMITMENT / EXCELLENCE SECTION
      ========================================================= -->
 
-<section class="excellence-section py-3 text-white">
+<section class="excellence-section py-3 text-white ">
 
 
   <div class="text-center mb-5 mt-5">
@@ -2564,7 +2564,7 @@ font-family: 'serif', Georgia, serif;
  <!-- =========================================================
        SECTION 7: FEATURED PROJECTS (STICKY SCROLL NARRATIVE)
        ========================================================= -->
-  <div class="pt-md-5 pt-4 pb-4 pb-md-2 mt-1 mt-md-4 ">
+  <div class=" pt-5 pb-2 pb-md-2 mt-4  ">
     <span class="big-hd-kicker trigger1">interior & architectural works</span>
     <h1 class="fw-medium text-dark  mb-3 text-center trigger1">Featured Projects</h1>
     <div class="divider-line-dk mx-auto mt-3 mb-5 trigger1"></div>
@@ -2575,7 +2575,7 @@ font-family: 'serif', Georgia, serif;
   
   
 
-  <div class="container my-3 pt-4 pt-md-5">
+  <div class="container my-3 pt-5 pt-md-5 ">
 
    <!-- === PROJECT ROW EXAMPLE === -->
    <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-2 mb-md-5 pb-2 pb-md-5  opacity-fade-block">
@@ -2656,11 +2656,11 @@ font-family: 'serif', Georgia, serif;
 
 
 
-<div class="container my-3 pt-2 pt-md-5">
+<div class="container my-3 pt-4 pt-md-5">
 
 
 <!-- === PROJECT ROW EXAMPLE === -->
-    <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-5 pb-md-5 pb-3  opacity-fade-block">
+    <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-3 mb-md-5 pb-md-5 pb-3  opacity-fade-block">
       
       <!-- Text Block Column -->
      <div class="col-lg-5 order-2 order-lg-1">
@@ -2962,51 +2962,6 @@ border-radius:0.1em;
   
   
   
-  
-  
-  
-  
-
-
-
-
-<!-- =========================================================
-     AUTO-SLIDING ARCHITECTURAL BANNER STRIP (CONFLICT-FREE)
-     ========================================================= 
-<div class="container-fluid py-4 py-md-5 my-2 my-md-5 text-center position-relative overflow-hidden trigger1" style="z-index: 10; background-color:#1a1a1a;">
-  <div class="shaw-text-slider-wrap">
-    <div class="shaw-text-slider-track">
-      
-    
-      <div class="shaw-text-slide">
-        <div class="container d-flex align-items-center justify-content-center gap-4">
-          
-          <span class="slide-t-size" style="letter-spacing: 0.3em;">&mdash; 04. Design Contextual Material &mdash;</span>
-         
-        </div>
-      </div>
-
-    
-      <div class="shaw-text-slide">
-        <div class="container d-flex align-items-center justify-content-center gap-4">
-       
-          <span class="slide-t-size" style="letter-spacing: 0.3em;">&mdash; 05. Sustainable Engineering &mdash; </span>
-        
-        </div>
-      </div>
-
-    
-      <div class="shaw-text-slide">
-        <div class="container d-flex align-items-center justify-content-center gap-4">
-         
-          <span class="slide-t-size" style="letter-spacing: 0.3em;">&mdash; 06. Quality sanctuary Planning &mdash;</span>
-        
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>-->
 
 
 
@@ -3331,6 +3286,58 @@ font-weight: 400;
     animation: none;
   }
 }
+
+
+
+
+
+/* =========================================================
+   NEWS TICKER - MOBILE BELOW 576PX
+   NO POPUP / NO PAUSE / CONTINUOUS SCROLL
+   ========================================================= */
+
+@media (max-width: 575.98px) {
+
+    /* Completely hide floating image preview */
+    .shaw-hud-preview,
+    .shaw-hud-preview.is-active {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+    }
+
+    /* Keep both ticker tracks moving */
+    .shaw-word-divider:hover .shaw-word-divider__track,
+    .shaw-word-divider:active .shaw-word-divider__track,
+    .shaw-word-divider:focus-within .shaw-word-divider__track {
+        animation-play-state: running !important;
+    }
+
+    /* Prevent touch interactions on ticker items */
+    .shaw-word-divider__item {
+        pointer-events: none !important;
+    }
+
+    /* Remove hover fading */
+    .shaw-word-divider:hover .shaw-word-divider__item[data-image] {
+        opacity: 1 !important;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
