@@ -511,12 +511,59 @@ height: 105vh;
 
 
 
+/* =========================================================
+   INDEPENDENT INTRODUCTION STICKY STYLES
+   ========================================================= */
+
+.opacity-fade-block2 {
+    position: relative;
+    align-items: flex-start;
+}
+
+/* Introduction sticky element */
+.project-sticky-inner2 {
+    position: relative;
+    width: 100%;
+    z-index: 2;
+}
+
+/* Mobile and tablet */
+@media (max-width: 991.98px) {
+
+    .project-sticky-inner2 {
+        position: relative;
+        top: auto;
+        transform: none;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 </style>
 
 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   
@@ -542,7 +589,11 @@ height: 105vh;
         <a href="index.html#after-intro"><img src="logo-4.png" class="nav-logo" alt="Shaw Interiors Logo"></a>
 
         <input type="checkbox" id="menu-toggle">
-        <label for="menu-toggle" class="hamburger">☰</label>
+
+<label for="menu-toggle" class="hamburger">
+    <span class="hamburger-open">&#9776;</span>
+    <span class="hamburger-close">&times;</span>
+</label>
 
         <ul class="menu">
           <li><a href="index.html#after-intro">Home</a></li>
@@ -912,9 +963,9 @@ height: 105vh;
 
     <!-- 2. STICKY INTRODUCTION SECTION -->
     <div class="container px-4 px-sm-3 py-3 py-md-5 mt-5 " style="">
-      <div class="row align-items-start opacity-fade-block">
+      <div class="row align-items-start opacity-fade-block2">
         <div class="col-lg-3 mb-3 mb-lg-0">
-          <div class="project-sticky-inner  ">
+          <div class="project-sticky-inner2">
             <span class="eye-tag-sml">
               01 / The Brief
             </span>
@@ -1220,9 +1271,9 @@ height: 105vh;
 
     <!-- 2. STICKY INTRODUCTION SECTION -->
     <div class="container px-4 px-sm-3 py-3 py-md-5 mt-5" style="">
-      <div class="row align-items-start opacity-fade-block">
+      <div class="row align-items-start opacity-fade-block2">
         <div class="col-lg-3 mb-3 mb-lg-0">
-          <div class="project-sticky-inner">
+          <div class="project-sticky-inner2">
             <span class="eye-tag-sml" >
               01 / The Brief
             </span>
@@ -1515,9 +1566,9 @@ height: 105vh;
 
     <!-- 2. STICKY INTRODUCTION SECTION -->
     <div class="container px-4 px-sm-3 py-3 py-md-5 mt-5" style="">
-      <div class="row align-items-start opacity-fade-block">
+      <div class="row align-items-start opacity-fade-block2">
         <div class="col-lg-3 mb-3 mb-lg-0">
-          <div class="project-sticky-inner">
+          <div class="project-sticky-inner2">
             <span class=" eye-tag-sml">
               03 / The Brief
             </span>
@@ -1724,9 +1775,9 @@ height: 105vh;
        CURATED CAPABILITIES NEXT-STEPS BAND
        ========================================================= -->
  <div class="container px-4 px-sm-3 py-5 mb-5 mt-1 mt-sm-4">
-  <div class="row opacity-fade-block">
+  <div class="row opacity-fade-block2">
     <div class="col-lg-3 mb-3 mb-lg-0">
-      <div class="project-sticky-inner">
+      <div class="project-sticky-inner2">
         <span class="eye-tag-sml">
           06 / Practice &amp; Access
         </span>
@@ -2141,8 +2192,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const tween = ScrollTrigger.create({
                 trigger: row,
-                start: "top top+=90px",
-                end: () => `+=${row.offsetHeight - stickyInner.offsetHeight - 50}`,
+                start: "top top+=150px",
+                end: () => `+=${row.offsetHeight - stickyInner.offsetHeight - 60}`,
                 pin: stickyInner,
                 pinSpacing: false,
 				
@@ -2492,6 +2543,84 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>  
   
   
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    if (typeof gsap === "undefined" ||
+        typeof ScrollTrigger === "undefined") return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // INDEPENDENT INTRODUCTION STICKY CONTROLLER
+    const introductionMm = gsap.matchMedia();
+
+    introductionMm.add("(min-width: 992px)", () => {
+
+        // Select ALL introduction sections
+        const introductionRows = document.querySelectorAll(
+            ".opacity-fade-block2"
+        );
+
+        const triggers = [];
+
+        introductionRows.forEach((row) => {
+
+            const stickyInner = row.querySelector(
+                ".project-sticky-inner2"
+            );
+
+            if (!stickyInner) return;
+
+            const introductionTrigger = ScrollTrigger.create({
+
+                trigger: row,
+
+                start: "top top+=150",
+
+                end: () => "+=" + Math.max(
+                    1,
+                    row.offsetHeight -
+                    stickyInner.offsetHeight -
+                    15
+                ),
+
+                pin: stickyInner,
+
+                pinSpacing: false,
+
+                invalidateOnRefresh: true
+
+            });
+
+            triggers.push(introductionTrigger);
+
+        });
+
+        // Cleanup when switching screen sizes
+        return () => {
+            triggers.forEach(trigger => trigger.kill());
+        };
+
+    });
+
+    window.addEventListener("load", () => {
+        ScrollTrigger.refresh();
+    });
+
+});
+</script>
+
+
+
+
+
+
+
+
   
   
   

@@ -845,128 +845,47 @@ border-bottom: 20px solid #1a1a1a;
 
 
 
-
-
-</style>
-
-
-
-
-
-<style>
-
 /* =========================================================
-   MODERN ARCHITECTURAL WORD SLIDER DIVIDER
+   INDEPENDENT INTRODUCTION STICKY STYLES
    ========================================================= */
-.shaw-word-divider {
-  position: relative;
-  width: 100%;
-  background-color: #1a1a1a;
-  color: #f2f2f2;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-  user-select: none;
+
+.opacity-fade-block2 {
+    position: relative;
+    align-items: flex-start;
 }
 
-.shaw-word-divider__viewport {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 8%,
-    #000 92%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 8%,
-    #000 92%,
-    transparent 100%
-  );
+/* Introduction sticky element */
+.project-sticky-inner2 {
+    position: relative;
+    width: 100%;
+    z-index: 2;
 }
 
-.shaw-word-divider__track {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  will-change: transform;
-  animation: shawContinuousMarquee var(--marquee-duration, 34s) linear infinite;
+/* Mobile and tablet */
+@media (max-width: 991.98px) {
+
+    .project-sticky-inner2 {
+        position: relative;
+        top: auto;
+        transform: none;
+    }
+
 }
 
-.shaw-word-divider:hover .shaw-word-divider__track {
-  animation-play-state: paused;
-}
 
-.shaw-word-divider__group {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
 
-.shaw-word-divider__item {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.9rem;
-  padding: 0 2.2rem;
-  white-space: nowrap;
-}
 
-.shaw-word-divider__idx {
-  font-family: 'Work Sans', sans-serif;
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.65);
-}
 
-.shaw-word-divider__word {
-  //font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(1.15rem, 3.1vw, 1.35rem);
-  font-weight: 300;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1;
-  color: #f4f4f4;
-}
 
-.shaw-word-divider__word--italic {
-  font-style: italic;
-  text-transform: none;
-  letter-spacing: 0.03em;
-  color: rgba(255, 255, 255, 0.78);
-}
 
-.shaw-word-divider__sep {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.28);
-  flex-shrink: 0;
-}
 
-@keyframes shawContinuousMarquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .shaw-word-divider__track {
-    animation: none;
-  }
-}
 
 
 
 </style>
+
+
 
 
 
@@ -1018,8 +937,12 @@ border-bottom: 20px solid #1a1a1a;
 
           <a href="index.html"><img src="logo-4.png" class="nav-logo" alt="Shaw Interiors Logo"></a>
 
-        <input type="checkbox" id="menu-toggle">
-        <label for="menu-toggle" class="hamburger">☰</label>
+       <input type="checkbox" id="menu-toggle">
+
+<label for="menu-toggle" class="hamburger">
+    <span class="hamburger-open">&#9776;</span>
+    <span class="hamburger-close">&times;</span>
+</label>
 
         <ul class="menu">
           <li><a href="index.html">Home</a></li>
@@ -1467,35 +1390,226 @@ border-bottom: 20px solid #1a1a1a;
 
 
 
- <!-- 2. STICKY INTRODUCTION SECTION -->
-    <div  id = "after-intro"  class="container px-4 px-sm-3 py-3 py-md-5 mt-5 " >
-      <div class="row align-items-start opacity-fade-block">
+<!-- =========================================================
+     INDEPENDENT STICKY INTRODUCTION SECTION
+     ========================================================= -->
+
+<div id="after-intro" class="container px-4 px-sm-3 py-3 py-md-5 mt-5 mb-5">
+
+    <div class="row align-items-start opacity-fade-block2">
+
+        <!-- LEFT STICKY LABEL -->
         <div class="col-lg-3 mb-3 mb-lg-0">
-          <div class="project-sticky-inner  ">
-            <span class="text-uppercase text-white  fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#5a5a5a; ">
-              01 / introduction
+
+           <div class="project-sticky-inner2">
+            <span class="eye-tag-sml">
+              01 / intro
             </span>
 			<span class = " gone-lg"> <div  class = "mt-3 ." style="width: 97%; height: 1px; background-color: rgba(33, 37, 41, 0.50);"></div> </span>
           </div>
+
         </div>
+
+        <!-- RIGHT CONTENT -->
         <div class="col-lg-8">
-  <h2 class="text-uppercase mb-4  scroll-word-reveal" style="font-weight: 300; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.35; letter-spacing: 0.04em; max-width: 40ch; ">
-    Equilibrium of monolithic form and lived interior architecture.
-  </h2>
-  <p class="mb-0  scroll-word-reveal" style="font-weight: 300; font-size: 1.1rem; line-height: 1.9; max-width: 65ch;">
-    From private residences to commercial landmarks, we design enduring environments grounded in honest materials, measured light, and architectural calm. Across our nine core disciplines—spanning interior architecture, custom millwork, lighting, and surface curation—every detail is resolved to age with quiet authority.
-  </p>
-</div>
-      </div>
+
+            <h2 class="text-uppercase mb-4 scroll-word-reveal"
+                style="font-weight: 300;
+                       font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+                       line-height: 1.35;
+                       letter-spacing: 0.04em;
+                       max-width: 40ch;">
+
+                Equilibrium of monolithic form and lived interior architecture.
+
+            </h2>
+
+            <p class="mb-0 scroll-word-reveal"
+               style="font-weight: 300;
+                      font-size: 1.1rem;
+                      line-height: 1.9;
+                      max-width: 65ch;">
+
+                From private residences to commercial landmarks, we design
+                enduring environments grounded in honest materials, measured
+                light, and architectural calm. Across our nine core
+                disciplines—spanning interior architecture, custom millwork,
+                lighting, and surface curation—every detail is resolved
+                to age with quiet authority.
+
+            </p>
+
+        </div>
+
     </div>
 
+</div>
 
 
 
 
 
 
- <hr class="gone border-1 opacity-25 my-2 pb-4">
+
+
+
+
+
+
+
+
+
+<hr class="gone border-1 opacity-50 my-2 pb-4">
+
+ 
+
+
+<!--<div class="shaw-text-wall mt-5 my-5" aria-label="Design disciplines">
+ 
+  <div class="shaw-text-wall__line shaw-text-wall__line--left" style="--wall-speed: 32s;">
+    <div class="shaw-text-wall__track">
+      <div class="shaw-text-wall__group">
+        <span>Quiet <strong class="shaw-wall-bold">Presence</strong></span>
+        <span>Raw Timber &amp; Plaster</span>
+        <span>Measured <strong class="shaw-wall-bold">Daylight</strong></span>
+        <span>Timeless Form</span>
+      </div>
+      <div class="shaw-text-wall__group" aria-hidden="true">
+        <span>Quiet <strong class="shaw-wall-bold">Presence</strong></span>
+        <span>Raw Timber &amp; Plaster</span>
+        <span>Measured <strong class="shaw-wall-bold">Daylight</strong></span>
+        <span>Timeless Form</span>
+      </div>
+      <div class="shaw-text-wall__group" aria-hidden="true">
+        <span>Quiet <strong class="shaw-wall-bold">Presence</strong></span>
+        <span>Raw Timber &amp; Plaster</span>
+        <span>Measured <strong class="shaw-text-wall-bold">Daylight</strong></span>
+        <span>Timeless Form</span>
+      </div>
+      <div class="shaw-text-wall__group" aria-hidden="true">
+        <span>Quiet <strong class="shaw-wall-bold">Presence</strong></span>
+        <span>Raw Timber &amp; Plaster</span>
+        <span>Measured <strong class="shaw-text-wall-bold">Daylight</strong></span>
+        <span>Timeless Form</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="shaw-text-wall__line shaw-text-wall__line--right" style="--wall-speed: 38s;">
+    <div class="shaw-text-wall__track">
+      <div class="shaw-text-wall__group">
+        <span><strong class="shaw-wall-bold">Considered</strong> Details</span>
+        <span>Architectural Restraint</span>
+        <span><strong class="shaw-wall-bold">Living</strong> Sanctuaries</span>
+        <span>Craft Over Clutter</span>
+      </div>
+      <div class="shaw-text-wall__group" aria-hidden="true">
+        <span><strong class="shaw-wall-bold">Considered</strong> Details</span>
+        <span>Architectural Restraint</span>
+        <span><strong class="shaw-wall-bold">Living</strong> Sanctuaries</span>
+        <span>Craft Over Clutter</span>
+      </div>
+      <div class="shaw-text-wall__group" aria-hidden="true">
+        <span><strong class="shaw-wall-bold">Considered</strong> Details</span>
+        <span>Architectural Restraint</span>
+        <span><strong class="shaw-wall-bold">Living</strong> Sanctuaries</span>
+        <span>Craft Over Clutter</span>
+      </div>
+      <div class="shaw-text-wall__group" aria-hidden="true">
+        <span><strong class="shaw-wall-bold">Considered</strong> Details</span>
+        <span>Architectural Restraint</span>
+        <span><strong class="shaw-wall-bold">Living</strong> Sanctuaries</span>
+        <span>Craft Over Clutter</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.shaw-text-wall {
+  background-color: #ffffff;
+  color: #4a4a4a;
+  border-top: 1px solid rgba(26, 26, 26, 0.40);
+  border-bottom: 1px solid rgba(26, 26, 26, 0.40);
+  overflow: hidden;
+  user-select: none;
+  padding:10px 0;
+}
+
+.shaw-text-wall__line {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 30px 0;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.35);
+}
+
+.shaw-text-wall__line:last-child {
+  border-bottom: none;
+}
+
+.shaw-text-wall__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Hover pause matching .shaw-word-divider */
+.shaw-text-wall:hover .shaw-text-wall__track {
+  animation-play-state: paused;
+}
+
+.shaw-text-wall__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.shaw-text-wall__group span {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  text-transform: uppercase;
+  font-size: clamp(0.75rem, 2vw, 1rem);
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  padding-right: clamp(0.95rem, 1.8vw, 1.1rem);
+  color: #4a4a4a;
+}
+
+.shaw-wall-bold {
+  font-weight: 500;
+  color: #2a2a2a;
+}
+
+.shaw-text-wall__line--left .shaw-text-wall__track {
+  animation: wallMoveLeft var(--wall-speed, 32s) linear infinite;
+}
+
+.shaw-text-wall__line--right .shaw-text-wall__track {
+  animation: wallMoveRight var(--wall-speed, 32s) linear infinite;
+}
+
+@keyframes wallMoveLeft {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-25%, 0, 0); }
+}
+
+@keyframes wallMoveRight {
+  from { transform: translate3d(-25%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shaw-text-wall__track {
+    animation: none !important;
+  }
+}
+</style>-->
+
+
+
+
+
 
 
 
@@ -1510,32 +1624,145 @@ border-bottom: 20px solid #1a1a1a;
     <div class="row align-items-start justify-content-center g-4 g-lg-5">
       
       <!-- Left Column: Longer Image -->
-      <div class="col-lg-6 col-md-6 story-img-col">
+      <div class="col-lg-6 story-img-col">
         <div class="gsap-reveal-box" style="height: 100%;">
           <img src="build136.webp" class="gsap-reveal-img story-tall-img" alt="Parallax Interior Showcase"> 
         </div>
       </div>
 
-      <!-- Right Column: Sticky Quote Block -->
-      <div class="col-lg-5 col-md-5 story-text-col ">
-        <div class="story-sticky-inner">
-		
-          <blockquote class="blockquote mb-0 bquote-border">
-            <p class="pullquote-large-text2 mb-0 px-3">
-              &ldquo; We are bespoke interior architects, we curate the subtle texture of human living.&rdquo;
-            </p>
-		
-            <footer class="text-uppercase tracking-wider mb-0 mt-2 pt-2 px-3">
-              <strong class="text-dark fs-8 pl-2">Shaw Designs</strong> &mdash; <span class="text-muted fs-8">Design Manifesto</span>
-            </footer>
-          </blockquote>
-        </div>
-      </div>
+     <!-- Right Column: Sticky Architectural Quote Block -->
+<div class="col-lg-5 story-text-col">
+  <div class="story-sticky-inner shaw-quote-block">
+    
+    <!-- Top Architectural Eyebrow & Hairline -->
+    <div class="shaw-quote-header pb-3 pb-md-4">
+      <span class="shaw-quote-tag">02 / Philosophy</span>
+      <span class="shaw-quote-rule" aria-hidden="true"></span>
+    </div>
 
+    <!-- Oversized Typographic Quote Mark (Replaces pngegg.png) -->
+   <span class="shaw-quote-glyph" aria-hidden="true">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9.5 4v6.6c0 4.9-3.1 8.4-7.6 9.4l-.8-1.8c2.1-.8 3.4-3.1 3.4-5H1.5V4H9.5zm13 0v6.6c0 4.9-3.1 8.4-7.6 9.4l-.8-1.8c2.1-.8 3.4-3.1 3.4-5H14.5V4H22.5z"/>
+  </svg>
+</span>
+
+    <blockquote class="shaw-blockquote mb-0">
+      <p class="shaw-quote-text pb-4">
+        We are bespoke interior architects; we curate the <span>subtle texture</span> of human living.
+      </p>
+
+      <footer class="shaw-quote-footer mt-3 mt-md-5 pt-4">
+        <span class="shaw-quote-dash" aria-hidden="true"></span>
+        <cite class="shaw-quote-cite fst-normal">Shaw Designs &mdash; Principal Studio</cite>
+      </footer>
+    </blockquote>
+
+  </div>
+</div>
     </div>
   </div>
 
+  <style>
+  /* =========================================================
+   ARCHITECTURAL STICKY PULL-QUOTE
+   ========================================================= */
+.shaw-quote-block {
+  position: relative;
+  padding: 1.5rem 0 1.5rem 3rem;
+  border-left: 1px solid rgba(26, 26, 26, 0.40);
+}
+
+.shaw-quote-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.shaw-quote-tag {
+ 
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #3a3a3a;
+  white-space: nowrap;
   
+}
+
+.shaw-quote-rule {
+  height: 1px;
+  flex-grow: 1;
+  background-color: rgba(26, 26, 26, 0.40);
+}
+
+.shaw-quote-glyph {
+  display: inline-block;
+  color: rgba(26, 26, 26, 0.21);
+  margin-left: 1rem;
+  margin-bottom: 0.9rem;
+  user-select: none;
+}
+
+.shaw-quote-glyph svg {
+  display: block;
+}
+
+.shaw-quote-text {
+  font-family: 'serif', Georgia, serif;
+  //font-family: ' Cormorant Garamond ''Montserrat';
+  
+  font-size: clamp(1.65em, 2.8vw, 2.6em);
+  font-weight: 100;
+  line-height: 1.31;
+  //letter-spacing: -0.01em;
+  color: #5a5a5a;
+}
+
+.shaw-quote-text span {
+font-family: 'serif', Georgia, serif;
+//font-size: clamp(1.65rem, 2.5vw, 3rem);
+  font-style: italic;
+  font-weight: 100;
+  color: rgba(26, 26, 26, 0.35);
+}
+
+.shaw-quote-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  border-top: 1px solid rgba(26, 26, 26, 0.30);
+}
+
+.shaw-quote-dash {
+  width: 24px;
+  height: 1px;
+  background-color: #1a1a1a;
+  flex-shrink: 0;
+}
+
+.shaw-quote-cite {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #4a4a4a;
+}
+
+@media (max-width: 992px) {
+  .shaw-quote-block {
+    padding: 1rem 0 0.5rem 1rem;
+    margin-top: 1rem;
+	border-left:0;
+  }
+}
+  
+  
+  
+  
+  </style>
   
   
   
@@ -1548,14 +1775,14 @@ border-bottom: 20px solid #1a1a1a;
     <div class="parallax-section-3 parallax-divider-wrap d-flex align-items-center justify-content-center text-center text-white position-relative">
       <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.28);"></div>
       <div class="container-fluid position-relative px-1 py-4" style="z-index: 2;">
-        <span class="mask-line bg-transparent mb-3">
+        <span class="bg-transparent ">
           <span class="mask-line-inner bg-transparent gsap-divider-buoyant">
-            <span class="editorial-label text-white d-inline-block trigger1">Sanctuary of Calm</span>
+            <span class="editorial-label text-white d-inline-block ">Sanctuary of Calm</span>
           </span>
         </span>
         <h2 class="text-white fw-light display-5 text-uppercase  mb-0">
           
-            <span class="mask-line-inner bg-transparent gsap-divider-buoyant  ">Refined proportions for modern living</span>
+            <span class="mask-line-inner bg-transparent gsap-divider-buoyant pt-3 ">Refined proportions for modern living</span>
           
         </h2>
       </div>
@@ -1579,8 +1806,8 @@ border-bottom: 20px solid #1a1a1a;
   <!-- =========================================================
        SECTION 5: CAPABILITIES (RESPONSIVE GSAP HORIZONTAL)
        ========================================================= -->
-  <div class="pt-5 pb-4    ">
-    <span class="text-uppercase text-muted small tracking-wider fw-bold mb-2 d-block fs-8 text-center trigger1">Interior Styling Capabilities</span>
+  <div class="pt-4 pb-4    ">
+    <span class="big-hd-kicker trigger1">our design Capabilities</span>
     <h1 class="fw-medium text-dark text-uppercase mb-3 text-center trigger1">EXPLORE OUR SERVICES</h1>
     <div class="divider-line-dk mx-auto mt-3 trigger1"></div>
   </div>
@@ -1660,7 +1887,7 @@ border-bottom: 20px solid #1a1a1a;
           <div class="card h-100 overflow-hidden border-0 gsap-service-card">
             <a href="services3.html#service-04" class="text-decoration-none d-block h-100 d-flex flex-column">
               <div class="position-relative overflow-hidden service-img-wrapper">
-                <img src="build129.webp" class="card-img-top w-100 object-fit-cover service-card-img gsap-service-img" alt="Custom Kitchen Design">
+                <img src="build170.webp" class="card-img-top w-100 object-fit-cover service-card-img gsap-service-img" alt="Custom Kitchen Design">
                 <div class="img-hover-overlay d-flex flex-column justify-content-center align-items-center text-center p-3">
                   <span class="fw-light text-dark d-block mb-3" style="font-size:3em;">04</span>
                  
@@ -1748,7 +1975,7 @@ border-bottom: 20px solid #1a1a1a;
           <div class="card h-100 overflow-hidden border-0 gsap-service-card">
             <a href="services3.html#service-08" class="text-decoration-none d-block h-100 d-flex flex-column">
               <div class="position-relative overflow-hidden service-img-wrapper">
-                <img src="build54.jpg" class="card-img-top w-100 object-fit-cover service-card-img gsap-service-img" alt="Spa & Bath Architecture">
+                <img src="build171.webp" class="card-img-top w-100 object-fit-cover service-card-img gsap-service-img" alt="Spa & Bath Architecture">
                 <div class="img-hover-overlay d-flex flex-column justify-content-center align-items-center text-center p-3">
                   <span class="fw-light text-dark d-block mb-3" style="font-size:3em;">08</span>
                 
@@ -1996,6 +2223,7 @@ border-bottom: 20px solid #1a1a1a;
   /* Bottom Card Body Divider */
   .divider-line-dk {
     transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+	
   }
 
   /* Desktop Hover State */
@@ -2009,7 +2237,8 @@ border-bottom: 20px solid #1a1a1a;
     }
 
     .scrolly-card-item .card:hover .divider-line-dk {
-      width: 20%;
+      width: 25%;
+	  //height:4px;
     }
   }
 
@@ -2110,57 +2339,217 @@ border-bottom: 20px solid #1a1a1a;
   
   
 
-  <!-- =========================================================
-       SECTION 6: EXCELLENCE PROMISE
-       ========================================================= -->
-  <section class="excellence-section py-1 text-white">
-    <div class="container py-5 ">
-      <div class="text-center mb-5 mt-5">
-        <span class="text-uppercase  text-white-50 fs-8 tracking-widest  d-block mb-3 trigger1">Our Commitment</span>
-        <h2 class="fw-medium text-uppercase tracking-wider fs-2 text-white lh-base trigger1">We Pride Ourselves On Excellence</h2>
-        <div class="divider-line mx-auto mt-4 trigger1"></div>
-      </div>
+ <!-- =========================================================
+     OUR COMMITMENT / EXCELLENCE SECTION
+     ========================================================= -->
 
-      <div class="row g-4 g-lg-5 mb-2">
-        <div class="col-md-4">
-          <div class="feature-box p-4 h-100">
-            <div class="d-flex align-items-center gap-3 mb-3 trigger1">
-              <div class="icon-inline flex-shrink-0">
-                <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"></path></svg>
-              </div>
-              <h4 class="text-uppercase fs-6 fw-bold tracking-wider mb-0 lh-base text-white">Proven Track Record</h4>
-            </div>
-            <p class="text-white-50 small lh-lg mb-0 trigger1">Backed by years of multi-disciplinary interior design expertise, matching diverse creative perspectives to your exact lifestyle desires.</p>
-          </div>
+<section class="excellence-section py-3 text-white">
+
+
+  <div class="text-center mb-5 mt-5">
+
+            <span class="text-uppercase text-white-50 fs-8 tracking-widest d-block mb-3 trigger1">
+                Our Commitment
+            </span>
+
+            <h2 class="fw-medium text-uppercase tracking-wider fs-2 text-white lh-base trigger1">
+                We Pride Ourselves On Excellence
+            </h2>
+
+            <div class="divider-line mx-auto mt-4 trigger1"></div>
+
         </div>
 
-        <div class="col-md-4">
-          <div class="feature-box p-4 h-100">
-            <div class="d-flex align-items-center gap-3 mb-3 trigger1">
-              <div class="icon-inline flex-shrink-0">
-                <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"></path></svg>
-              </div>
-              <h4 class="text-uppercase fs-6 fw-bold tracking-wider mb-0 lh-base text-white">Detail-Oriented Planning</h4>
+<hr class="  border-1 opacity-25 my-2 trigger1">
+
+
+
+    <div class="container py-3">
+
+        <!-- SECTION HEADING -->
+      
+        <!-- EXCELLENCE FEATURES -->
+        <div class="row g-4 g-lg-5 mb-2">
+
+            <!-- 01 / CONSIDERED EXPERTISE -->
+            <div class="col-md-4">
+
+                <div class="feature-box p-4 h-100">
+
+                    <span class="excellence-number trigger1">
+                        01
+                    </span>
+
+                    <h4 class="excellence-heading text-uppercase fs-6 fw-medium tracking-wider text-white trigger1">
+                        Considered Expertise
+                    </h4>
+
+                    <p class="text-white-50 small lh-lg mb-0 trigger1">
+                        A multidisciplinary approach shaped by experience,
+                        creative insight, and a deep understanding of how
+                        people inhabit spaces.
+                    </p>
+
+                </div>
+
             </div>
-            <p class="text-white-50 small lh-lg mb-0 trigger1">Meticulously managing every stage—from precise spatial and furniture layouts to seamless procurement, finishes</p>
-          </div>
+
+
+            <!-- 02 / PRECISION IN EVERY DETAIL -->
+            <div class="col-md-4">
+
+                <div class="feature-box p-4 h-100">
+
+                    <span class="excellence-number trigger1">
+                        02
+                    </span>
+
+                    <h4 class="excellence-heading text-uppercase fs-6 fw-medium tracking-wider text-white trigger1">
+                        Precision in Every Detail
+                    </h4>
+
+                    <p class="text-white-50 small lh-lg mb-0 trigger1">
+                        From spatial planning and material selection to
+                        bespoke furnishings and final finishes, every
+                        element is thoughtfully resolved.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- 03 / DESIGN WITH INTENTION -->
+            <div class="col-md-4">
+
+                <div class="feature-box p-4 h-100">
+
+                    <span class="excellence-number trigger1">
+                        03
+                    </span>
+
+                    <h4 class="excellence-heading text-uppercase fs-6 fw-medium tracking-wider text-white trigger1">
+                        Design with Intention
+                    </h4>
+
+                    <p class="text-white-50 small lh-lg mb-0 trigger1">
+                        Timeless interiors guided by proportion,
+                        materiality, and purpose, creating spaces
+                        that feel personal, enduring, and distinctly yours.
+                    </p>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="col-md-4">
-          <div class="feature-box p-4 h-100">
-            <div class="d-flex align-items-center gap-3 mb-3 trigger1">
-              <div class="icon-inline flex-shrink-0">
-                <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m9-2.25v2.25m-10.5-6.75h12m-13.5 3.75h15m-14.25-9.75h13.5a1.5 1.5 0 011.5 1.5v12.75a1.5 1.5 0 01-1.5 1.5h-13.5a1.5 1.5 0 01-1.5-1.5V5.25a1.5 1.5 0 011.5-1.5z"></path></svg>
-              </div>
-              <h4 class="text-uppercase fs-6 fw-bold tracking-wider mb-0 lh-base text-white">Intentional Design</h4>
-            </div>
-            <p class="text-white-50 small lh-lg mb-0 trigger1">Rooted in a signature aesthetic favoring modern comfort over fleeting trends, curating spaces solely built around your unique story.</p>
-          </div>
-        </div>
-      </div>
     </div>
-  </section>
 
+</section>
+
+ 
+ 
+ 
+<style>
+
+
+
+/* =========================================================
+   EXCELLENCE SECTION - EDITORIAL NUMBERING
+   ========================================================= */
+
+/* OVERSIZED NUMBERS */
+
+.excellence-section .excellence-number {
+    display: block;
+
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    font-weight: 400;
+
+    line-height: 1;
+    //letter-spacing: -0.065em;
+
+    color: rgba(255, 255, 255, 0.25);
+
+    margin-bottom: 2rem;
+}
+
+
+/* FEATURE HEADINGS */
+
+.excellence-section .excellence-heading {
+    font-weight: 500;
+    line-height: 1.5;
+
+    letter-spacing: 0.08em;
+
+    margin-bottom: 1.25rem;
+}
+
+
+/* RESPONSIVE ADJUSTMENTS */
+
+@media (max-width: 991.98px) {
+
+    .excellence-section .excellence-number {
+     
+        margin-bottom: 1.5rem;
+    }
+
+    .excellence-section .excellence-heading {
+        font-size: 0.9rem;
+    }
+
+}
+
+
+@media (max-width: 767.98px) {
+
+    .excellence-section .excellence-number {
+       
+        margin-bottom: 1.25rem;
+    }
+
+    .excellence-section .excellence-heading {
+        margin-bottom: 1rem;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+</style> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  
  
  
@@ -2175,47 +2564,67 @@ border-bottom: 20px solid #1a1a1a;
  <!-- =========================================================
        SECTION 7: FEATURED PROJECTS (STICKY SCROLL NARRATIVE)
        ========================================================= -->
-  <div class="pt-md-5 pt-3 my-4">
-    <span class="text-uppercase text-muted small tracking-wider fw-bold mb-2 fs-8 d-block text-center trigger1">our premier architectural works</span>
+  <div class="pt-md-5 pt-4 pb-4 pb-md-2 mt-1 mt-md-4 ">
+    <span class="big-hd-kicker trigger1">interior & architectural works</span>
     <h1 class="fw-medium text-dark  mb-3 text-center trigger1">Featured Projects</h1>
     <div class="divider-line-dk mx-auto mt-3 mb-5 trigger1"></div>
   </div>
   
   
-  <hr class=" gone border-1 opacity-25 my-2">
+  <hr class="  border-1 opacity-50 my-2">
   
   
 
-  <div class="container my-3 pt-2 pt-md-5">
+  <div class="container my-3 pt-4 pt-md-5">
 
    <!-- === PROJECT ROW EXAMPLE === -->
-   <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-5 pb-5  opacity-fade-block">
+   <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-2 mb-md-5 pb-2 pb-md-5  opacity-fade-block">
       
       <!-- Image Column -->
-      <div class="col-lg-7 col-md-7 mb-3 mb-md-0">
-        <div class="gsap-reveal-box">
-          <img src="build101.webp" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="The Concrete Monolith">
-        </div>
-      </div>
+     <div class="col-lg-7 order-1 order-lg-1 mb-3 mb-md-2">
+  <div class="gsap-reveal-box">
+    <a href="projects5.html#project-01" class="shaw-project-img-link d-block" data-cursor-label="view project">
+      <img src="build101.webp" class="img-fluid w-100 gsap-reveal-img project-tall-img" style="filter: brightness(0.90);" alt="The Concrete Monolith">
+    </a>
+  </div>
+</div>
 
       <!-- Text Block Column -->
-      <div class="col-lg-5 col-md-5">
-        <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
-          <span class="text-uppercase text-white trigger1   fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">Commercial</span>
-          <h3 class="fw-light fs-2 text-dark mb-3 mt-4 trigger1">The Concrete <br>Monolith</h3>
-          <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
-            A brutalist architectural concept featuring raw board-formed concrete walls, cantilevered spans, and dramatic linear skylights to elevate high-end modern living spaces.
-          </p>
-          <ul class="list-unstyled text-muted small mb-4 trigger1">
-            <li class="mb-2"><strong class="text-dark">Location:</strong> Cape Town, SA</li>
-            <li class="mb-2"><strong class="text-dark">Year Completed:</strong> 2025</li>
-            <li class="mb-2"><strong class="text-dark">Area:</strong> 650 m²</li>
-          </ul>
-          <div>
-            <a href="projects5.html#project-01" class="custom-btn trigger1">Find out more</a>
-          </div>
-        </div>
+      <div class="col-lg-5 order-2 order-lg-2">
+  <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
+    <span class="text-uppercase text-white trigger1 fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">Commercial</span>
+    <h3 class="home-hd mb-4 mt-4 trigger1">The Concrete Monolith</h3>
+
+    <p class="shaw-project-desc trigger1">
+     A brutalist architectural concept featuring raw board-formed concrete walls, cantilevered spans, and dramatic linear skylights that carve shifting shafts of natural light across the interior.
+    </p>
+
+<div>
+      <a href="projects5.html#project-01" class="text-link trigger1 mb-4">[ View This Project ]</a>
+	  
+	  
+	  
+    </div>
+
+
+    <dl class="shaw-project-specs trigger1 mt-5">
+      <div class="shaw-project-specs__row">
+        <dt>Location</dt>
+        <dd>Cape Town, SA</dd>
       </div>
+      <div class="shaw-project-specs__row">
+        <dt>Completed</dt>
+        <dd>2025</dd>
+      </div>
+      <div class="shaw-project-specs__row">
+        <dt>Area</dt>
+        <dd>650 m²</dd>
+      </div>
+    </dl>
+
+    
+  </div>
+</div>
 
     </div>
 
@@ -2229,14 +2638,14 @@ border-bottom: 20px solid #1a1a1a;
     <div class="parallax-section-4 parallax-divider-wrap d-flex align-items-center justify-content-center text-center text-white position-relative">
       <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.28);"></div>
       <div class="container-fluid position-relative px-1 py-4" style="z-index: 2;">
-        <span class="mask-line bg-transparent mb-3">
+        <span class=" bg-transparent ">
           <span class="mask-line-inner bg-transparent gsap-divider-buoyant">
-            <span class="editorial-label text-white d-inline-block trigger1">Sanctuary of Calm</span>
+            <span class="editorial-label text-white d-inline-block ">Beyond the Structure</span>
           </span>
         </span>
         <h2 class="text-white fw-light display-5 text-uppercase  mb-0">
          
-            <span class="mask-line-inner bg-transparent gsap-divider-buoyant  ">Refined proportions for modern living</span>
+            <span class="mask-line-inner bg-transparent gsap-divider-buoyant pt-3 ">Architecture That Transcends Form</span>
          
         </h2>
       </div>
@@ -2254,30 +2663,49 @@ border-bottom: 20px solid #1a1a1a;
     <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-5 pb-md-5 pb-3  opacity-fade-block">
       
       <!-- Text Block Column -->
-      <div class="col-lg-5 col-md-5 order-2 order-md-1">
-        <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
-         <span class="text-uppercase text-white trigger1   fw-medium " style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">Commercial</span>
-          <h3 class="fw-light fs-2 text-dark mb-3 mt-4 trigger1">The Glass Pavilion</h3>
-          <p class="text-muted leading-relaxed text-justify t-md mb-4 trigger1">
-            A modern minimalist structural design combining floor-to-ceiling glass paneling with sustainable steel frameworks.
-          </p>
-          <ul class="list-unstyled text-muted small mb-4 trigger1">
-            <li class="mb-2"><strong class="text-dark">Location:</strong> Johannesburg, SA</li>
-            <li class="mb-2"><strong class="text-dark">Year Completed:</strong> 2026</li>
-            <li class="mb-2"><strong class="text-dark">Area:</strong> 820 m²</li>
-          </ul>
-          <div>
-            <a href="projects5.html#project-03" class="custom-btn trigger1">Find out more</a>
-          </div>
-        </div>
+     <div class="col-lg-5 order-2 order-lg-1">
+  <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
+    <span class="text-uppercase text-white trigger1 fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">Corporate</span>
+    <h3 class="home-hd mb-4 mt-4 trigger1">The Glass Pavilion</h3>
+
+    <p class="shaw-project-desc trigger1">
+      A modern minimalist structural design combining floor-to-ceiling glass paneling with sustainable steel frameworks, allowing natural daylight to flood the open-plan.
+    </p>
+
+
+ <div>
+      <a href="projects5.html#project-03" class="text-link trigger1 mb-4">[ View This Project ]</a>
+    </div>
+
+
+
+    <dl class="shaw-project-specs trigger1 mt-5">
+      <div class="shaw-project-specs__row">
+        <dt>Location</dt>
+        <dd>Johannesburg, SA</dd>
       </div>
+      <div class="shaw-project-specs__row">
+        <dt>Completed</dt>
+        <dd>2026</dd>
+      </div>
+      <div class="shaw-project-specs__row">
+        <dt>Area</dt>
+        <dd>820 m²</dd>
+      </div>
+    </dl>
+
+   
+  </div>
+</div>
 
       <!-- Image Column -->
-      <div class="col-lg-7 col-md-7 order-1 order-md-2 mb-3 mb-md-0">
-        <div class="gsap-reveal-box">
-          <img src="build151.webp" class="img-fluid w-100 gsap-reveal-img project-tall-img" alt="The Glass Pavilion">
-        </div>
-      </div>
+     <div class="col-lg-7 order-1 order-lg-2 mb-3 mb-md-2">
+  <div class="gsap-reveal-box">
+    <a href="projects5.html#project-03" class="shaw-project-img-link d-block" data-cursor-label="View Project">
+      <img src="build151.webp" class="img-fluid w-100 gsap-reveal-img project-tall-img" style="filter: brightness(0.90);" alt="The Glass Pavilion">
+    </a>
+  </div>
+</div>
 
     </div>
   
@@ -2297,7 +2725,7 @@ border-bottom: 20px solid #1a1a1a;
     display: block;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 992px) {
     .opacity-fade-block .gsap-reveal-box {
       height: 400px;
     }
@@ -2314,6 +2742,202 @@ border-bottom: 20px solid #1a1a1a;
   }
   
  
+ 
+ /* Architectural Project Copy & Spec Ledger */
+.shaw-project-desc {
+  font-size: 1em;
+  font-weight: 300;
+  line-height: 1.78;
+  letter-spacing: 0.01em;
+  color: #4a4a4a;
+  //max-width: 60ch;
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.shaw-project-specs {
+  margin: 0 0 2.25rem 0;
+  border-top: 1px solid rgba(26, 26, 26, 0.14);
+}
+
+.shaw-project-specs__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.14);
+  padding-right:3em;
+}
+
+.shaw-project-specs__row dt {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #4a4a4a;
+}
+
+.shaw-project-specs__row dd {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #1a1a1a;
+  text-align: right;
+}
+ 
+ 
+ 
+ 
+/* =========================================================
+   MINIMAL "[ click ]" HOVER CURSOR (TOP-RIGHT OF POINTER)
+   ========================================================= */
+.shaw-project-img-link {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.shaw-project-img-link img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shaw-project-img-link:hover img {
+  transform: scale(1.025);
+}
+
+.shaw-click-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9998;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  will-change: transform, opacity;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  
+}
+
+.shaw-click-cursor.is-visible {
+  opacity: 1;
+}
+
+.shaw-click-cursor.is-pressed {
+  opacity: 0.65;
+}
+
+.shaw-click-cursor__bracket {
+  font-size: 1.6em;
+  font-weight: 500;
+  line-height: 1;
+  //color: rgba(255, 255, 255, 0.75);
+  color: #ffffff;
+  //letter-spacing:0.8em;
+  padding:0  0.2em;
+  
+}
+
+.shaw-click-cursor__label {
+  font-size: 0.95em;
+  font-weight: 500;
+  //letter-spacing: 0.14em;
+  text-transform: capitalize;
+  line-height: 1;
+  color: #2a2a2a;
+  white-space: nowrap;
+  background-color:rgba(255, 255, 255, 0.88); 
+  padding:0.2em 0.3em;
+border-radius:0.1em;  
+ 
+}
+
+/* Disable on touch devices */
+@media (hover: none), (pointer: coarse) {
+  .shaw-click-cursor {
+    display: none;
+  }
+}
+ 
+ 
+ 
+/* =========================================================
+   SHAW CURSOR - CONTINUOUS TEXT TICKER
+   ========================================================= */
+
+.shaw-click-cursor__label {
+    display: block;
+    width: 110px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.cursor-ticker {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+}
+
+.cursor-ticker-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: shawCursorTicker 3s linear infinite;
+    will-change: transform;
+}
+
+.cursor-ticker-text {
+    display: block;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding-right: 20px;
+}
+
+@keyframes shawCursorTicker {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Restart animation when hovering over project images */
+
+.shaw-click-cursor:not(.is-visible) .cursor-ticker-track {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor-ticker-track {
+        animation: none;
+    }
+}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
 
   
   
@@ -2322,7 +2946,15 @@ border-bottom: 20px solid #1a1a1a;
   
   
   
-  
+<div class="shaw-click-cursor" id="shawClickCursor" aria-hidden="true">
+  <span class="shaw-click-cursor__bracket" >[</span>
+  <span class="shaw-click-cursor__label">
+    <span class="cursor-ticker-track">
+        <span class="cursor-ticker-text">View Project</span>
+    </span>
+</span>
+  <span class="shaw-click-cursor__bracket">]</span>
+</div>
   
   
   
@@ -2381,79 +3013,477 @@ border-bottom: 20px solid #1a1a1a;
 
 
 
+<hr class="border-1 opacity-50 ">
 
 
 
-
-<div class="shaw-word-divider py-4 py-md-5 my-4 my-md-5 mt-sm-5 gsap-word-divider" style="--marquee-duration: 36s;">
+<div class="shaw-word-divider shaw-word-divider--stacked shaw-word-divider--compact gsap-word-divider">
+  <!-- Track 1: 01 - 04 (Left) -->
   <div class="shaw-word-divider__viewport">
-    <div class="shaw-word-divider__track">
+    <div class="shaw-word-divider__track shaw-word-divider__track--left" style="--marquee-duration: 26s;">
 
-      <!-- Group 1 -->
       <div class="shaw-word-divider__group">
-        <div class="shaw-word-divider__item">
-          <span class="shaw-word-divider__idx">01</span>
-          <span class="shaw-word-divider__word">Monolithic Form</span>
-          <span class="shaw-word-divider__word shaw-word-divider__word--italic">lived quietly</span>
+        <div class="shaw-word-divider__item" data-image="build71.jpg">
+          <span class="shaw-word-divider__idx">04</span>
+          <span class="shaw-word-divider__word">Kitchen Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">precision in form</span>
         </div>
         <span class="shaw-word-divider__sep" aria-hidden="true"></span>
 
-        <div class="shaw-word-divider__item">
-          <span class="shaw-word-divider__idx">02</span>
-          <span class="shaw-word-divider__word">Honest Stone</span>
-          <span class="shaw-word-divider__word shaw-word-divider__word--italic">and shadow</span>
-        </div>
-        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
-
-        <div class="shaw-word-divider__item">
+        <div class="shaw-word-divider__item" data-image="build137.webp">
           <span class="shaw-word-divider__idx">03</span>
-          <span class="shaw-word-divider__word">Bespoke Joinery</span>
+          <span class="shaw-word-divider__word">Corporate</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">built for focus</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build91.webp">
+          <span class="shaw-word-divider__idx">02</span>
+          <span class="shaw-word-divider__word">Commercial</span>
           <span class="shaw-word-divider__word shaw-word-divider__word--italic">crafted to endure</span>
         </div>
         <span class="shaw-word-divider__sep" aria-hidden="true"></span>
 
-        <div class="shaw-word-divider__item">
-          <span class="shaw-word-divider__idx">04</span>
-          <span class="shaw-word-divider__word">Spatial Calm</span>
-          <span class="shaw-word-divider__word shaw-word-divider__word--italic">across borders</span>
+        <div class="shaw-word-divider__item" data-image="build92.webp">
+          <span class="shaw-word-divider__idx">01</span>
+          <span class="shaw-word-divider__word">Residential</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">crafted for living</span>
         </div>
         <span class="shaw-word-divider__sep" aria-hidden="true"></span>
       </div>
 
-      <!-- Group 2 (Exact Duplicate for Seamless Loop) -->
-      <div class="shaw-word-divider__group" aria-hidden="true">
-        <div class="shaw-word-divider__item">
-          <span class="shaw-word-divider__idx">01</span>
-          <span class="shaw-word-divider__word">Monolithic Form</span>
-          <span class="shaw-word-divider__word shaw-word-divider__word--italic">lived quietly</span>
+      <div class="shaw-word-divider__group">
+        <div class="shaw-word-divider__item" data-image="build71.jpg">
+          <span class="shaw-word-divider__idx">04</span>
+          <span class="shaw-word-divider__word">Kitchen Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">precision in form</span>
         </div>
-        <span class="shaw-word-divider__sep"></span>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
 
-        <div class="shaw-word-divider__item">
-          <span class="shaw-word-divider__idx">02</span>
-          <span class="shaw-word-divider__word">Honest Stone</span>
-          <span class="shaw-word-divider__word shaw-word-divider__word--italic">and shadow</span>
-        </div>
-        <span class="shaw-word-divider__sep"></span>
-
-        <div class="shaw-word-divider__item">
+        <div class="shaw-word-divider__item" data-image="build137.webp">
           <span class="shaw-word-divider__idx">03</span>
-          <span class="shaw-word-divider__word">Bespoke Joinery</span>
+          <span class="shaw-word-divider__word">Corporate</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">built for focus</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build91.webp">
+          <span class="shaw-word-divider__idx">02</span>
+          <span class="shaw-word-divider__word">Commercial</span>
           <span class="shaw-word-divider__word shaw-word-divider__word--italic">crafted to endure</span>
         </div>
-        <span class="shaw-word-divider__sep"></span>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
 
-        <div class="shaw-word-divider__item">
-          <span class="shaw-word-divider__idx">04</span>
-          <span class="shaw-word-divider__word">Spatial Calm</span>
-          <span class="shaw-word-divider__word shaw-word-divider__word--italic">across borders</span>
+        <div class="shaw-word-divider__item" data-image="build92.webp">
+          <span class="shaw-word-divider__idx">01</span>
+          <span class="shaw-word-divider__word">Residential</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">crafted for living</span>
         </div>
-        <span class="shaw-word-divider__sep"></span>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Track 2: 05 - 09 (Right / Reverse) -->
+  <div class="shaw-word-divider__viewport shaw-word-divider__viewport--second">
+    <div class="shaw-word-divider__track shaw-word-divider__track--reverse" style="--marquee-duration: 18s;">
+
+      <div class="shaw-word-divider__group">
+        <div class="shaw-word-divider__item" data-image="build60.jpg">
+          <span class="shaw-word-divider__idx">05</span>
+          <span class="shaw-word-divider__word">Suite Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">private sanctuary</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build82.jpg">
+          <span class="shaw-word-divider__idx">06</span>
+          <span class="shaw-word-divider__word">Handcrafted Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">shaped by hand</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build113.webp">
+          <span class="shaw-word-divider__idx">07</span>
+          <span class="shaw-word-divider__word">Lighting Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">sculpted in light</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build54.jpg">
+          <span class="shaw-word-divider__idx">08</span>
+          <span class="shaw-word-divider__word">Spa & Bath Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">carved in stone</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build117.webp">
+          <span class="shaw-word-divider__idx">09</span>
+          <span class="shaw-word-divider__word">Material Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">built for time</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+      </div>
+
+     <div class="shaw-word-divider__group">
+        <div class="shaw-word-divider__item" data-image="build60.jpg">
+          <span class="shaw-word-divider__idx">05</span>
+          <span class="shaw-word-divider__word">Suite Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">private sanctuary</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build82.jpg">
+          <span class="shaw-word-divider__idx">06</span>
+          <span class="shaw-word-divider__word">Handcrafted Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">shaped by hand</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build113.webp">
+          <span class="shaw-word-divider__idx">07</span>
+          <span class="shaw-word-divider__word">Lighting Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">sculpted in light</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build54.jpg">
+          <span class="shaw-word-divider__idx">08</span>
+          <span class="shaw-word-divider__word">Spa & Bath Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">carved in stone</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build117.webp">
+          <span class="shaw-word-divider__idx">09</span>
+          <span class="shaw-word-divider__word">Material Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">built for time</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
       </div>
 
     </div>
   </div>
 </div>
+
+
+<hr class="border-1 opacity-50 ">
+
+
+<style>
+
+/* =========================================================
+   MODERN ARCHITECTURAL WORD SLIDER DIVIDER (CENTERED IN EACH BAND)
+   ========================================================= */
+.shaw-word-divider {
+  position: relative;
+  width: 100%;
+  background-color: #1a1a1a;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 1.2rem;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+  user-select: none;
+}
+
+.shaw-word-divider__viewport {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+.shaw-word-divider__viewport--second {
+  margin-top: 0;
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.shaw-word-divider__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: shawContinuousMarquee var(--marquee-duration, 30s) linear infinite;
+}
+
+.shaw-word-divider:hover .shaw-word-divider__track {
+  animation-play-state: paused;
+}
+
+.shaw-word-divider__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.shaw-word-divider__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0 2rem;
+  white-space: nowrap;
+}
+
+.shaw-word-divider__idx {
+  font-family: 'Work Sans', sans-serif;
+  font-size: clamp(1rem, 3.1vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #ffffff !important;
+}
+
+.shaw-word-divider__word {
+  font-size: clamp(1rem, 3.1vw, 1.2rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.shaw-word-divider__word--italic {
+
+  
+font-weight: 400;
+  color: #ffffff !important;
+}
+
+//.shaw-word-divider__sep {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.58);
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.shaw-word-divider--compact .shaw-word-divider__item {
+  gap: 1rem;
+ padding: 0 1rem;
+}
+
+//.shaw-word-divider--compact .shaw-word-divider__idx {
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+}
+
+//.shaw-word-divider--compact .shaw-word-divider__word {
+  font-size: clamp(0.98rem, 2.2vw, 1.15rem);
+}
+
+.shaw-word-divider__track--left {
+  animation-name: shawContinuousMarquee;
+  animation-duration: var(--marquee-duration, 18s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.shaw-word-divider__track--reverse {
+  animation-name: shawContinuousMarqueeReverse;
+  animation-duration: var(--marquee-duration, 20s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes shawContinuousMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes shawContinuousMarqueeReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shaw-word-divider__track {
+    animation: none;
+  }
+}
+
+
+
+
+/* =========================================================
+   HUD CORNER-BRACKETED POPUP PREVIEW (SMART TOP/BOTTOM FLIP)
+   ========================================================= */
+.shaw-word-divider__item[data-image] {
+  transition: opacity 0.25s ease;
+}
+
+.shaw-word-divider:hover .shaw-word-divider__item[data-image] {
+  opacity: 0.45;
+}
+
+.shaw-word-divider .shaw-word-divider__item[data-image]:hover {
+  opacity: 1;
+}
+
+.shaw-hud-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.shaw-hud-preview.is-active {
+  opacity: 1;
+}
+
+.shaw-hud-preview__inner {
+  transform: scale(0.95);
+  transform-origin: 0 100%;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shaw-hud-preview.is-active .shaw-hud-preview__inner {
+  transform: scale(1);
+}
+
+.shaw-hud-preview.is-below .shaw-hud-preview__inner {
+  transform-origin: 0 0;
+}
+
+/* Leader line sits in the 44x44 corner bridge between cursor and image */
+.shaw-hud-preview__line {
+  position: absolute;
+  left: 0;
+  bottom: 44px;
+  overflow: visible;
+}
+
+.shaw-hud-preview.is-below .shaw-hud-preview__line {
+  top: 0;
+  bottom: auto;
+}
+
+/* Landscape image card: default sits ABOVE cursor */
+.shaw-hud-preview__card {
+  position: relative;
+  margin-left: 44px;
+  margin-bottom: 44px;
+  margin-top: 0;
+  padding: 10px;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* When flipped BELOW cursor */
+.shaw-hud-preview.is-below .shaw-hud-preview__card {
+  margin-top: 44px;
+  margin-bottom: 0;
+}
+
+.shaw-hud-preview__card img {
+  width: 250px;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  border: none;
+  border-radius: 0;
+}
+
+/* Dark grey, thicker corner brackets spaced out from image */
+.shaw-hud-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #808080;
+  border-style: solid;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.shaw-hud-corner--tl {
+  top: 0;
+  left: 0;
+  border-width: 2.5px 0 0 2.5px;
+}
+
+.shaw-hud-corner--tr {
+  top: 0;
+  right: 0;
+  border-width: 2.5px 2.5px 0 0;
+}
+
+.shaw-hud-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2.5px 2.5px;
+}
+
+.shaw-hud-corner--br {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2.5px 2.5px 0;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .shaw-hud-preview {
+    display: none;
+  }
+}
+
+
+
+
+
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2468,7 +3498,7 @@ border-bottom: 20px solid #1a1a1a;
        ========================================================= -->
   <div class="container-fluid p-0 my-4">
     <div class="pt-5 my-4">
-      <span class="text-uppercase text-muted small tracking-wider fs-8 fw-bold mb-2 d-block text-center trigger1">Showcase of our spatial portfolio</span>
+      <span class="big-hd-kicker trigger1">our spatial portfolio</span>
       <h1 class="fw-medium text-dark text-uppercase mb-3 text-center trigger1">Our Completed Projects</h1>
       <div class="divider-line-dk mx-auto mt-3 mb-5 trigger1"></div>
     </div>
@@ -2564,15 +3594,15 @@ border-bottom: 20px solid #1a1a1a;
 <!-- =========================================================
        SECTION 10: STUDIO JOURNAL FEED & SLIDER
        ========================================================= -->
-  <div class="pt-4 my-5">
-    <span class="text-uppercase text-muted small tracking-wider fs-8 fw-bold mb-2 d-block text-center trigger1">Essays, Field Notes &amp; Monographs</span>
+  <div class="pt-4 my-5 pb-3">
+    <span class="big-hd-kicker trigger1">Essays, Field Notes &amp; Monographs</span>
     <h1 class="fw-medium text-dark text-uppercase mb-3 text-center trigger1">Journal &amp; News</h1>
-    <div class="divider-line-dk mx-auto mt-3 mb-5 trigger1"></div>
+    <div class="divider-line-dk mx-auto mt-3  trigger1"></div>
   </div>
 
-  <hr class="border-1 opacity-25 my-4">
+  <hr class="border-1 opacity-50 my-4">
 
-  <div class="shaw-testimonial-section pb-4 my-3">
+  <div class="shaw-testimonial-section pb-5 mt-5 my-3">
     <div class="container trigger1">
       <div class="row justify-content-center">
         <div class="col-12">
@@ -2975,7 +4005,176 @@ border-bottom: 20px solid #1a1a1a;
 
 
 
-<hr class="border-1 opacity-25 my-4">
+
+
+
+
+
+
+
+
+
+<div class="shaw-hud-preview" id="shawHudPreview" aria-hidden="true">
+  <!--<svg class="shaw-hud-preview__line" width="44" height="44" viewBox="0 0 44 44" fill="none">
+    <circle class="shaw-hud-preview__dot" cx="2" cy="42" r="2" fill="#808080" />
+    <line class="shaw-hud-preview__seg" x1="2" y1="42" x2="44" y2="0" stroke="#808080" stroke-width="1.5" />
+  </svg>-->
+
+  <div class="shaw-hud-preview__card">
+    <span class="shaw-hud-corner shaw-hud-corner--tl"></span>
+    <span class="shaw-hud-corner shaw-hud-corner--tr"></span>
+    <span class="shaw-hud-corner shaw-hud-corner--bl"></span>
+    <span class="shaw-hud-corner shaw-hud-corner--br"></span>
+    <img src="" alt="" id="shawHudPreviewImg">
+  </div>
+</div>
+
+<script>
+(function () {
+  const preview = document.getElementById('shawHudPreview');
+  const previewImg = document.getElementById('shawHudPreviewImg');
+  const lineEl = preview ? preview.querySelector('.shaw-hud-preview__line') : null;
+  const dotEl = preview ? preview.querySelector('.shaw-hud-preview__dot') : null;
+  const segEl = preview ? preview.querySelector('.shaw-hud-preview__seg') : null;
+  const cardEl = preview ? preview.querySelector('.shaw-hud-preview__card') : null;
+  const items = document.querySelectorAll('.shaw-word-divider__item[data-image]');
+
+  if (!preview || !previewImg || !cardEl || !items.length) return;
+
+  const OFFSET = 44;
+  const EDGE_PAD = 16;
+  let targetX = 0, targetY = 0;
+  let currentX = 0, currentY = 0;
+  let isHovering = false;
+
+  function setDirection(below) {
+    preview.classList.toggle('is-below', below);
+
+    if (below) {
+      // Card sits below cursor: anchor at (currentX, currentY)
+      cardEl.style.marginTop = OFFSET + 'px';
+      cardEl.style.marginBottom = '0px';
+      if (lineEl) {
+        lineEl.style.top = '0px';
+        lineEl.style.bottom = 'auto';
+      }
+      if (dotEl && segEl) {
+        dotEl.setAttribute('cx', '2');
+        dotEl.setAttribute('cy', '2');
+        segEl.setAttribute('x1', '2');
+        segEl.setAttribute('y1', '2');
+        segEl.setAttribute('x2', String(OFFSET));
+        segEl.setAttribute('y2', String(OFFSET));
+      }
+    } else {
+      // Card sits above cursor: line connects up-right to bottom-left of card
+      cardEl.style.marginTop = '0px';
+      cardEl.style.marginBottom = OFFSET + 'px';
+      if (lineEl) {
+        lineEl.style.top = 'auto';
+        lineEl.style.bottom = OFFSET + 'px';
+      }
+      if (dotEl && segEl) {
+        dotEl.setAttribute('cx', '2');
+        dotEl.setAttribute('cy', String(OFFSET - 2));
+        segEl.setAttribute('x1', '2');
+        segEl.setAttribute('y1', String(OFFSET - 2));
+        segEl.setAttribute('x2', String(OFFSET));
+        segEl.setAttribute('y2', '0');
+      }
+    }
+  }
+
+  items.forEach((item) => {
+    const src = item.getAttribute('data-image');
+    if (src) {
+      const preload = new Image();
+      preload.src = src;
+    }
+
+    item.addEventListener('mouseenter', (e) => {
+      const src = item.getAttribute('data-image');
+      if (!src) return;
+      previewImg.src = src;
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!isHovering) {
+        currentX = targetX;
+        currentY = targetY;
+      }
+      isHovering = true;
+      preview.classList.add('is-active');
+    });
+
+    item.addEventListener('mouseleave', () => {
+      isHovering = false;
+      preview.classList.remove('is-active');
+    });
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+  }, { passive: true });
+
+  function animate() {
+    currentX += (targetX - currentX) * 0.18;
+    currentY += (targetY - currentY) * 0.18;
+
+    // Measure card + offset height (300x200 img + 20px padding + 44px leader = ~264px)
+    const totalH = (cardEl.offsetHeight || 220) + OFFSET;
+    const totalW = (cardEl.offsetWidth || 320) + OFFSET;
+
+    // Flip below if there isn't enough room above the cursor
+    const placeBelow = (currentY - totalH - EDGE_PAD) < 0;
+    setDirection(placeBelow);
+
+    // Clamp horizontally so the right edge never clips off-screen
+    const clampedX = Math.min(currentX, window.innerWidth - totalW - EDGE_PAD);
+    const safeX = Math.max(EDGE_PAD, clampedX);
+
+    // When above, transform shifts up by totalH so bottom aligns with cursorY
+    const drawY = placeBelow ? currentY : (currentY - totalH);
+
+    preview.style.transform = `translate3d(${safeX}px, ${drawY}px, 0)`;
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -3104,13 +4303,11 @@ border-bottom: 20px solid #1a1a1a;
   <!-- =========================================================
        JAVASCRIPT LOGIC & COMPONENT CONTROLLERS
        ========================================================= -->
-  <script src="Featured Projects Image Left Text Right.js"></script>
-  <script src="Featured Projects Image right Text left.js"></script>
-  <script src="Shaw Services Dual.js"></script>
-  <script src="client test ticker.js"></script>
+
+
+
   <script src="back to top.js"></script>
-  <script src="fade in scroll.js"></script>
-  <script src="image parallax.js"></script>
+
   <script src="desktop header peek.js"></script>
 
   <!-- Mobile Touch Swipe Handler Script -->
@@ -3562,6 +4759,11 @@ border-bottom: 20px solid #1a1a1a;
   
   
   <script>
+  
+  
+  // sticky inner and opacity fade)
+  
+  
   document.addEventListener("DOMContentLoaded", () => {
     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
 
@@ -3578,8 +4780,8 @@ border-bottom: 20px solid #1a1a1a;
 
        let tween = ScrollTrigger.create({
           trigger: row,
-          start: "top top+=200px",
-                end: () => `+=${row.offsetHeight - stickyInner.offsetHeight - 50}`,
+          start: "top top+=100px",
+                end: () => `+=${row.offsetHeight - stickyInner.offsetHeight - 90}`,
           pin: stickyInner,
           pinSpacing: false,
           invalidateOnRefresh: true
@@ -3801,13 +5003,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (dividerMasks.length) {
         gsap.fromTo(
           dividerMasks,
-          { yPercent: 130, opacity: 0 },
+          { yPercent: 180, opacity: 0 },
           {
             yPercent: 0,
             opacity: 1,
             duration: 1.2,
             stagger: 0.18,
-            ease: "back.out(1.9)",
+            ease: "back.out(4)",
             scrollTrigger: {
               trigger: divider,
               start: "top 82%",
@@ -3938,12 +5140,152 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+<script>
+(function () {
+    const cursor = document.getElementById('shawClickCursor');
+    const labelEl = cursor ? cursor.querySelector('.shaw-click-cursor__label') : null;
+    const targets = document.querySelectorAll('[data-cursor-label]');
+
+    if (!cursor || !labelEl || !targets.length) return;
+
+    const OFFSET_X = 14;
+    const OFFSET_Y = -22;
+
+    let targetX = 0, targetY = 0;
+    let currentX = 0, currentY = 0;
+    let active = false;
+
+    // Create scrolling ticker inside existing cursor label
+    labelEl.innerHTML = `
+        <span class="cursor-ticker">
+            <span class="cursor-ticker-track">
+                <span class="cursor-ticker-text"></span>
+                <span class="cursor-ticker-text" aria-hidden="true"></span>
+            </span>
+        </span>
+    `;
+
+    const tickerTexts = labelEl.querySelectorAll('.cursor-ticker-text');
+
+    targets.forEach((el) => {
+
+        el.addEventListener('mouseenter', (e) => {
+
+            const text = (
+                el.getAttribute('data-cursor-label') || 'click'
+            ).toLowerCase();
+
+            // Update both ticker copies
+            tickerTexts.forEach(span => {
+                span.textContent = text;
+            });
+
+            targetX = e.clientX;
+            targetY = e.clientY;
+
+            if (!active) {
+                currentX = targetX;
+                currentY = targetY;
+            }
+
+            active = true;
+
+            cursor.classList.add('is-visible');
+        });
+
+        el.addEventListener('mouseleave', () => {
+            active = false;
+            cursor.classList.remove('is-visible', 'is-pressed');
+        });
+
+        el.addEventListener('mousedown', () => {
+            cursor.classList.add('is-pressed');
+        });
+
+    });
+
+    window.addEventListener('mouseup', () => {
+        cursor.classList.remove('is-pressed');
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+    }, { passive: true });
+
+    function tick() {
+
+        currentX += (targetX - currentX) * 0.18;
+        currentY += (targetY - currentY) * 0.18;
+
+        const x = currentX + OFFSET_X;
+        const y = currentY + OFFSET_Y;
+
+        cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+
+        requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+
+})();
+</script>
 
 
 
 
+<script>
+document.addEventListener("DOMContentLoaded", () => {
 
+    if (typeof gsap === "undefined" ||
+        typeof ScrollTrigger === "undefined") return;
 
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Independent introduction sticky controller
+    const introductionMm = gsap.matchMedia();
+
+    introductionMm.add("(min-width: 992px)", () => {
+
+        const introductionRow = document.querySelector(
+            "#after-intro .opacity-fade-block2"
+        );
+
+        const stickyInner = introductionRow?.querySelector(
+            ".project-sticky-inner2"
+        );
+
+        if (!introductionRow || !stickyInner) return;
+
+        const introductionTrigger = ScrollTrigger.create({
+
+            trigger: introductionRow,
+
+            start: "top top+=100",
+
+            end: () => "+=" + Math.max(
+                1,
+                introductionRow.offsetHeight -
+                stickyInner.offsetHeight -
+                20
+            ),
+
+            pin: stickyInner,
+
+            pinSpacing: false,
+
+            invalidateOnRefresh: true
+
+        });
+
+        return () => {
+            introductionTrigger.kill();
+        };
+
+    });
+
+});
+</script>
 
 
 
