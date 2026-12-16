@@ -1,0 +1,2013 @@
+ 
+ 
+ 
+ 
+ /* =========================================================
+   3. HERO CAROUSEL SECTION
+   ========================================================= */
+
+/* =========================================================
+   CAROUSEL BLOCK (FULL CSS)
+   ========================================================= */
+
+.full-width-carousel {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: #1a1a1a; /* Prevents raw white background flashes during transitions */
+  //border-bottom: solid 40px #1a1a1a;
+}
+
+.carousel,
+.carousel-inner,
+.carousel-item {
+  height: 780px;
+  overflow: hidden; /* Ensures inner scaling never leaks past the slide bounds */
+}
+
+/* Base Image Styling */
+.carousel-item img.carousel-img-fit {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 0;
+  transform: scale(1);
+  will-change: transform;
+}
+
+/* Smooth slow zoom ONLY on the active slide while visible */
+.full-width-carousel .carousel-item.active img.carousel-img-fit {
+  transform: scale(1.08);
+  transition: transform 6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Instant reset when slide deactivates so it doesn't distort or shrink during horizontal sliding */
+.full-width-carousel .carousel-item:not(.active) img.carousel-img-fit {
+  transform: scale(1);
+  transition: none !important;
+}
+
+.carousel-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  //background: radial-gradient(circle, rgba(0, 0, 0, 0.2) 60%, rgba(0, 0, 0, 0.75) 90%);
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+/* =========================================================
+   CAROUSEL STAGGERED FLY-IN ANIMATIONS
+   ========================================================= */
+
+.carousel-item .animate-title,
+.carousel-item .animate-desc,
+.carousel-item .animate-btn {
+  opacity: 0;
+  transform: translateX(-80px);
+  transition: none;
+}
+
+.carousel-item.active .animate-title {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+
+.carousel-item.active .animate-desc {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+}
+
+.carousel-item.active .animate-btn {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
+}
+
+.carousel-caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 19%;
+  left: 15%;
+  right: 15%;
+  text-align: center;
+}
+
+.carousel-caption h2 {
+  font-size: 2.1rem;
+  font-weight: 400;
+  letter-spacing: 10px;
+  line-height: 1.4em;
+  text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.3);
+  margin-bottom: 15px;
+}
+
+.carousel-caption p {
+  font-size: 1.25rem;
+  text-shadow: 2px 2px 1px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-caption-glass {
+  background: rgba(0, 0, 0, 0.03);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: inline-block;
+  border-radius: 22px;
+}
+
+/* =========================================================
+   CAROUSEL RESPONSIVE MEDIA QUERIES
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+  //.full-width-carousel {
+    margin-top: 60px;
+  }
+
+  .carousel,
+  #carouselExample,
+  .carousel-inner,
+  .carousel-item {
+    height: 400px !important;
+  }
+
+  .carousel-caption {
+    bottom: 24% !important;
+    left: 18%;
+    right: 18%;
+  }
+
+  .carousel-caption h2 {
+    font-size: 1.1rem !important;
+    margin-bottom: 8px !important;
+    letter-spacing: 6px !important;
+  }
+
+  .carousel-caption p {
+    font-size: 0.75rem !important;
+    margin-bottom: 10px !important;
+  }
+
+  .carousel-caption .btn-shaw-outline,
+  a.btn-shaw-outline {
+    font-size: 10px !important;
+    padding: 10px 14px !important;
+    margin-top: 1rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  
+  //.full-width-carousel {
+    margin-top: 60px;
+  }
+  
+  
+  .carousel,
+  .carousel-inner,
+  .carousel-item {
+    height: 360px !important;
+  }
+
+  .carousel-caption {
+    bottom: 20% !important;
+  }
+
+  .carousel-caption h2 {
+    font-size: 0.95rem !important;
+    letter-spacing: 4px !important;
+  }
+  
+  .carousel-caption-glass {
+  background: rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  display: inline-block;}
+  
+  
+   .carousel-caption .btn-shaw-outline,
+  a.btn-shaw-outline {
+    font-size: 10px !important;
+    padding: 14px 14px !important;
+    margin-top: 1.2rem !important;
+  }
+  
+  
+}
+
+ 
+ 
+@media (max-width: 575.98px) {
+  /* Hide arrows and indicator dots */
+  .full-width-carousel .carousel-control-prev,
+  .full-width-carousel .carousel-control-next,
+  .full-width-carousel .carousel-indicators {
+    display: none !important;
+  }
+
+  /* Perfectly centered glass box on mobile */
+  .full-width-carousel .carousel-caption-glass {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 24px) !important; /* Leaves crisp 12px margins on left and right */
+    max-width: none !important;
+    bottom: 3rem !important;
+  }
+}
+ 
+ 
+ 
+  
+ /* =========================================================
+   CENTERED AGENCY PAGINATION (No Background, High Contrast)
+   ========================================================= */
+.full-width-carousel .carousel-indicators {
+  position: absolute !important;
+  bottom: 45px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  width: auto !important;
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  z-index: 20;
+  
+  /* NO background box — clean floating dots */
+  background: transparent !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+}
+
+.full-width-carousel .carousel-indicators button {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 9px !important;
+  height: 9px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  
+  /* Solid contrast design: clean white with a dark drop shadow for visibility over any image */
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1.5px solid #ffffff !important;
+  border-radius: 50% !important;
+  opacity: 0.85;
+  //box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); /* Punchy shadow makes them stand out on white photos */
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.full-width-carousel .carousel-indicators button:hover {
+  opacity: 1;
+  background-color: #ffffff !important;
+  transform: scale(1.3);
+}
+
+/* Active State: Morphs into a brilliant solid white dash */
+.full-width-carousel .carousel-indicators button.active {
+  width: 32px !important;
+  height: 9px !important;
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  border-radius: 5px !important;
+  opacity: 1;
+  //box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+
+@media (max-width: 575.98px) {
+  .full-width-carousel .carousel-indicators,
+  .full-width-carousel .carousel-control-prev,
+  .full-width-carousel .carousel-control-next {
+    display: none !important;
+  }
+} 
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ /* =========================================================
+       GSAP SCROLL IMAGE REVEAL STYLES (STATIC IMAGES + WHITE MASK)
+       ========================================================= */
+    .gsap-reveal-box {
+      position: relative;
+      overflow: hidden;
+      background-color: #FFFFFF !important;
+      background: #FFFFFF !important;
+    }
+
+    .gsap-reveal-img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      display: block;
+      will-change: clip-path, transform;
+      clip-path: inset(15% 12% 15% 12%);
+      transform: scale(1.12);
+    }
+
+    /* Force remove shadows, transitions, and hover lifts from cards */
+   .card, 
+    .light-card, 
+    .recent-work-card,
+    .featured-img-wrapper {
+      box-shadow: none !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .card:hover, 
+    .light-card:hover,
+    .recent-work-card:hover {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .recent-work-img, 
+    .featured-img-wrapper img {
+      transform: scale(1) !important;
+      transition: none !important;
+    }
+
+    .recent-work-card:hover img {
+      transform: scale(1) !important;
+    }
+
+   
+	
+	
+	
+	
+	
+	
+	  
+/* =========================================================
+   HERO LIFT & SCALE STYLES
+   ========================================================= */
+.hero-lift-section {
+  position: relative;
+  height: 100vh; /* Replaced fixed 768px with full viewport height */
+  min-height: 800px; /* Optional safety floor for ultra-wide screens */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #1a1a1a;
+  border-bottom: 1px solid #424242;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.hero-giant-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(4rem, 18vw, 14rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1;
+  text-align: center;
+  will-change: transform, opacity;
+  margin-top: 3rem;
+}
+
+.hero-subtitle {
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  
+  margin-top: 4rem;
+  will-change: transform, opacity;
+}
+
+
+
+/* =========================================================
+   MINIMALIST SCROLL DOWN INDICATOR & LOOP ANIMATION
+   ========================================================= */
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 6.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.hero-scroll-text {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.hero-scroll-bracket {
+  width: 14px;
+  height: 14px;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.7);
+  transform: rotate(45deg);
+  margin-top: -2px;
+}
+
+/* Continuous looping bobbing animation */
+.scroll-indicator-anim {
+  animation: scrollLoopBounce 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes scrollLoopBounce {
+  0%, 100% {
+    transform: translateY(0) translateX(-50%);
+  }
+  50% {
+    transform: translateY(8px) translateX(-50%);
+  }
+}
+
+@media (max-width: 575.98px) {  
+  .hero-lift-section {
+    height: 100svh;
+  }
+  
+  .hero-scroll-indicator {
+ 
+  bottom: 14rem;
+ 
+}
+  
+
+
+
+
+.hero-giant-title {
+
+
+  margin-top: 0rem;
+}
+
+.hero-subtitle {
+
+  
+  margin-top: 3rem;
+   font-size: 0.65rem;
+ 
+}
+
+
+
+  
+  
+  
+}
+
+
+  
+  
+
+
+/* =========================================================
+   ISOLATED 3-COLUMN SECTION & UNIQUE BUTTON STYLES
+   ========================================================= */
+.seq-lift-section {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  //min-height: 500px;
+  background-color: #1a1a1a;
+  //background-color: #ffffff;
+  overflow: hidden;
+  //border-bottom: 10px solid #424242;
+  //border-bottom: 10px solid rgba(255, 255, 255, 0.08);
+   border-bottom: 30px solid #1a1a1a;
+ //border: solid 1px #ffffff;
+  z-index: 15;
+}
+
+.seq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.seq-col {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  //border-right: 1px solid #424242;
+}
+
+.seq-col:last-child {
+  border-right: none;
+}
+
+.seq-col-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.seq-cover {
+  position: absolute;
+  inset: -1px; /* Slight bleed prevents 1px edge gaps */
+  background-color: #1a1a1a !important;
+   // background-color: #ffffff;
+  z-index: 10; /* Above .seq-img (1), gradient (2), and caption (4) */
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 2.5rem;
+}
+
+.seq-cover-num {
+  font-size: 1.1rem;
+  color: #6a6a6a;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.seq-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  filter: brightness(0.95);
+  will-change: transform;
+  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  //border: solid 1px #1a1a1a;
+}
+
+.seq-gradient-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80%;
+ background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0));
+  z-index: 2;
+  pointer-events: none;
+}
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   BUTTERY SMOOTH 3-COLUMN CAPTION & BUTTON HOVER STYLES
+   ========================================================= */
+.seq-caption {
+  position: absolute;
+  bottom: 6rem;
+  left: 2.25rem;
+  right: 2.25rem;
+  z-index: 4;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 20px, 0); /* Uses 3D transform for hardware acceleration */
+  text-align: center !important;
+  will-change: transform, opacity;
+  
+}
+
+.seq-caption span,
+.seq-caption h3 {
+  text-align: center !important;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8), 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Unique Button Class with smooth hardware acceleration */
+.seq-btn-proj {
+  display: inline-block;
+  background-color: transparent;
+  color: #9a9a9a;
+ // border: 1px solid #f3f3f3;
+  //font-size: 0.85rem;
+  font-size: clamp(0.55rem, 0.5vw + 0.45rem, 0.85rem);
+  letter-spacing: 2px;
+  font-weight: 500;
+  padding: 3px 8px;
+  text-decoration: none;
+  text-transform: uppercase;
+  text-shadow: none;
+  opacity: 0; /* Hidden initially so JS handles the smooth fade-in */
+  transform: translate3d(0, 15px, 0);
+  will-change: transform, opacity;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; /* Only color/bg transition via CSS, motion is handled smoothly by GSAP */
+}
+
+.seq-btn-proj:hover {
+  //background-color: #ffffff;
+   background-color: #5a5a5a;
+  color: #ffffff;
+  //border: 1px solid #ffffff;
+}
+
+
+.seq-txt {
+
+
+font-size: clamp(0.8em, 1.2vw + 0.55rem, 1.8em);
+
+}
+
+
+
+
+
+
+//* =========================================================
+   STORY SECTION FLUID RESPONSIVE STYLES
+   ========================================================= */
+.story-scroll-section {
+  position: relative;
+}
+
+/* Mobile & Tablet Default: Natural layout without forced giant heights */
+.story-tall-img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+
+.font-editorial {
+
+font-size:1.2em ;
+
+
+}
+
+
+.story-sticky-inner {
+  position: relative; /* Safe default for mobile */
+}
+
+/* Desktop Only (>= 992px): Tall runway & tracking container */
+@media (min-width: 992px) {
+  .story-tall-img {
+    height: 95vh; /* Gives enough scroll length */
+    
+  }
+  
+  .font-editorial {
+
+font-size:1.8em ;
+
+
+}
+  
+  
+  
+  
+  
+}
+
+  
+ @media (max-width: 991.98px) {
+  .story-scroll-section .row {
+    align-items: center !important; /* Vertically centers the text column relative to the image on mobile/tablet */
+  }
+  
+ 
+  
+} 
+  
+  
+  
+
+/* =========================================================
+   gsap curtain page transition
+   ========================================================= */ 
+
+ .gsap-page-curtain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #0f0f0f; /* Deep luxury black */
+  z-index: 99999;
+  opacity: 1; /* Start fully black on page load */
+  pointer-events: none;
+} 
+
+
+/* =========================================================
+   parallax code
+   ========================================================= */   
+  
+  .mask-line {
+  display: block;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.mask-line-inner {
+  display: block;
+  background-color: #FFFFFF;
+  will-change: transform, opacity;
+}
+
+.parallax-divider-wrap {
+  position: relative;
+  overflow: hidden;
+}
+  
+
+
+
+/* =========================================================
+   parallax for sections
+   ========================================================= */   
+
+
+
+ /* Sticky Project Narrative Styles */
+  .project-sticky-inner {
+    position: relative; /* Safe default for mobile */
+  }
+
+  .project-tall-img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 992px) {
+    .opacity-fade-block .gsap-reveal-box {
+      height: 400px;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .project-tall-img {
+    height: 96vh;
+     
+	 
+	 
+	 
+    }
+  }
+  
+  
+  
+  
+  
+  /* =========================================================
+   ARCHITECTURAL STICKY PULL-QUOTE
+   ========================================================= */
+.shaw-quote-block {
+  position: relative;
+  padding: 1.5rem 0 1.5rem 3rem;
+  border-left: 1px solid rgba(26, 26, 26, 0.40);
+}
+
+.shaw-quote-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.shaw-quote-tag {
+ 
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #3a3a3a;
+  white-space: nowrap;
+  
+}
+
+.shaw-quote-rule {
+  height: 1px;
+  flex-grow: 1;
+  background-color: rgba(26, 26, 26, 0.40);
+}
+
+.shaw-quote-glyph {
+  display: inline-block;
+  color: rgba(26, 26, 26, 0.21);
+  margin-left: 1rem;
+  margin-bottom: 0.9rem;
+  user-select: none;
+}
+
+.shaw-quote-glyph svg {
+  display: block;
+}
+
+.shaw-quote-text {
+  font-family: 'serif', Georgia, serif;
+  //font-family: ' Cormorant Garamond ''Montserrat';
+  
+  font-size: clamp(1.65em, 2.8vw, 2.6em);
+  font-weight: 100;
+  line-height: 1.31;
+  //letter-spacing: -0.01em;
+  color: #5a5a5a;
+}
+
+.shaw-quote-text span {
+font-family: 'serif', Georgia, serif;
+//font-size: clamp(1.65rem, 2.5vw, 3rem);
+  font-style: italic;
+  font-weight: 100;
+  color: rgba(26, 26, 26, 0.35);
+}
+
+.shaw-quote-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  border-top: 1px solid rgba(26, 26, 26, 0.30);
+}
+
+.shaw-quote-dash {
+  width: 24px;
+  height: 1px;
+  background-color: #1a1a1a;
+  flex-shrink: 0;
+}
+
+.shaw-quote-cite {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #4a4a4a;
+}
+
+@media (max-width: 992px) {
+  .shaw-quote-block {
+    padding: 1rem 0 0.5rem 1rem;
+    margin-top: 1rem;
+	border-left:0;
+  }
+}
+   
+  
+  
+  
+  
+  
+  
+  
+  /* =========================================================
+   parallax for badges
+   ========================================================= */ 
+   
+   
+   .opacity-fade-block2 {
+    position: relative;
+    align-items: flex-start;
+}
+
+/* Introduction sticky element */
+.project-sticky-inner2 {
+    position: relative;
+    width: 100%;
+    z-index: 2;
+}
+
+/* Mobile and tablet */
+@media (max-width: 991.98px) {
+
+    .project-sticky-inner2 {
+        position: relative;
+        top: auto;
+        transform: none;
+    }
+
+}
+
+
+
+ 
+
+
+
+
+/* =========================================================
+   explorer our services
+   ========================================================= */ 
+
+
+
+
+
+ /* =========================================================
+       RESPONSIVE SERVICES STYLES (DESKTOP HORIZONTAL / MOBILE RESPONSIVE)
+       ========================================================= */
+    .gsap-horizontal-wrapper {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0 !important; /* Removes any trailing bottom margins */
+  padding-bottom: 1rem !important;
+}
+
+.gsap-pin-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+  /* Ensures the container height wraps tightly around your cards */
+  min-height: auto !important; 
+}
+
+    .gsap-horizontal-track {
+      display: flex;
+      flex-wrap: nowrap;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+	  padding-bottom:2.2em;
+	  
+    }
+
+    
+
+    /* Mobile Natural Responsiveness: Fluid horizontal scroll container or clean layout without dead space */
+    @media (max-width: 575.98px) {
+      .gsap-horizontal-wrapper {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      .gsap-pin-container {
+        height: auto !important;
+        display: block !important;
+      }
+      .gsap-horizontal-track {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        display: flex !important;
+        padding-left: 1rem;
+        padding-right: 1rem;
+		padding-bottom:1.2em;
+      }
+      .gsap-horizontal-track::-webkit-scrollbar {
+        display: none;
+      }
+      .scrolly-card-item {
+        scroll-snap-align: start;
+        flex-shrink: 0;
+        width: 82vw !important;
+        max-width: 300px !important;
+      }
+    }
+	
+
+
+
+  /* Mobile Natural Responsiveness: Fluid horizontal scroll container or clean layout without dead space */
+  @media (max-width: 575.98px) {
+    .gsap-horizontal-wrapper {
+      overflow-x: auto !important;
+      overflow-y: visible !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+
+    .gsap-pin-container {
+      height: auto !important;
+      display: block !important;
+      overflow: visible !important;
+    }
+
+    .gsap-horizontal-track {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      gap: 1rem;
+      overflow-x: auto;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+      scrollbar-width: none;
+      padding-left: 1rem;
+      padding-right: 1rem;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+
+    .gsap-horizontal-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scrolly-card-item {
+      flex-shrink: 0;
+      width: 220px !important;
+      max-width: 220px !important;
+    }
+
+    .img-hover-overlay {
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  }
+
+  .exp-txt {
+    font-size: 1.1em;
+  }
+
+  @media (max-width: 575.98px) {
+    .exp-txt {
+      font-size: 0.85em;
+      line-height: 1.5;
+    }
+  }
+
+  /* Base Mobile Default (Fluid & Natural, No awkward gaps) */
+  #gsapServicesSection {
+    height: auto !important;
+    display: block !important;
+    background-color: #ffffff;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .gsap-pin-container {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Desktop Only (>= 576px): Locks to full screen height to eliminate bottom dead space during pin */
+  @media (min-width: 576px) {
+    #gsapServicesSection {
+      //height: 100vh !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+  }
+
+  .gsap-horizontal-wrapper {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 576px) {
+    .scrolly-card-item {
+      width: 420px;
+      max-width: 420px;
+    }
+    .service-card-img {
+      height: 520px;
+    }
+  }
+
+  /* Base Reset */
+  .card, .card img, .light-card {
+    border-radius: 0 !important;
+  }
+
+  /* Image Scale */
+  .service-card-img {
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  /* Overlay Box (Matches Image Bounds Exactly) */
+  //.img-hover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    //background: rgba(15, 15, 15, 0.3);
+    background: white;
+    //opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 2;
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+  }
+
+  /* Overlay Box (Controlled cleanly by GSAP) */
+  //.img-hover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    //background: rgba(15, 15, 15, 0.35);
+    //background: white;
+    background: rgba(255, 255, 255, 0.98);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 2;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+
+  /* Force absolute rendering stability for the image wrapper and overlay */
+  .service-img-wrapper,
+  .gsap-reveal-box {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+
+  /* 1. Force the image container to cleanly clip and hide any card outlines */
+  .service-img-wrapper,
+  .gsap-reveal-box {
+    position: relative;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+    -webkit-mask-image: -webkit-radial-gradient(white, black); /* Fixes Safari/Chrome rendering glitches */
+    transform: translateZ(0);
+  }
+
+  /* 2. Slightly over-extend the overlay (-1px) to trap outlines and kill jitter */
+  .img-hover-overlay {
+    position: absolute;
+    top: 62%;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    background: white !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none;
+    z-index: 2;
+
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+
+    /* GPU Layer Promotion to completely stop jitter */
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    will-change: clip-path;
+
+    clip-path: inset(calc(100% + 4px) 0 0 0);
+    transition: clip-path 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  /* Slide up smoothly on hover */
+  .scrolly-card-item .card:hover .img-hover-overlay,
+  .services-section-wrap:hover .img-hover-overlay {
+    clip-path: inset(0% 0 0 0);
+  }
+
+  /* Bottom Card Body Divider */
+  .divider-line-dk {
+    transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+	
+  }
+
+  /* Desktop Hover State */
+  @media (min-width: 576px) {
+    .scrolly-card-item .card:hover .service-card-img {
+      transform: scale(1.05);
+    }
+
+    .scrolly-card-item .card:hover .img-hover-overlay {
+      opacity: 1;
+    }
+
+    .scrolly-card-item .card:hover .divider-line-dk {
+      width: 25%;
+	  //height:4px;
+    }
+  }
+
+  /* Mobile Touch Guard */
+  @media (hover: none) {
+    .img-hover-overlay {
+      display: none !important;
+    }
+    .service-card-img {
+      transform: none !important;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .scrolly-card-item .card {
+      height: auto !important;
+    }
+    .scrolly-card-item .card-body {
+      padding: 1.25rem !important;
+    }
+  }
+
+  /* =========================================================
+     MOBILE & DESKTOP CARD SIZING FIX
+     ========================================================= */
+
+  /* 1. Base mobile card width (applies to phones < 576px) */
+  .scrolly-card-item {
+    width: 220px !important;
+    max-width: 220px !important;
+    transform: translateZ(0);
+    flex-shrink: 0;
+  }
+
+  .service-card-img {
+    height: 240px;
+  }
+
+  /* 2. Desktop & Tablet landscape sizing (>= 576px) */
+  @media (min-width: 576px) {
+    .scrolly-card-item {
+      width: 420px !important;
+      max-width: 420px !important;
+    }
+    .service-card-img {
+      height: 300px;
+    }
+  }
+
+  .service-card-img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    will-change: transform;
+  }
+
+  @media (min-width: 576px) {
+    .service-img-wrapper {
+      height: 420px;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .service-img-wrapper {
+      height: 240px;
+    }
+  }
+  
+  
+  
+  
+ /* =========================================================
+     OUR COMMITMENT / EXCELLENCE SECTION
+     ========================================================= */  
+  
+  
+/* =========================================================
+   EXCELLENCE SECTION - EDITORIAL NUMBERING
+   ========================================================= */
+
+/* OVERSIZED NUMBERS */
+
+.excellence-section .excellence-number {
+    display: block;
+
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    font-weight: 400;
+
+    line-height: 1;
+    //letter-spacing: -0.065em;
+
+    color: rgba(255, 255, 255, 0.25);
+
+    margin-bottom: 2rem;
+}
+
+
+/* FEATURE HEADINGS */
+
+.excellence-section .excellence-heading {
+    font-weight: 500;
+    line-height: 1.5;
+
+    letter-spacing: 0.08em;
+
+    margin-bottom: 1.25rem;
+}
+
+
+/* RESPONSIVE ADJUSTMENTS */
+
+@media (max-width: 991.98px) {
+
+    .excellence-section .excellence-number {
+     
+        margin-bottom: 1.5rem;
+    }
+
+    .excellence-section .excellence-heading {
+        font-size: 0.9rem;
+    }
+
+}
+
+
+@media (max-width: 767.98px) {
+
+    .excellence-section .excellence-number {
+       
+        margin-bottom: 1.25rem;
+    }
+
+    .excellence-section .excellence-heading {
+        margin-bottom: 1rem;
+    }
+
+}
+
+  
+  
+  
+/* =========================================================
+   SECTION 7: FEATURED PROJECTS (STICKY SCROLL NARRATIVE)
+   ========================================================= */  
+  
+  
+  /* Architectural Project Copy & Spec Ledger */
+.shaw-project-desc {
+  font-size: 1em;
+  font-weight: 300;
+  line-height: 1.78;
+  letter-spacing: 0.01em;
+  color: #4a4a4a;
+  //max-width: 60ch;
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.shaw-project-specs {
+  margin: 0 0 2.25rem 0;
+  border-top: 1px solid rgba(26, 26, 26, 0.14);
+}
+
+.shaw-project-specs__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.14);
+  padding-right:3em;
+}
+
+.shaw-project-specs__row dt {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #4a4a4a;
+}
+
+.shaw-project-specs__row dd {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #1a1a1a;
+  text-align: right;
+}
+ 
+ 
+ 
+ 
+/* =========================================================
+   MINIMAL "[ click ]" HOVER CURSOR (TOP-RIGHT OF POINTER)
+   ========================================================= */
+.shaw-project-img-link {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.shaw-project-img-link img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shaw-project-img-link:hover img {
+  transform: scale(1.025);
+}
+
+.shaw-click-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9998;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  will-change: transform, opacity;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  
+}
+
+.shaw-click-cursor.is-visible {
+  opacity: 1;
+}
+
+.shaw-click-cursor.is-pressed {
+  opacity: 0.65;
+}
+
+.shaw-click-cursor__bracket {
+  font-size: 1.6em;
+  font-weight: 500;
+  line-height: 1;
+  //color: rgba(255, 255, 255, 0.75);
+  color: #ffffff;
+  //letter-spacing:0.8em;
+  padding:0  0.2em;
+  
+}
+
+.shaw-click-cursor__label {
+  font-size: 0.95em;
+  font-weight: 500;
+  //letter-spacing: 0.14em;
+  text-transform: capitalize;
+  line-height: 1;
+  color: #2a2a2a;
+  white-space: nowrap;
+  background-color:rgba(255, 255, 255, 0.88); 
+  padding:0.2em 0.3em;
+//border-radius:0.1em;  
+ 
+}
+
+/* Disable on touch devices */
+@media (hover: none), (pointer: coarse) {
+  .shaw-click-cursor {
+    display: none;
+  }
+}
+ 
+ 
+ 
+/* =========================================================
+   SHAW CURSOR - CONTINUOUS TEXT TICKER
+   ========================================================= */
+
+.shaw-click-cursor__label {
+    display: block;
+    width: 110px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.cursor-ticker {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+}
+
+.cursor-ticker-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: shawCursorTicker 3s linear infinite;
+    will-change: transform;
+}
+
+.cursor-ticker-text {
+    display: block;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding-right: 20px;
+}
+
+@keyframes shawCursorTicker {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Restart animation when hovering over project images */
+
+.shaw-click-cursor:not(.is-visible) .cursor-ticker-track {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor-ticker-track {
+        animation: none;
+    }
+}
+ 
+ 
+ 
+ 
+ 
+/* =========================================================
+   MODERN ARCHITECTURAL WORD SLIDER DIVIDER (CENTERED IN EACH BAND)
+   ========================================================= */
+.shaw-word-divider {
+  position: relative;
+  width: 100%;
+  background-color: #1a1a1a;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 1.2rem;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+  user-select: none;
+}
+
+.shaw-word-divider__viewport {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+.shaw-word-divider__viewport--second {
+  margin-top: 0;
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.shaw-word-divider__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: shawContinuousMarquee var(--marquee-duration, 30s) linear infinite;
+}
+
+.shaw-word-divider:hover .shaw-word-divider__track {
+  animation-play-state: paused;
+}
+
+.shaw-word-divider__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.shaw-word-divider__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0 2rem;
+  white-space: nowrap;
+}
+
+.shaw-word-divider__idx {
+  font-family: 'Work Sans', sans-serif;
+  font-size: clamp(1rem, 3.1vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #ffffff !important;
+}
+
+.shaw-word-divider__word {
+  font-size: clamp(1rem, 3.1vw, 1.2rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.shaw-word-divider__word--italic {
+
+  
+font-weight: 400;
+  color: #ffffff !important;
+}
+
+//.shaw-word-divider__sep {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.58);
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.shaw-word-divider--compact .shaw-word-divider__item {
+  gap: 1rem;
+ padding: 0 1rem;
+}
+
+//.shaw-word-divider--compact .shaw-word-divider__idx {
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+}
+
+//.shaw-word-divider--compact .shaw-word-divider__word {
+  font-size: clamp(0.98rem, 2.2vw, 1.15rem);
+}
+
+.shaw-word-divider__track--left {
+  animation-name: shawContinuousMarquee;
+  animation-duration: var(--marquee-duration, 18s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.shaw-word-divider__track--reverse {
+  animation-name: shawContinuousMarqueeReverse;
+  animation-duration: var(--marquee-duration, 20s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes shawContinuousMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes shawContinuousMarqueeReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shaw-word-divider__track {
+    animation: none;
+  }
+}
+
+
+
+
+
+/* =========================================================
+   NEWS TICKER - MOBILE BELOW 576PX
+   NO POPUP / NO PAUSE / CONTINUOUS SCROLL
+   ========================================================= */
+
+@media (max-width: 575.98px) {
+
+    /* Completely hide floating image preview */
+    .shaw-hud-preview,
+    .shaw-hud-preview.is-active {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+    }
+
+    /* Keep both ticker tracks moving */
+    .shaw-word-divider:hover .shaw-word-divider__track,
+    .shaw-word-divider:active .shaw-word-divider__track,
+    .shaw-word-divider:focus-within .shaw-word-divider__track {
+        animation-play-state: running !important;
+    }
+
+    /* Prevent touch interactions on ticker items */
+    .shaw-word-divider__item {
+        pointer-events: none !important;
+    }
+
+    /* Remove hover fading */
+    .shaw-word-divider:hover .shaw-word-divider__item[data-image] {
+        opacity: 1 !important;
+    }
+
+}
+
+
+
+
+
+/* =========================================================
+   HUD CORNER-BRACKETED POPUP PREVIEW (SMART TOP/BOTTOM FLIP)
+   ========================================================= */
+.shaw-word-divider__item[data-image] {
+  transition: opacity 0.25s ease;
+}
+
+.shaw-word-divider:hover .shaw-word-divider__item[data-image] {
+  opacity: 0.45;
+}
+
+.shaw-word-divider .shaw-word-divider__item[data-image]:hover {
+  opacity: 1;
+}
+
+.shaw-hud-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.shaw-hud-preview.is-active {
+  opacity: 1;
+}
+
+.shaw-hud-preview__inner {
+  transform: scale(0.95);
+  transform-origin: 0 100%;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shaw-hud-preview.is-active .shaw-hud-preview__inner {
+  transform: scale(1);
+}
+
+.shaw-hud-preview.is-below .shaw-hud-preview__inner {
+  transform-origin: 0 0;
+}
+
+/* Leader line sits in the 44x44 corner bridge between cursor and image */
+.shaw-hud-preview__line {
+  position: absolute;
+  left: 0;
+  bottom: 44px;
+  overflow: visible;
+}
+
+.shaw-hud-preview.is-below .shaw-hud-preview__line {
+  top: 0;
+  bottom: auto;
+}
+
+/* Landscape image card: default sits ABOVE cursor */
+.shaw-hud-preview__card {
+  position: relative;
+  margin-left: 44px;
+  margin-bottom: 44px;
+  margin-top: 0;
+  padding: 10px;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* When flipped BELOW cursor */
+.shaw-hud-preview.is-below .shaw-hud-preview__card {
+  margin-top: 44px;
+  margin-bottom: 0;
+}
+
+.shaw-hud-preview__card img {
+  width: 300px;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  border: none;
+  border-radius: 0;
+}
+
+/* Dark grey, thicker corner brackets spaced out from image */
+.shaw-hud-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #808080;
+  border-style: solid;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.shaw-hud-corner--tl {
+  top: 0;
+  left: 0;
+  border-width: 2.5px 0 0 2.5px;
+}
+
+.shaw-hud-corner--tr {
+  top: 0;
+  right: 0;
+  border-width: 2.5px 2.5px 0 0;
+}
+
+.shaw-hud-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2.5px 2.5px;
+}
+
+.shaw-hud-corner--br {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2.5px 2.5px 0;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .shaw-hud-preview {
+    display: none;
+  }
+}
+ 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  

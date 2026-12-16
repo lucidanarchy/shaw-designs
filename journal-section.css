@@ -1,0 +1,158 @@
+/* =========================================================
+   journal text styles
+   ========================================================= */ 
+
+
+/* High-End Editorial Heading Styles */
+.journal-heading-font {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  letter-spacing: -0.01em !important;
+  font-weight:400  !important;
+}
+
+.tracking-wider { letter-spacing: 0.1em !important; }
+.tracking-widest { letter-spacing: 0.18em !important; }
+
+
+
+
+/* =========================================================
+   journal section styling
+   ========================================================= */ 
+   
+   
+   .shaw-testimonial-section {
+      overflow: hidden !important;
+      width: 100%;
+    }
+    .shaw-carousel-wrapper {
+      background: #ffffff;
+      border: none;
+      margin: 0;
+      overflow: hidden !important;
+      width: 100%;
+    }
+    .shaw-track {
+      display: flex;
+      width: 100%;
+      will-change: transform;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .shaw-slide {
+      min-width: 100%;
+      width: 100%;
+      flex-shrink: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+    }
+    .shaw-slide.shaw-active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .shaw-img-box {
+      width: 100%;
+      max-height: 400px;
+      overflow: hidden;
+      border-radius: 0;
+      background: #f8f9fa;
+    }
+    .shaw-main-img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      //filter: grayscale(50%);
+    }
+    .shaw-quote-mark {
+      font-size: 4.3rem;
+      line-height: 1;
+      font-family: Georgia, serif;
+      color: #8c8c8c;
+    }
+    .shaw-nav-dot {
+      width: 10px;
+      height: 10px;
+      background-color: #c2c2c2;
+      border: none;
+      border-radius: 50%;
+      padding: 0;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+    .shaw-nav-dot.active {
+      background-color: #4a4a4a;
+      transform: scale(1.2);
+    }
+   // .bracket-link {
+      text-decoration: none !important;
+      transition: color 0.3s ease, letter-spacing 0.3s ease;
+    }
+   // .bracket-link:hover {
+      color: #000 !important;
+      letter-spacing: 0.05em;
+    }
+	
+	
+	@media (max-width: 576px) {
+  
+  
+   .shaw-img-box {
+      width: 100%;
+      max-height: 300px;
+      overflow: hidden;
+      border-radius: 0;
+      background: #f8f9fa;
+    }
+    .shaw-main-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      //filter: grayscale(50%);
+    }
+  
+  
+  
+  }
+  
+  
+  
+  
+  /* TEXT UNDERLINE BUTTOM */
+
+
+
+
+/* Minimalist Editorial Links */
+.journal-link {
+  color: #9a9a9a;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  display: inline-block;
+  transition: color 0.3s ease;
+  font-size:0.85em;
+  margin-top:1.5em;
+}
+
+.journal-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  bottom: -3px;
+  left: 0;
+  background-color: #9a9a9a;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  transform-origin: right;
+  transform: scaleX(0);
+}
+
+.journal-link:hover {
+  color: #1a1a1a;
+}
+
+.journal-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+  background-color: #1a1a1a;
+}
