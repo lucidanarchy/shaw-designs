@@ -159,6 +159,22 @@ padding:0.65em 0;
   text-align: justify;
 }
 
+
+
+@media (max-width: 575.98px) {
+    .text-justify-sm {
+        text-align: justify !important;
+    }
+}
+
+
+
+
+
+
+
+
+
 .fs-8 {
   font-size: 0.75rem;
 }
@@ -2300,13 +2316,38 @@ text-transform:uppercase;
 
 
 font-weight: 300; 
-font-size: 1.1rem; 
+font-size: clamp(0.95em, 2.6vw, 1.1em); 
 line-height: 
 1.9; 
 max-width: 65ch;
 
 }
-   
+  
+
+.mn-pg-txt-md {
+
+
+font-weight: 300; 
+font-size: clamp(0.95em, 2.6vw, 1.1em); 
+line-height: 
+1.9; 
+max-width: 70ch;
+
+}
+
+.mn-pg-txt-lg {
+
+
+font-weight: 300; 
+font-size: clamp(0.95em, 2.6vw, 1.1em); 
+line-height: 
+1.9; 
+max-width: 80ch;
+
+}
+
+
+  
    
    
 /* =========================================================
@@ -2538,3 +2579,26 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
     display: block;
     text-align: center;
 }
+
+
+
+
+
+
+      /* =========================================================
+   services line height
+   ========================================================= */
+   
+   
+   .service-ln-hg {
+   line-height:1.8;
+}
+
+
+   .service-ln-hg-hd {
+   line-height:1.3;
+}
+
+
+
+
