@@ -2602,3 +2602,39 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
 
 
 
+
+      /* =========================================================
+   SCROLL WORD HIGHLIGHT
+   ========================================================= */
+
+
+
+/* SCROLL WORD HIGHLIGHT */
+
+.scroll-word-reveal .word-highlight {
+    color: inherit;
+    font-weight: 400;
+
+    background-image: linear-gradient(
+        to right,
+        #d6d6d6,
+        #d6d6d6
+    );
+
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0% 100%;
+
+    padding: 1px 4px 2px 4px;
+
+    line-height: inherit;
+
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+
+
+
+
+
+
+

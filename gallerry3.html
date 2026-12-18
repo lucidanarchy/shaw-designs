@@ -1110,12 +1110,12 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
 			<span class = " gone-lg"> <div  class = "mt-3 ." style="width: 97%; height: 1px; background-color: rgba(33, 37, 41, 0.50);"></div> </span>
           </div>
         </div>
-        <div class="col-lg-8">
+        <div class="col-lg-8 scroll-reveal-group">
           <h2 class="mn-pg-heading scroll-word-reveal  mb-4 mt-sm-0 mt-2" >
             Curated Moments in Light and Proportion.
           </h2>
           <p class=" mb-0 mn-pg-txt scroll-word-reveal " >
-            Conceived as an archive of calm containment and open sightlines, the SHAW Designs gallery captures grounded mass with shifting daylight and quiet texture. Honed stone, restrained tones, and disciplined joinery come together to feel enduring rather than ornamental.
+            Conceived as an archive of calm containment and open sightlines, the SHAW Designs gallery captures <span class="word-highlight">grounded mass with shifting daylight and quiet texture.</span> Honed stone, restrained tones, and disciplined joinery come together to feel enduring rather than ornamental.
           </p>
         </div>
       </div>
@@ -2531,71 +2531,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>  
   
- <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
-    gsap.registerPlugin(ScrollTrigger);
 
-    document.querySelectorAll(".col-lg-8, .col-lg-7").forEach((col) => {
-      const targets = col.querySelectorAll(".scroll-word-reveal");
-      if (!targets.length) return;
-
-      const allWords = [];
-
-      targets.forEach((el) => {
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-        const textNodes = [];
-        while (walker.nextNode()) {
-          if (walker.currentNode.nodeValue.trim()) {
-            textNodes.push(walker.currentNode);
-          }
-        }
-
-        textNodes.forEach((node) => {
-          const frag = document.createDocumentFragment();
-          const parts = node.nodeValue.split(/(\s+)/);
-          parts.forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) {
-              frag.appendChild(document.createTextNode(part));
-            } else {
-              const span = document.createElement("span");
-              span.className = "sw-word";
-              span.textContent = part;
-              frag.appendChild(span);
-              allWords.push(span);
-            }
-          });
-          node.parentNode.replaceChild(frag, node);
-        });
-      });
-
-      if (!allWords.length) return;
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: col,
-          start: "top 82%",
-          end: "bottom 50%",
-          scrub: 0.6,
-          invalidateOnRefresh: true
-        }
-      });
-
-      tl.fromTo(
-        allWords,
-        { color: "#b8b8b8" },
-        {
-          color: "#1a1a1a",
-          stagger: { each: 0.9, from: "start" },
-          ease: "none"
-        }
-      );
-    });
-
-    ScrollTrigger.refresh();
-  });
-</script>   
   
  
 
@@ -2680,6 +2616,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <!-- Global Lenis Initialization -->
 <script src="lenis-global.js"></script>
+
+
+
+
+<script src="scroll-word-high.js"></script> 
+
+
+
+
+
 
 <!-- Accurate gallery hash navigation for pinned desktop tracks and mobile layout -->
 <script>

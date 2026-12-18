@@ -1887,32 +1887,7 @@ font-weight: 400;
   }
 }
  
-  
-/* SCROLL WORD HIGHLIGHT */
 
-.scroll-word-reveal .word-highlight {
-    color: inherit;
-    font-weight: 400;
-
-    background-image: linear-gradient(
-        to right,
-        #bdbdbd,
-        #bdbdbd
-    );
-
-    background-repeat: no-repeat;
-    background-position: left center;
-    background-size: 0% 100%;
-
-    padding: 1px 7px 2px 7px;
-
-    line-height: inherit;
-
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-}
-  
-  
   
   
   

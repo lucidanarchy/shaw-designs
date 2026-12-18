@@ -821,12 +821,12 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
             <span class = " gone-lg"> <div  class = "mt-3 ." style="width: 97%; height: 1px; background-color: rgba(33, 37, 41, 0.3);"></div> </span>
           </div>
         </div>
-        <div class="col-lg-8">
+        <div class="col-lg-8 scroll-reveal-group">
           <h2 class="mn-pg-heading mb-4 scroll-word-reveal" >
             We curate the subtle texture of human living through raw geometry.
           </h2>
           <p class="scroll-word-reveal mn-pg-txt-md " >
-            Operating across South Africa and international destinations, SHAW Interiors approaches spatial design as an immersive dialogue between structural proportion, light movement, and sensory warmth. Each environment is thoughtfully composed through considered materiality, refined detailing, and a deep appreciation for the relationship between architecture and human experience.
+            Operating across South Africa and international destinations, SHAW Interiors approaches spatial design as an immersive dialogue between structural proportion, light movement, and sensory warmth. <span class="word-highlight">Each environment is thoughtfully composed</span> through considered materiality, refined detailing, and a deep appreciation for the relationship between architecture and human experience.
           </p>
         </div>
       </div>
@@ -954,6 +954,13 @@ font-size:clamp(0.8em, 2.6vw, 0.89em);
         display: none !important;
     }
 }
+
+
+
+
+}
+  
+
 
 
 
@@ -1790,71 +1797,25 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
-    gsap.registerPlugin(ScrollTrigger);
 
-    document.querySelectorAll(".col-lg-8").forEach((col) => {
-      const targets = col.querySelectorAll(".scroll-word-reveal");
-      if (!targets.length) return;
 
-      const allWords = [];
 
-      targets.forEach((el) => {
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-        const textNodes = [];
-        while (walker.nextNode()) {
-          if (walker.currentNode.nodeValue.trim()) {
-            textNodes.push(walker.currentNode);
-          }
-        }
 
-        textNodes.forEach((node) => {
-          const frag = document.createDocumentFragment();
-          const parts = node.nodeValue.split(/(\s+)/);
-          parts.forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) {
-              frag.appendChild(document.createTextNode(part));
-            } else {
-              const span = document.createElement("span");
-              span.className = "sw-word";
-              span.textContent = part;
-              frag.appendChild(span);
-              allWords.push(span);
-            }
-          });
-          node.parentNode.replaceChild(frag, node);
-        });
-      });
 
-      if (!allWords.length) return;
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: col,
-          start: "top 82%",
-          end: "bottom 50%",
-          scrub: 0.2,
-          invalidateOnRefresh: true
-        }
-      });
 
-      tl.fromTo(
-        allWords,
-        { color: "#b8b8b8" },
-        {
-          color: "#1a1a1a",
-          stagger: { each: 0.55, from: "start" },
-          ease: "none"
-        }
-      );
-    });
 
-    ScrollTrigger.refresh();
-  });
-</script>
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1952,5 +1913,24 @@ document.addEventListener("DOMContentLoaded", () => {
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="lenis-global.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  
+  
+  
+  
+  
+  
+  
+<script src="scroll-word-high.js"></script>  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 </body>
 </html>
