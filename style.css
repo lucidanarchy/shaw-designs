@@ -2669,3 +2669,161 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
     background: white;
     color: #3a3a3a;
 }
+
+
+
+
+
+
+      /* =========================================================
+   parallax dividers
+   ========================================================= */
+   
+   
+   /* Standard Middle Section Parallax */
+    .parallax-section-1 {
+      background-image: url('build169.webp');
+        background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      height: 68vh;
+      width: 100%;
+    }
+
+    /* Additional Parallax Dividers Added Here */
+    .parallax-section-2 {
+      background-image: url('build164.webp');
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      height: 68vh;
+      width: 100%;
+    }
+
+    .parallax-section-3 {
+      background-image: url('build138.webp');
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      height: 68vh;
+      width: 100%;
+    }
+
+    .parallax-section-4 {
+      background-image: url('build89.webp');
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      height: 68vh;
+      width: 100%;
+    }
+	
+	
+	 .parallax-section-5 {
+     
+	   background-image: url('build94.webp');
+        background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      height: 68vh;
+      width: 100%;
+    }
+	
+	
+		 .parallax-section-6 {
+     
+	   background-image: url('build91.webp');
+        background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      height: 68vh;
+      width: 100%;
+    }
+	
+	
+		 .parallax-section-7 {
+     
+	   background-image: url('build92.webp');
+        background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      height: 68vh;
+      width: 100%;
+    }
+	
+	
+	
+	
+		
+	
+	
+
+    @media (max-width: 991.98px) {
+      .parallax-wrapper-tall {
+        height: 400px !important;
+        clip-path: none;
+        -webkit-clip-path: none;
+      }
+     
+      .parallax-section-1,
+      .parallax-section-2,
+      .parallax-section-3,
+      .parallax-section-4, 
+      .parallax-section-5,
+	  .parallax-section-6,
+	  .parallax-section-7
+	  
+	  {
+        //background-attachment: scroll;
+        height: 350px;
+      }
+	  
+	   /* Stats smaller */
+	  
+	  @media (max-width: 576px) {
+  
+  
+  
+
+	  
+	
+    
+    }
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
