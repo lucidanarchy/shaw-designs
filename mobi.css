@@ -1,0 +1,366 @@
+/* =========================================================
+   NEW MOBILE NAVIGATION
+   SHAW DESIGNS - FULL-SCREEN EDITORIAL MENU
+   ========================================================= */
+
+
+/* =========================================================
+   1. DEFAULT VISIBILITY
+   ========================================================= */
+
+.shaw-editorial-trigger {
+    display: none;
+}
+
+.shaw-editorial-overlay {
+    display: none;
+}
+
+
+/* =========================================================
+   2. MOBILE NAVIGATION - 768PX AND BELOW
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    /* Hide original mobile navigation */
+
+    .bg .nv-containe > ul.menu {
+        display: none !important;
+    }
+
+    .bg {
+        z-index: 1060 !important;
+    }
+
+    .bg .nv-containe {
+        z-index: auto !important;
+    }
+
+
+    /* =====================================================
+       3. MENU TRIGGER
+       ===================================================== */
+
+    .shaw-editorial-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        border: 0;
+        background: transparent;
+        color: white;
+        cursor: pointer;
+        min-height: 44px;
+        padding: 6px 0;
+        font-family: Montserrat, Arial, sans-serif;
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+        position: relative;
+        z-index: 2;
+    }
+
+
+    /* =====================================================
+       4. HAMBURGER ICON
+       ===================================================== */
+
+    .shaw-editorial-symbol {
+        position: relative;
+        display: block;
+        width: 27px;
+        height: 20px;
+    }
+
+    .shaw-editorial-symbol::before,
+    .shaw-editorial-symbol::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 27px;
+        height: 1px;
+        background: white;
+        transition: top 0.35s, transform 0.35s;
+    }
+
+    .shaw-editorial-symbol::before {
+        top: 6px;
+    }
+
+    .shaw-editorial-symbol::after {
+        top: 14px;
+    }
+
+    .shaw-editorial-trigger[aria-expanded=true] .shaw-editorial-symbol::before {
+        top: 10px;
+        transform: rotate(45deg);
+    }
+
+    .shaw-editorial-trigger[aria-expanded=true] .shaw-editorial-symbol::after {
+        top: 10px;
+        transform: rotate(-45deg);
+    }
+
+
+    /* =====================================================
+       5. FULL-SCREEN NAVIGATION OVERLAY
+       ===================================================== */
+
+    .shaw-editorial-overlay {
+        display: block;
+        position: fixed;
+        inset: var(--shaw-nav-height, 72px) 0 0;
+        z-index: 1059;
+        background: #1a1a1a;
+        color: #f4f4f2;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-12px);
+        pointer-events: none;
+
+        transition:
+            opacity 0.4s,
+            transform 0.4s,
+            visibility 0.4s;
+    }
+
+    .shaw-editorial-overlay.open {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+
+    /* =====================================================
+       6. SCROLLABLE MENU CONTAINER
+       ===================================================== */
+
+    .shaw-editorial-scroll {
+        height: 100%;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+
+        padding:
+            22px
+            clamp(22px, 6vw, 48px)
+            max(35px, env(safe-area-inset-bottom));
+    }
+
+
+    /* =====================================================
+       7. NAVIGATION KICKER
+       ===================================================== */
+
+    .shaw-editorial-kicker {
+        font-size: 0.65rem;
+        letter-spacing: 0.26em;
+        color: #929292;
+        margin: 8px 0 24px;
+    }
+
+
+    /* =====================================================
+       8. MAIN NAVIGATION LIST
+       ===================================================== */
+
+    .shaw-editorial-list {
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-top: 1px solid #3e3e3e;
+    }
+
+    .shaw-editorial-list > li {
+        border-bottom: 1px solid #3e3e3e;
+    }
+
+
+    /* =====================================================
+       9. NAVIGATION ROWS
+       ===================================================== */
+
+    .shaw-editorial-row {
+        display: flex !important;
+        align-items: center;
+        width: 100%;
+        min-height: 70px;
+        padding: 12px 0 !important;
+        background: none !important;
+        border: 0 !important;
+        text-align: left;
+        color: #f2f2f2 !important;
+        text-decoration: none !important;
+        cursor: pointer;
+    }
+
+
+    /* =====================================================
+       10. NAVIGATION NUMBERS
+       ===================================================== */
+
+    .shaw-editorial-number {
+        font-size: 0.87rem;
+        letter-spacing: 0.15em;
+        color: #858585;
+        width: 52px;
+        flex-shrink: 0;
+    }
+
+
+    /* =====================================================
+       11. NAVIGATION TITLES
+       ===================================================== */
+
+    .shaw-editorial-title {
+        font-size: clamp(1.3rem, 6vw, 2rem);
+        font-weight: 300;
+        letter-spacing: 0.045em;
+        line-height: 1.25;
+    }
+
+
+    /* =====================================================
+       12. ACCORDION PLUS ICON
+       ===================================================== */
+
+    .shaw-editorial-plus {
+        margin-left: auto;
+        font-size: 1.6rem;
+        font-weight: 200;
+        color: #a0a0a0;
+        transition: transform 0.3s;
+    }
+
+    .shaw-editorial-row[aria-expanded=true] .shaw-editorial-plus {
+        transform: rotate(45deg);
+    }
+
+
+    /* =====================================================
+       13. KEYBOARD FOCUS STATES
+       ===================================================== */
+
+    .shaw-editorial-row:focus-visible,
+    .shaw-editorial-submenu-links a:focus-visible {
+        outline: 2px solid white;
+        outline-offset: -2px;
+    }
+
+
+    /* =====================================================
+       14. ACCORDION ANIMATION
+       ===================================================== */
+
+    .shaw-editorial-submenu {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.35s;
+    }
+
+    .shaw-editorial-submenu.open {
+        grid-template-rows: 1fr;
+    }
+
+    .shaw-editorial-submenu-inner {
+        overflow: hidden;
+        min-height: 0;
+    }
+
+
+    /* =====================================================
+       15. SUBMENU LINKS
+       ===================================================== */
+
+    .shaw-editorial-submenu-links {
+        padding: 0 0 22px 0px;
+        display: grid;
+        gap: 0;
+    }
+
+    .shaw-editorial-submenu-links a {
+        display: flex;
+        gap: 30px;
+        align-items: baseline;
+        text-decoration: none;
+        color: #c9c9c9;
+        padding: 10px 0;
+        font-size: 0.88rem;
+        line-height: 1.8;
+    }
+
+    .shaw-editorial-submenu-links a span {
+        font-size: 0.75rem;
+        color: #7d7d7d;
+    }
+
+    .shaw-editorial-submenu-links a:hover {
+        color: white;
+    }
+
+
+    /* =====================================================
+       16. NAVIGATION FOOTER
+       ===================================================== */
+
+    .shaw-editorial-footer {
+        padding: 26px 0 10px;
+        color: #929292;
+        font-size: 0.64rem;
+        letter-spacing: 0.19em;
+        line-height: 1.8;
+        text-transform: uppercase;
+    }
+
+
+    /* =====================================================
+       17. STAGGERED MENU ENTRANCE
+       ===================================================== */
+
+    .shaw-editorial-overlay.open .shaw-editorial-list > li {
+        animation: shawNavRise 0.48s both;
+        animation-delay: calc(var(--n) * 45ms);
+    }
+
+    @keyframes shawNavRise {
+
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    }
+
+
+    /* =====================================================
+       18. BACKGROUND SCROLL LOCK
+       ===================================================== */
+
+    html.shaw-editorial-locked,
+    body.shaw-editorial-locked {
+        overflow: hidden !important;
+        overscroll-behavior: none;
+    }
+
+}
+
+
+/* =========================================================
+   19. REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shaw-editorial-overlay,
+    .shaw-editorial-submenu,
+    .shaw-editorial-list > li {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
