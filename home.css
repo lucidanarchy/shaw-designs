@@ -15,7 +15,7 @@
   position: relative;
   overflow: hidden;
   background-color: #1a1a1a; /* Prevents raw white background flashes during transitions */
-  //border-bottom: solid 40px #1a1a1a;
+  border-bottom: solid 40px #1a1a1a;
 }
 
 .carousel,
@@ -43,7 +43,7 @@
 }
 
 /* Instant reset when slide deactivates so it doesn't distort or shrink during horizontal sliding */
-.full-width-carousel .carousel-item:not(.active) img.carousel-img-fit {
+.full-width-carousel .carousel-item:not(.active):not(.carousel-item-next):not(.carousel-item-prev) img.carousel-img-fit {
   transform: scale(1);
   transition: none !important;
 }
