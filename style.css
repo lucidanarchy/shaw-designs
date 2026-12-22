@@ -2791,7 +2791,19 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
   
   
   
-
+   .parallax-section-1,
+      .parallax-section-2,
+      .parallax-section-3,
+      .parallax-section-4, 
+      .parallax-section-5,
+	  .parallax-section-6,
+	  .parallax-section-7
+	  
+	  {
+        background-attachment: scroll;
+        height: 350px;
+      }
+	  
 	  
 	
     
