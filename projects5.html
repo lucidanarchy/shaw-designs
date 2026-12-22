@@ -10,9 +10,9 @@
   
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="service.css">
-  <link rel="stylesheet" href="profile.css">
-  <link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="mobi.css">
+
+  
   
   <!-- Global Lenis Smooth Scroll CSS -->
 <link rel="stylesheet" href="lenis-global.css">
@@ -603,12 +603,21 @@ height: 105vh;
 
         <a href="index.html#after-intro"><img src="logo-4.png" class="nav-logo" alt="Shaw Interiors Logo"></a>
 
-        <input type="checkbox" id="menu-toggle">
+        <button
+    class="shaw-editorial-trigger"
+    id="shawEditorialTrigger"
+    type="button"
+    aria-expanded="false"
+    aria-controls="shawEditorialNav"
+    aria-label="Open navigation"
+>
+    <span id="shawEditorialTriggerText">MENU</span>
 
-<label for="menu-toggle" class="hamburger">
-    <span class="hamburger-open">&#9776;</span>
-    <span class="hamburger-close">&times;</span>
-</label>
+    <span
+        class="shaw-editorial-symbol"
+        aria-hidden="true"
+    ></span>
+</button>
 
         <ul class="menu">
           <li><a href="index.html#after-intro">Home</a></li>
@@ -877,6 +886,314 @@ height: 105vh;
   </div>
 
  
+
+
+<!-- =========================================================
+     SECTION 1.1: MOBILE EDITORIAL NAVIGATION
+     ========================================================= -->
+
+<nav
+    id="shawEditorialNav"
+    class="shaw-editorial-overlay"
+    aria-label="Mobile navigation"
+    aria-hidden="true"
+>
+
+    <div class="shaw-editorial-scroll" data-lenis-prevent>
+
+        <!-- =====================================================
+             NAVIGATION HEADER
+             ===================================================== -->
+
+        <div class="shaw-editorial-kicker">
+            SHAW DESIGNS / NAVIGATION
+        </div>
+
+
+        <!-- =====================================================
+             MAIN NAVIGATION
+             ===================================================== -->
+
+        <ul class="shaw-editorial-list">
+
+
+            <!-- 01 / HOME -->
+
+            <li style="--n:0">
+
+                <a href="index.html#after-intro" class="shaw-editorial-row">
+
+                    <span class="shaw-editorial-number">
+                        01
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        HOME
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- 02 / ABOUT -->
+
+            <li style="--n:1">
+
+                <a href="profile2.html" class="shaw-editorial-row">
+
+                    <span class="shaw-editorial-number">
+                        02
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        ABOUT
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- =================================================
+                 03 / SERVICES ACCORDION
+                 ================================================= -->
+
+            <li style="--n:2">
+
+                <button
+                    type="button"
+                    class="shaw-editorial-row shaw-editorial-accordion"
+                    aria-controls="servicesPanel"
+                    aria-expanded="false"
+                >
+
+                    <span class="shaw-editorial-number">
+                        03
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        SERVICES
+                    </span>
+
+                    <span class="shaw-editorial-plus" aria-hidden="true">
+                        +
+                    </span>
+
+                </button>
+
+
+                <!-- SERVICES SUBMENU -->
+
+                <div
+                    id="servicesPanel"
+                    class="shaw-editorial-submenu"
+                >
+
+                    <div class="shaw-editorial-submenu-inner">
+
+                        <div class="shaw-editorial-submenu-links">
+
+                            <a href="services3.html">
+                                <span>03.0</span>
+                                View All Services
+                            </a>
+
+                            <a href="services3.html#service-01">
+                                <span>03.1</span>
+                                Residential Design
+                            </a>
+
+                            <a href="services3.html#service-02">
+                                <span>03.2</span>
+                                Commercial Design
+                            </a>
+
+                            <a href="services3.html#service-03">
+                                <span>03.3</span>
+                                Corporate Design
+                            </a>
+
+                            <a href="services3.html#service-04">
+                                <span>03.4</span>
+                                Custom Kitchen Design
+                            </a>
+
+                            <a href="services3.html#service-05">
+                                <span>03.5</span>
+                                Master Suite Design
+                            </a>
+
+                            <a href="services3.html#service-06">
+                                <span>03.6</span>
+                                Architectural Millwork
+                            </a>
+
+                            <a href="services3.html#service-07">
+                                <span>03.7</span>
+                                Atmospheric Lighting
+                            </a>
+
+                            <a href="services3.html#service-08">
+                                <span>03.8</span>
+                                Spa &amp; Bath Design
+                            </a>
+
+                            <a href="services3.html#service-09">
+                                <span>03.9</span>
+                                Material &amp; Texture Design
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </li>
+
+
+            <!-- =================================================
+                 04 / PROJECTS ACCORDION
+                 ================================================= -->
+
+            <li style="--n:3">
+
+                <button
+                    type="button"
+                    class="shaw-editorial-row shaw-editorial-accordion"
+                    aria-controls="projectsPanel"
+                    aria-expanded="false"
+                >
+
+                    <span class="shaw-editorial-number">
+                        04
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        PROJECTS
+                    </span>
+
+                    <span class="shaw-editorial-plus" aria-hidden="true">
+                        +
+                    </span>
+
+                </button>
+
+
+                <!-- PROJECTS SUBMENU -->
+
+                <div
+                    id="projectsPanel"
+                    class="shaw-editorial-submenu"
+                >
+
+                    <div class="shaw-editorial-submenu-inner">
+
+                        <div class="shaw-editorial-submenu-links">
+
+                            <a href="projects5.html">
+                                <span>04.0</span>
+                                View All Projects
+                            </a>
+
+                            <a href="projects5.html#project-01">
+                                <span>04.1</span>
+                                Commercial Works
+                            </a>
+
+                            <a href="projects5.html#project-02">
+                                <span>04.2</span>
+                                Residential Works
+                            </a>
+
+                            <a href="projects5.html#project-03">
+                                <span>04.3</span>
+                                Corporate Works
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </li>
+
+
+            <!-- 05 / GALLERY -->
+
+            <li style="--n:4">
+
+                <a href="gallerry3.html" class="shaw-editorial-row">
+
+                    <span class="shaw-editorial-number">
+                        05
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        GALLERY
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- 06 / CONTACT -->
+
+            <li style="--n:5">
+
+                <a href="contact.html" class="shaw-editorial-row">
+
+                    <span class="shaw-editorial-number">
+                        06
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        CONTACT
+                    </span>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+<!-- =====================================================
+     NAVIGATION FOOTER
+     ===================================================== -->
+
+<div class="shaw-editorial-footer">
+
+    <div class="shaw-editorial-footer-label">
+        Architecture / Interiors / Design
+    </div>
+
+    <div class="shaw-editorial-journal">
+
+        <a href="journal.html" class="mobi-j-link">
+            visit our Journal &rarr;
+
+            
+        </a>
+
+    </div>
+
+</div>
+
+    </div>
+
+</nav> 
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2560,7 +2877,7 @@ document.addEventListener("DOMContentLoaded", () => {
  <script src="scroll-word-high.js"></script> 
   
   
-  
+  <script src="mobi-nav.js"></script>
   
   
   

@@ -19,6 +19,15 @@ html {
 
 
 
+
+
+
+
+
+
+
+
+
 //h1, h2, h3, .brand-logo { font-family: 'Cormorant Garamond', serif; }
 body, p, input, button { font-family: 'Montserrat', sans-serif; font-size: 1.05rem; }
 
@@ -2785,6 +2794,11 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
         height: 350px;
       }
 	  
+	  
+	  
+	}
+	  
+	  
 	   /* Stats smaller */
 	  
 	  @media (max-width: 576px) {
@@ -2811,9 +2825,18 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
    
    
    
+     
    
-   
-   
+    .editorial-label {
+      font-family: 'Montserrat', sans-serif !important;
+      font-size: 1rem !important;
+      letter-spacing: 3px !important;
+      text-transform: uppercase !important;
+      color: white !important;
+	  font-weight:semi-bold;
+    }
+	
+ 
   
 
    
