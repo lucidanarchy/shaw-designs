@@ -111,7 +111,8 @@
         inset: var(--shaw-nav-height, 72px) 0 0;
         z-index: 1059;
         background: #1a1a1a;
-        color: #f4f4f2;
+        //color: #f4f4f2;
+		color: white;
         visibility: hidden;
         opacity: 0;
         transform: translateY(-12px);
@@ -213,7 +214,7 @@
        ===================================================== */
 
     .shaw-editorial-title {
-        font-size: clamp(1.3rem, 6vw, 2rem);
+        font-size: clamp(1rem, 6vw, 1.2rem);
         font-weight: 300;
         letter-spacing: 0.045em;
         line-height: 1.25;
@@ -273,20 +274,21 @@
        ===================================================== */
 
     .shaw-editorial-submenu-links {
-        padding: 0 0 22px 0px;
+        padding: 0 0 25px 30px;
         display: grid;
         gap: 0;
     }
 
     .shaw-editorial-submenu-links a {
         display: flex;
-        gap: 30px;
+        gap: 20px;
         align-items: baseline;
         text-decoration: none;
         color: #c9c9c9;
-        padding: 10px 0;
-        font-size: 0.88rem;
+        padding: 15px 0;
+        font-size: 0.75rem;
         line-height: 1.8;
+		text-transform:uppercase;
     }
 
     .shaw-editorial-submenu-links a span {
@@ -297,6 +299,57 @@
     .shaw-editorial-submenu-links a:hover {
         color: white;
     }
+
+
+
+
+ 
+ 
+ /* =====================================================
+   15B. FEATURED SUBMENU LINKS
+   VIEW ALL SERVICES / VIEW ALL PROJECTS
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+    .shaw-editorial-submenu-links a.shaw-submenu-featured {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        padding: 14px 0 16px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .shaw-submenu-featured .shaw-submenu-featured-text {
+        color: #ffffff;
+        font-size: 0.80rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    
+
+}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
 
 
 /* =====================================================
