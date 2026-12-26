@@ -3175,15 +3175,17 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
     display: flex;
     flex-wrap: wrap;
     gap: 20px 16px;
+	
 }
 
 .shaw-footer-nav a {
     color: #d4d4d0;
-    font-size: clamp(0.6em, 2.2vw, 0.73em);
+    font-size: 0.73em;
     font-weight: 400;
     letter-spacing: 0.1em;
     text-decoration: none;
     text-transform: uppercase;
+	line-height:2;
 }
 
 .shaw-footer-nav a:hover {
@@ -3597,13 +3599,9 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
         width: 100%;
     }
 
-    .shaw-footer-nav {
-        gap: 12px 18px;
-    }
+  
 
-    .shaw-footer-nav a {
-        line-height: 1.7;
-    }
+ 
 
     .shaw-footer-social {
         gap: 10px 16px;
