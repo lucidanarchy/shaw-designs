@@ -3693,11 +3693,48 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
 
 
 
-
+/* =========================================================
+   highlight timer and select
+   ========================================================= */
  
    
    
-   
+ /* SHAW PROCESS: scoped timed highlights and progress */
+.shaw-process-timer .shaw-process-step > :not(.shaw-process-track) {
+    opacity: 0.35;
+    transition: opacity 0.6s ease;
+}
+.shaw-process-timer .shaw-process-step.is-active > :not(.shaw-process-track) {
+    opacity: 1;
+}
+.shaw-process-timer .shaw-process-track {
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(26, 26, 26, 0.18);
+    opacity: 1;
+}
+.shaw-process-timer .shaw-process-step {
+    cursor: pointer;
+}
+.shaw-process-timer .shaw-process-step:focus-visible {
+    outline: 2px solid #1a1a1a;
+    outline-offset: 5px;
+}
+.shaw-process-timer .shaw-process-track::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background-color: #1a1a1a;
+    transform: scaleX(var(--shaw-process-progress, 0));
+    transform-origin: left center;
+}
+@media (prefers-reduced-motion: reduce) {
+    .shaw-process-timer .shaw-process-step > :not(.shaw-process-track) {
+        opacity: 1;
+        transition: none;
+    }
+}  
    
    
    
