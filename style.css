@@ -3260,6 +3260,37 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
 
 
 
+@media (max-width: 576px) {
+
+
+
+ .shaw-footer-social a.shaw-footer-social-icon {
+    
+
+    width: 30px;
+    height: 30px;
+
+ 
+}
+
+
+.shaw-footer-social-icon svg {
+    width: 13px;
+    height: 13px;
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+
 /* =========================================================
    FOOTER NAVIGATION DIVIDER
    ========================================================= */
@@ -3342,7 +3373,18 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
 }
 
 
+@media (max-width: 576px) {
 
+
+
+ .shaw-footer-social-label {
+      display: none;
+    }
+
+
+
+
+}
 
 
 
@@ -3420,7 +3462,7 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
  
     gap: 5px;
 
-    padding-left: 1.2em;
+    padding-left: 0;
 
    
     font-size: 1.2em;
@@ -3443,7 +3485,7 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
  
     gap: 5px;
 
-    padding-left: 1em;
+    padding-left: 0;
 
    
     font-size: 0.85em;
