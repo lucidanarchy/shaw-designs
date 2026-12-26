@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+  <title>Profile — SHAW Interiors</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+ 
+ <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+ 
+  <link rel="stylesheet" href="profile.css">
+
+  <link rel="stylesheet" href="lenis-global.css">
+  <link rel="stylesheet" href="mobi.css">
+  
+  
+
+  <!-- Google Fonts Import -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+
+  <!-- GSAP & ScrollTrigger CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    html, body {
+      width: 100%;
+      max-width: 100% !important;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden !important;
+      background-color: #ffffff;
+      color: #111111;
+      font-family: 'Montserrat', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif !important;
+      font-weight: 300 !important;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .monograph-main-title {
+      font-size: clamp(1.65rem, 4.2vw, 2.85rem);
+      line-height: 1.2;
+      letter-spacing: 3px;
+    }
+
+    .tracking-widest { letter-spacing: 0.25em; }
+    .tracking-wider { letter-spacing: 0.1em; }
+    .fs-9 { font-size: 0.7rem; }
+    .fs-8 { font-size: 0.78rem; }
+
+    section[id], div[id] {
+      scroll-margin-top: 90px;
+    }
+
+    .editorial-img-wrapper {
+      position: relative;
+      overflow: hidden;
+      background-color: #f4f4f4;
+    }
+
+    .editorial-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      filter: grayscale(12%);
+      transition: filter 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    //.editorial-img-wrapper:hover .editorial-img {
+      filter: grayscale(0%);
+      transform: scale(1.02);
+    }
+
+    .hero-monograph-img {
+      height: 100vh;
+      //min-height: 460px;
+	  
+    }
+
+
+.filt  {
+
+filter: brightness(0.65) contrast(1.05) grayscale(18%);
+
+
+}
+
+
+
+    .profile-feature-tall {
+      height: 640px;
+    }
+
+    .profile-plate-tall {
+      height: 105vh;
+      min-height: 480px;
+    }
+
+    .profile-closing-img {
+      height: 62vh;
+      min-height: 400px;
+    }
+
+    .monograph-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      padding: 4px 8px;
+      display: inline-block;
+    }
+
+    .monograph-rule {
+      width: 97%;
+      height: 1px;
+      background-color: rgba(33, 37, 41, 0.3);
+    }
+
+    .project-sticky-inner {
+      position: relative;
+    }
+
+    .project-tall-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    .gsap-page-curtain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      background-color: #0f0f0f;
+      z-index: 99999;
+      opacity: 1;
+      pointer-events: all;
+      transition: opacity 0.5s ease;
+    }
+
+    .gsap-page-curtain.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes pureFadeLoop {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    @media (max-width: 991.98px) {
+      .hero-monograph-img { height: 60vh;  }
+      .profile-feature-tall { height: 420px; }
+      .profile-plate-tall { height: 440px; min-height: 340px; }
+      .profile-closing-img { height: 420px; }
+    }
+
+    @media (max-width: 768px) {
+      .opacity-fade-block .editorial-img-wrapper {
+        height: 380px !important;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+      .hero-monograph-img { height: 50vh;  }
+      .profile-feature-tall { height: 340px; }
+      .profile-plate-tall { height: 320px; min-height: 280px; }
+      .profile-closing-img { height: 300px; }
+      .monograph-main-title { letter-spacing: 1.5px; }
+    }
+  </style>
+  
+  
+  
+  <style>
+  
+  
+  
+ /* =========================================================
+   GSAP SCROLL IMAGE REVEAL STYLES (ENFORCED WHITE BACKING)
+   ========================================================= */
+.gsap-reveal-box {
+  position: relative;
+  overflow: hidden;
+  background-color: #FFFFFF !important; /* Forces pure white background mask */
+  background: #FFFFFF !important;
+}
+
+.gsap-reveal-img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: clip-path, transform;
+  clip-path: inset(15% 12% 15% 12%);
+  transform: scale(1.12);
+}
+
+  
+  
+  
+.mask-line {
+  display: block;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.mask-line-inner {
+  display: block;
+  background-color: #FFFFFF;
+  will-change: transform, opacity;
+}
+
+.hero-carousel-layer {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.parallax-divider-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+ .hero-kicker {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+
+
+.hero-kicker2 {
+     
+      //font-size: 0.85rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.95);
+	  padding: 4px 8px;
+	  // background-color: #6a6a6a;
+	   background-color: rgba(106, 106, 106, 0.35);
+	   //background-color: rgba(0, 0, 0, 0.35);
+	   display: inline-block;
+	   font-size: clamp(0.58rem, 1.1vw, 0.90rem);
+	   line-height:20px;
+    }
+
+
+.hero-img-wrapper {
+      position: relative;
+      overflow: hidden;
+	   width: 100%;
+      
+    }
+
+
+    .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 5.2vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: #FFFFFF;
+    max-width: 16ch;
+}
+  
+  
+  
+  
+  
+  
+ .hero-content-wrap {
+    padding-bottom: clamp(120px, 12vh, 220px);
+}
+
+@media (max-height: 850px) {
+
+    .hero-content-wrap {
+        padding-bottom: 80px;
+    }
+
+}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  @media (max-width: 991px) {
+
+    .hero-content-wrap {
+        padding-bottom: 60px;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .hero-content-wrap {
+        padding-bottom: 50px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .hero-content-wrap {
+        padding-bottom: 40px;
+    }
+
+}
+  
+  
+  
+ 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+   @media (max-width: 576px) {
+      
+	  
+	  .hero-kicker2 {
+     
+   
+	    background-color: rgba(106, 106, 106, 0);
+		
+	
+    }
+	  
+	  
+	  
+	  
+    }
+
+  
+  
+  
+  
+  
+  
+  </style>
+  
+  
+  
+  <style>
+  
+  
+  
+  .buoyant-image {
+    height: 62vh;
+    min-height: 400px;
+    overflow: hidden;
+    position: relative;
+}
+
+.buoyant-image img {
+    width: 100%;
+    height: 140%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 991.98px) {
+    .buoyant-image {
+        height: 420px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .buoyant-image {
+        height: 300px;
+    }
+}
+  
+  
+  
+  
+  </style>
+  
+  
+ 
+<style>
+
+ 
+ /* =========================================================
+   INDEPENDENT INTRODUCTION STICKY STYLES
+   ========================================================= */
+
+.opacity-fade-block2 {
+    position: relative;
+    align-items: flex-start;
+}
+
+/* Introduction sticky element */
+.project-sticky-inner2 {
+    position: relative;
+    width: 100%;
+    z-index: 2;
+}
+
+/* Mobile and tablet */
+@media (max-width: 991.98px) {
+
+    .project-sticky-inner2 {
+        position: relative;
+        top: auto;
+        transform: none;
+    }
+
+}
+  
+  
+
+  
+  
+  
+  
+ </style> 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+<style>
+/* =========================================================
+   SHAW EDITORIAL FOOTER - SELF CONTAINED STYLES
+   ========================================================= */
+.shaw-footer-shell { background: #1a1a1a; }
+.shaw-footer { padding: clamp(55px, 7vw, 95px) 0 24px; color: #f4f4f2; }
+.shaw-footer a { color: #d4d4d0; text-decoration: none; transition: color .25s ease; }
+.shaw-footer a:hover { color: #fff; }
+.shaw-footer-eyebrow, .shaw-footer-section-title, .shaw-footer-form label {
+    display: block; font-size: .7rem; letter-spacing: .19em; text-transform: uppercase; color: #aaa;
+}
+.shaw-footer-intro { max-width: 960px; padding-bottom: clamp(32px, 4vw, 56px); }
+.shaw-footer-intro h2 { font-size: clamp(2.5rem, 6vw, 6rem) !important; font-weight: 300 !important; letter-spacing: -.035em !important; line-height: 1.08; text-transform: uppercase; margin: 24px 0; }
+.shaw-footer-intro p { color: #b8b8b5; font-size: clamp(.95rem, 1.4vw, 1.12rem); line-height: 1.8; max-width: 550px; }
+.shaw-footer-rule { height: 1px; background: rgba(255,255,255,.18); }
+.shaw-footer-main { padding: clamp(35px, 4vw, 60px) 0; }
+.shaw-footer-section-title { margin-bottom: 32px; color: #e5e5e2; }
+.shaw-footer-studio { font-size: 1rem !important; font-weight: 400 !important; letter-spacing: .12em !important; margin-bottom: 12px; }
+.shaw-footer address { font-style: normal; line-height: 1.8; color: #a9a9a6; margin-bottom: 10px; font-size: .87rem; }
+.shaw-footer-main a { display: block; font-size: .87rem; line-height: 1.9; overflow-wrap: anywhere; }
+.shaw-footer-form-note { max-width: 490px; color: #aaa; line-height: 1.8; font-size: .9rem; margin-bottom: 32px; }
+.shaw-footer-form label { margin-bottom: 12px; }
+.shaw-footer-form input, .shaw-footer-form textarea {
+    display: block; width: 100%; border: 0; border-bottom: 1px solid #686865; border-radius: 0;
+    padding: 10px 0 14px; background: transparent; color: #fff; font: inherit; font-size: .95rem;
+    outline-offset: 4px; resize: vertical;
+}
+.shaw-footer-form input::placeholder, .shaw-footer-form textarea::placeholder { color: #92928f; }
+.shaw-footer-form input:focus, .shaw-footer-form textarea:focus { border-color: #fff; outline: 1px solid transparent; }
+.shaw-footer-submit { margin-top: 32px; min-height: 48px; padding: 12px 24px; border: 1px solid #dededb; background: transparent; color: #fff; text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; transition: background .25s, color .25s; }
+.shaw-footer-submit:hover, .shaw-footer-submit:focus-visible { background: #fff; color: #1a1a1a; }
+.shaw-footer-submit span { margin-left: 18px; }
+.shaw-footer-form-status { margin-top: 14px; color: #c7c7c4; font-size: .85rem; }
+.shaw-footer-wordmark { font-family: Montserrat, sans-serif; font-size: clamp(4rem, 12vw, 11rem); font-weight: 300; letter-spacing: -.095em; line-height: .85; text-align: center; padding: 20px 0 30px; white-space: nowrap; }
+.shaw-footer-bottom { padding-top: 28px; }
+.shaw-footer-nav, .shaw-footer-social, .shaw-footer-legal, .shaw-footer-legal > div { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.shaw-footer-nav a { font-size: .76rem; text-transform: uppercase; letter-spacing: .1em; }
+.shaw-footer-social { margin-top: 26px; }
+.shaw-footer-social a, .shaw-footer-legal { font-size: .75rem; }
+.shaw-footer-legal { justify-content: space-between; border-top: 1px solid rgba(255,255,255,.14); margin-top: 30px; padding-top: 22px; color: #999; }
+@media (max-width: 767.98px) {
+    .shaw-footer { padding-top: 50px; }
+    .shaw-footer-intro h2 { font-size: clamp(2.15rem, 10vw, 3.8rem) !important; }
+    .shaw-footer-wordmark { font-size: 17vw; padding: 30px 0 22px; }
+    .shaw-footer-legal { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { .shaw-footer * { transition: none !important; } }
+/* =========================================================
+   FOOTER REFINEMENTS - EDITORIAL HEADINGS / FULL BLEED RULES
+   ========================================================= */
+.shaw-footer .shaw-footer-section-title {
+    font-family: Montserrat, sans-serif !important;
+    font-size: 1.3em !important;
+    font-weight: 300 !important;
+    letter-spacing: -.035em !important;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #f4f4f2;
+}
+.shaw-footer-rule {
+    position: relative;
+    left: 50%;
+    width: 100vw;
+    height: 1px;
+    margin-left: -50vw;
+    background: rgba(255,255,255,.18);
+}
+.shaw-footer-social { align-items: center; gap: 12px; }
+.shaw-footer-social a.shaw-footer-social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,.24);
+    color: #ddd;
+    transition: color .25s ease, border-color .25s ease;
+}
+.shaw-footer-social a.shaw-footer-social-icon:hover {
+    color: #fff;
+    border-color: #fff;
+}
+.shaw-footer-social-icon svg { width: 17px; height: 17px; }
+.shaw-footer-legal { position: relative; border-top: 0; }
+.shaw-footer-legal::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    margin-left: -50vw;
+    height: 1px;
+    background: rgba(255,255,255,.14);
+}
+/* =========================================================
+   FOOTER TYPOGRAPHY AND SOCIAL LABEL
+   ========================================================= */
+.shaw-footer .shaw-footer-section-title {
+    font-size: clamp(1.45rem, 2.2vw, 2.2rem) !important;
+    font-weight: 300 !important;
+    letter-spacing: -.035em !important;
+    line-height: 1.15;
+}
+.shaw-footer-links-row .shaw-footer-wordmark {
+    font-size: clamp(1rem, 2.25vw, 2.2rem);
+    letter-spacing: -.045em;
+    white-space: nowrap;
+}
+.shaw-footer-year {
+    font-size: .43em;
+    letter-spacing: .08em;
+    vertical-align: baseline;
+}
+.shaw-footer-reach {
+    font-family: Montserrat, sans-serif;
+    font-size: clamp(.85rem, 1.2vw, 1rem);
+    font-weight: 300;
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+    color: #f4f4f2;
+    margin-right: 10px;
+}
+@media (max-width: 767.98px) {
+    .shaw-footer .shaw-footer-section-title {
+        font-size: clamp(1.35rem, 5.5vw, 1.8rem) !important;
+    }
+    .shaw-footer-links-row .shaw-footer-wordmark {
+        font-size: clamp(.8rem, 3vw, 1.15rem);
+    }
+    .shaw-footer-reach { margin-right: 4px; }
+}
+.shaw-footer-links-row { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
+.shaw-footer-links-group { min-width: 0; }
+.shaw-footer-links-row .shaw-footer-wordmark { flex: 0 0 auto; font-size: clamp(1rem, 2.25vw, 2.2rem); line-height: 1; padding: 0; letter-spacing: -.075em; text-align: right; }
+@media (max-width: 767.98px) {
+    .shaw-footer-links-row { align-items: flex-end; gap: 14px; }
+
+    .shaw-footer-nav, .shaw-footer-social { gap: 10px 16px; }
+}
+/* =========================================================
+   FINAL FOOTER TYPOGRAPHY REFINEMENTS
+   ========================================================= */
+.shaw-footer-links-row .shaw-footer-wordmark {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+.shaw-footer-links-row .shaw-footer-year {
+    display: block;
+    font-size: .6rem;
+    font-weight: 400;
+    letter-spacing: .22em;
+    line-height: 1.2;
+    color: #aaa;
+}
+.shaw-footer-brand-name {
+    display: block;
+    font-size: inherit;
+    line-height: 1.1;
+}
+.shaw-footer .shaw-footer-form label {
+    color: #fff;
+    font-weight: 500;
+    letter-spacing: .12em;
+}
+/* =========================================================
+   FOOTER WORDMARK - LARGER / SPACED LETTERING
+   ========================================================= */
+.shaw-footer-links-row .shaw-footer-wordmark {
+    font-size: clamp(1.25rem, 3vw, 2.9rem);
+    letter-spacing: .09em;
+}
+.shaw-footer-brand-name {
+    font-weight: 300;
+    letter-spacing: .09em;
+}
+@media (max-width: 767.98px) {
+    .shaw-footer-links-row .shaw-footer-wordmark {
+        font-size: clamp(.9rem, 3.5vw, 1.35rem);
+    }
+    .shaw-footer-brand-name { letter-spacing: .045em; }
+}
+/* =========================================================
+   FINAL FOOTER SPACING AND TYPOGRAPHY
+   ========================================================= */
+.shaw-footer-brand-name {
+    letter-spacing: .035em;
+}
+.shaw-footer-links-row .shaw-footer-year {
+    font-size: .8rem;
+    letter-spacing: .16em;
+}
+.shaw-footer-intro h2 {
+    font-size: clamp(2.1rem, 5vw, 5rem) !important;
+}
+.shaw-footer .shaw-footer-section-title {
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,.22);
+}
+@media (max-width: 767.98px) {
+    .shaw-footer-brand-name { letter-spacing: .02em; }
+    .shaw-footer-intro h2 {
+        font-size: clamp(1.95rem, 8.5vw, 3.2rem) !important;
+    }
+}
+/* =========================================================
+   FOOTER - SHORT SECTION RULES AND MOBILE LAYOUT
+   ========================================================= */
+.shaw-footer .shaw-footer-section-title {
+    display: inline-block;
+    width: fit-content;
+    position: relative;
+    border-bottom: 0;
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+}
+.shaw-footer .shaw-footer-section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,.48);
+}
+@media (max-width: 767.98px) {
+    .shaw-footer-intro { padding-bottom: 34px; }
+    .shaw-footer-main { padding: 38px 0 46px; }
+    .shaw-footer .shaw-footer-section-title { margin-bottom: 24px; }
+    .shaw-footer-main .col-lg-5 .row { row-gap: 28px; }
+    .shaw-footer-form-note { margin-bottom: 24px; }
+    .shaw-footer-form input, .shaw-footer-form textarea { min-height: 46px; }
+    .shaw-footer-links-row { flex-direction: column; align-items: stretch; gap: 28px; }
+    .shaw-footer-links-group { width: 100%; }
+    .shaw-footer-nav { gap: 12px 18px; }
+    .shaw-footer-nav a { line-height: 1.7; }
+    .shaw-footer-social { margin-top: 22px; }
+    .shaw-footer-links-row .shaw-footer-wordmark { align-self: flex-end; text-align: right; }
+    .shaw-footer-legal { gap: 14px; }
+}
+/* =========================================================
+   FOOTER BUOYANT TEXT MASKS
+   ========================================================= */
+.shaw-footer-intro .shaw-footer-mask {
+    display: block;
+    overflow: hidden;
+    background: transparent;
+}
+.shaw-footer-intro .shaw-footer-buoyant {
+    display: block;
+    background: transparent;
+    will-change: transform, opacity;
+}
+.shaw-footer-intro .shaw-footer-eyebrow { display: block; }
+.shaw-footer-intro h2 .shaw-footer-mask { line-height: 1.12; }
+/* =========================================================
+   EDITORIAL FOOTER IMAGE - MONOCHROME / GRADIENT FADE
+   ========================================================= */
+.shaw-footer-intro {
+    position: relative;
+    isolation: isolate;
+    max-width: none;
+    min-height: clamp(340px, 33vw, 500px);
+    display: flex;
+    align-items: center;
+}
+.shaw-footer-intro-copy {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+    padding: 30px 0;
+}
+.shaw-footer-intro-copy h2 { max-width: 850px; }
+.shaw-footer-intro-photo {
+    position: absolute;
+    z-index: 0;
+    top: -20px;
+    right: calc((100% - 100vw) / 2);
+    bottom: 0;
+    width: min(72vw, 1150px);
+    background-image: url('build103.webp');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: grayscale(100%) brightness(.56) contrast(1.08);
+    opacity: .62;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 48%), linear-gradient(to bottom, black 48%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 48%), linear-gradient(to bottom, black 48%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+@media (max-width: 767.98px) {
+    .shaw-footer-intro { min-height: 360px; }
+    .shaw-footer-intro-photo {
+        width: 100vw;
+        top: 0;
+        opacity: .4;
+        background-position: 60% center;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, black 18%, transparent 100%);
+    }
+    .shaw-footer-intro-copy { padding: 45px 0 20px; }
+}
+/* =========================================================
+   FOOTER IMAGE - TEXT-HEIGHT FIT / DEEPER LINEAR FADE
+   ========================================================= */
+.shaw-footer-intro {
+    min-height: 0;
+    display: block;
+}
+.shaw-footer-intro-copy {
+    padding: 0;
+}
+.shaw-footer-intro-photo {
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    width: min(80vw, 1200px);
+    opacity: .55;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.12) 30%, rgba(0,0,0,.48) 65%, black 100%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.12) 30%, rgba(0,0,0,.48) 65%, black 100%);
+    -webkit-mask-composite: initial;
+    mask-composite: add;
+}
+@media (max-width: 767.98px) {
+    .shaw-footer-intro { min-height: 0; }
+    .shaw-footer-intro-copy { padding: 0; }
+    .shaw-footer-intro-photo {
+        width: 100vw;
+        opacity: .36;
+        background-position: center;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.18) 55%, black 100%);
+        mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.18) 55%, black 100%);
+    }
+}
+</style>
+
+</head>
+
+<body>
+  <div class="gsap-page-curtain"></div>
+
+  <!-- =========================================================
+       SECTION 1: GLOBAL NAVIGATION HEADER
+       ========================================================= -->
+  <div class="bg">
+    <div class="container-md">
+      <div class="nv-containe">
+
+        <a href="index.html#after-intro"><img src="logo-4.png" class="nav-logo" alt="Shaw Interiors Logo"></a>
+
+      <button
+    class="shaw-editorial-trigger"
+    id="shawEditorialTrigger"
+    type="button"
+    aria-expanded="false"
+    aria-controls="shawEditorialNav"
+    aria-label="Open navigation"
+>
+    <span id="shawEditorialTriggerText">MENU</span>
+
+    <span
+        class="shaw-editorial-symbol"
+        aria-hidden="true"
+    ></span>
+</button>
+
+        <ul class="menu">
+          <li><a href="index.html#after-intro">Home</a></li>
+          <li><a href="profile2.html" class="active">About</a></li>
+
+           <!-- SERVICES DROPDOWN -->
+          <li class="has-dropdown">
+            <input type="checkbox" id="services-toggle" class="dropdown-checkbox">
+            <a href="services3.html" class="dropdown-link">
+              <label for="services-toggle" class="accordion-trigger">
+                Services <span class="angle-bracket"></span>
+              </label>
+            </a>
+
+            <div class="dropdown-menu-box mega-dropdown-box" data-preview-img-id="megaServicesImg" data-preview-tag-id="megaServicesTag" data-preview-desc-id="megaServicesDesc">
+              <div class="mega-grid-layout">
+                <div class="mega-projects-stack">
+                  <div class="mega-links-grid">
+                    <a href="services3.html#service-01" class="mega-item is-active" data-preview-img="build121.webp" data-preview-title="01 / Residential Interior" data-preview-sub="Bespoke Homes &amp; Private Estates">
+                      <span class="mega-num">01</span>
+                      <div>
+                        <span class="item-title">Residential Design</span>
+                        <span class="item-sub">Bespoke Homes &amp; Private Estates</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-02" class="mega-item" data-preview-img="build135.webp" data-preview-title="02 / Commercial Interior" data-preview-sub="Retail, Hospitality &amp; Public Spaces">
+                      <span class="mega-num">02</span>
+                      <div>
+                        <span class="item-title">Commercial Design</span>
+                        <span class="item-sub">Retail, Hospitality &amp; Public Spaces</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-03" class="mega-item" data-preview-img="build101.webp" data-preview-title="03 / Corporate Interior" data-preview-sub="Corporate &amp; Modern Workspaces">
+                      <span class="mega-num">03</span>
+                      <div>
+                        <span class="item-title">Corporate Design</span>
+                        <span class="item-sub">Corporate &amp; Modern Workspaces</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-04" class="mega-item" data-preview-img="build170.webp" data-preview-title="04 / Custom Kitchen Design" data-preview-sub="High-End Culinary Environments">
+                      <span class="mega-num">04</span>
+                      <div>
+                        <span class="item-title">Custom Kitchen Design</span>
+                        <span class="item-sub">High-End Culinary Environments</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-05" class="mega-item" data-preview-img="build41.jpg" data-preview-title="05 / Master Suite Design" data-preview-sub="Private Bedroom Retreats">
+                      <span class="mega-num">05</span>
+                      <div>
+                        <span class="item-title">Master Suite Design</span>
+                        <span class="item-sub">Private Bedroom Retreats</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-06" class="mega-item" data-preview-img="build57.webp" data-preview-title="06 / Architectural Millwork" data-preview-sub="Custom Cabinetry &amp; Joinery">
+                      <span class="mega-num">06</span>
+                      <div>
+                        <span class="item-title">Architectural Millwork</span>
+                        <span class="item-sub">Custom Cabinetry &amp; Joinery</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-07" class="mega-item" data-preview-img="build62.jpg" data-preview-title="07 / Atmospheric Lighting" data-preview-sub="Architectural Illumination Plans">
+                      <span class="mega-num">07</span>
+                      <div>
+                        <span class="item-title">Atmospheric Lighting</span>
+                        <span class="item-sub">Architectural Illumination Plans</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-08" class="mega-item" data-preview-img="build171.webp" data-preview-title="08 / Spa & Bath Design" data-preview-sub="Sanctuary Bathrooms &amp; Wellness">
+                      <span class="mega-num">08</span>
+                      <div>
+                        <span class="item-title">Spa &amp; Bath Design</span>
+                        <span class="item-sub">Sanctuary Bathrooms </span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-09" class="mega-item" data-preview-img="build103.webp" data-preview-title="09 / Material & Texture Design" data-preview-sub="Fine Finishes &amp; Textiles">
+                      <span class="mega-num">09</span>
+                      <div>
+                        <span class="item-title">Material Texture Design</span>
+                        <span class="item-sub">Fine Finishes &amp; Textiles</span>
+                      </div>
+                    </a>
+                  </div>
+
+                  <div class="mega-journal-feature">
+                    <div class="mega-journal-head">
+                      <span class="mega-journal-kicker mb-2 mt-2">Featured Journal &mdash; Vol. 01 &ndash; 03</span>
+                      <a href="journal.html" class="mega-menu-link">All Entries &rarr;</a>
+                    </div>
+
+                    <div class="mega-journal-row">
+                      <a href="journal.html#vol-1"
+                         class="mega-journal-card"
+                         data-preview-img="jnl1.jpg"
+                         data-preview-title="Vol. 01 / Projects"
+                         data-preview-sub="Monolithic Travertine Residence Set to Anchor Cape Town Coastline">
+                        <div class="mega-journal-thumb">
+                          <img src="jnl1.jpg" alt="Vol. 01 Thumbnail">
+                        </div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 01</span>
+                          <span class="mega-journal-title">Monolithic Travertine Residence Set to Anchor Cape Town Coastline</span>
+                        </div>
+                      </a>
+
+                      <a href="journal.html#vol-2"
+                         class="mega-journal-card"
+                         data-preview-img="art2.jpg"
+                         data-preview-title="Vol. 02 / Studio"
+                         data-preview-sub="Shaping Timeless Spaces Across Southern Africa and Beyond">
+                        <div class="mega-journal-thumb">
+                          <img src="art2.jpg" alt="Vol. 02 Thumbnail">
+                        </div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 02</span>
+                          <span class="mega-journal-title">Shaping Timeless Spaces Across Southern Africa and Beyond</span>
+                        </div>
+                      </a>
+
+                      <a href="journal.html#vol-3"
+                         class="mega-journal-card"
+                         data-preview-img="jnl4.png"
+                         data-preview-title="Vol. 03 / Insights"
+                         data-preview-sub="Tactile Honesty and Hand-Trowelled Finishes in Modern Interiors">
+                        <div class="mega-journal-thumb">
+                          <img src="jnl4.png" alt="Vol. 03 Thumbnail">
+                        </div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 03</span>
+                          <span class="mega-journal-title">Tactile Honesty and Hand-Trowelled Finishes in Modern Interiors</span>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mega-preview-pane d-none d-lg-flex">
+                  <div class="mega-preview-img-wrap">
+                    <img id="megaServicesImg" src="build121.png" alt="Service Preview">
+                  </div>
+                  <div class="mega-preview-caption">
+                    <span id="megaServicesTag" class="mega-preview-tag">01 / Residential Interior</span>
+                    <p id="megaServicesDesc" class="mega-preview-desc mb-0">Bespoke Homes &amp; Private Estates</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+<!-- PROJECTS DROPDOWN -->
+          <li class="has-dropdown">
+            <input type="checkbox" id="projects-toggle" class="dropdown-checkbox">
+            <a href="projects5.html" class="dropdown-link">
+              <label for="projects-toggle" class="accordion-trigger">
+                Projects <span class="angle-bracket"></span>
+              </label>
+            </a>
+
+            <div class="dropdown-menu-box mega-dropdown-box" data-preview-img-id="megaProjectsImg" data-preview-tag-id="megaProjectsTag" data-preview-desc-id="megaProjectsDesc">
+              <div class="mega-grid-layout">
+                <div class="mega-projects-stack">
+                  <div class="mega-links-grid">
+                    <a href="projects5.html#project-01" class="mega-item is-active" data-preview-img="build101.webp" data-preview-title="01 / Commercial Works" data-preview-sub="Commercial Metros">
+                      <span class="mega-num">01</span>
+                      <div>
+                        <span class="item-title">Commercial Works</span>
+                        <span class="item-sub">Commercial Metros</span>
+                      </div>
+                    </a>
+
+                    <a href="projects5.html#project-02" class="mega-item" data-preview-img="build106.webp" data-preview-title="02 / Residential Works" data-preview-sub="Residential Estates">
+                      <span class="mega-num">02</span>
+                      <div>
+                        <span class="item-title">Residential Works</span>
+                        <span class="item-sub">Residential Estates</span>
+                      </div>
+                    </a>
+
+                    <a href="projects5.html#project-03" class="mega-item" data-preview-img="build151.webp" data-preview-title="03 / Corporate Works" data-preview-sub="Corporate Offices">
+                      <span class="mega-num">03</span>
+                      <div>
+                        <span class="item-title">Corporate Works</span>
+                        <span class="item-sub">Corporate Offices</span>
+                      </div>
+                    </a>
+                  </div>
+
+                  <div class="mega-journal-feature">
+                    <div class="mega-journal-head">
+                      <span class="mega-journal-kicker mb-2 mt-2">Featured Journal &mdash; Vol. 01 &ndash; 03</span>
+                      <a href="journal.html" class="mega-menu-link">All Entries &rarr;</a>
+                    </div>
+
+                    <div class="mega-journal-row">
+                      <a href="journal.html#vol-1"
+                         class="mega-journal-card"
+                         data-preview-img="jnl1.jpg"
+                         data-preview-title="Vol. 01 / Projects"
+                         data-preview-sub="Monolithic Travertine Residence Set to Anchor Cape Town Coastline">
+                        <div class="mega-journal-thumb">
+                          <img src="jnl1.jpg" alt="Vol. 01 Thumbnail">
+                        </div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 01</span>
+                          <span class="mega-journal-title">Monolithic Travertine Residence Set to Anchor Cape Town Coastline</span>
+                        </div>
+                      </a>
+
+                      <a href="journal.html#vol-2"
+                         class="mega-journal-card"
+                         data-preview-img="art2.jpg"
+                         data-preview-title="Vol. 02 / Studio"
+                         data-preview-sub="Shaping Timeless Spaces Across Southern Africa and Beyond">
+                        <div class="mega-journal-thumb">
+                          <img src="art2.jpg" alt="Vol. 02 Thumbnail">
+                        </div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 02</span>
+                          <span class="mega-journal-title">Shaping Timeless Spaces Across Southern Africa and Beyond</span>
+                        </div>
+                      </a>
+
+                      <a href="journal.html#vol-3"
+                         class="mega-journal-card"
+                         data-preview-img="jnl4.png"
+                         data-preview-title="Vol. 03 / Insights"
+                         data-preview-sub="Tactile Honesty and Hand-Trowelled Finishes in Modern Interiors">
+                        <div class="mega-journal-thumb">
+                          <img src="jnl4.png" alt="Vol. 03 Thumbnail">
+                        </div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 03</span>
+                          <span class="mega-journal-title">Tactile Honesty and Hand-Trowelled Finishes in Modern Interiors</span>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mega-preview-pane d-none d-lg-flex">
+                  <div class="mega-preview-img-wrap">
+                    <img id="megaProjectsImg" src="build101.webp" alt="Project Preview">
+                  </div>
+                  <div class="mega-preview-caption">
+                    <span id="megaProjectsTag" class="mega-preview-tag">01 / Residential Works</span>
+                    <p id="megaProjectsDesc" class="mega-preview-desc mb-0">Residential Estates</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li><a href="gallerry3.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+ <!-- =========================================================
+     SECTION 1.1: MOBILE EDITORIAL NAVIGATION
+     ========================================================= -->
+
+<nav
+    id="shawEditorialNav"
+    class="shaw-editorial-overlay"
+    aria-label="Mobile navigation"
+    aria-hidden="true"
+>
+
+    <div class="shaw-editorial-scroll" data-lenis-prevent>
+
+        <!-- =====================================================
+             NAVIGATION HEADER
+             ===================================================== -->
+
+        <div class="shaw-editorial-kicker">
+            SHAW DESIGNS / NAVIGATION
+        </div>
+
+
+        <!-- =====================================================
+             MAIN NAVIGATION
+             ===================================================== -->
+
+        <ul class="shaw-editorial-list">
+
+
+            <!-- 01 / HOME -->
+
+            <li style="--n:0">
+
+                <a href="index.html#after-intro" class="shaw-editorial-row">
+
+                    <span class="shaw-editorial-number">
+                        01
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        HOME
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- 02 / ABOUT -->
+
+            <li style="--n:1">
+
+                <a href="profile2.html" class="shaw-editorial-row">
+
+                    <span class="shaw-editorial-number">
+                        02
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        ABOUT
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- =================================================
+                 03 / SERVICES ACCORDION
+                 ================================================= -->
+
+            <li style="--n:2">
+
+                <button
+                    type="button"
+                    class="shaw-editorial-row shaw-editorial-accordion"
+                    aria-controls="servicesPanel"
+                    aria-expanded="false"
+                >
+
+                    <span class="shaw-editorial-number">
+                        03
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        SERVICES
+                    </span>
+
+                    <span class="shaw-editorial-plus" aria-hidden="true">
+                        +
+                    </span>
+
+                </button>
+
+
+                <!-- SERVICES SUBMENU -->
+
+                <div
+                    id="servicesPanel"
+                    class="shaw-editorial-submenu"
+                >
+
+                    <div class="shaw-editorial-submenu-inner">
+
+                        <div class="shaw-editorial-submenu-links">
+
+                            <a href="services3.html" class="shaw-submenu-featured">
+
+                             <span>03.0</span>
+
+                             <span class="shaw-submenu-featured-text">
+                                   Explore All
+                             </span>
+
+                              </a>
+
+                            <a href="services3.html#service-01">
+                                <span>03.1</span>
+                                Residential Design
+                            </a>
+
+                            <a href="services3.html#service-02">
+                                <span>03.2</span>
+                                Commercial Design
+                            </a>
+
+                            <a href="services3.html#service-03">
+                                <span>03.3</span>
+                                Corporate Design
+                            </a>
+
+                            <a href="services3.html#service-04">
+                                <span>03.4</span>
+                                Custom Kitchen Design
+                            </a>
+
+                            <a href="services3.html#service-05">
+                                <span>03.5</span>
+                                Master Suite Design
+                            </a>
+
+                            <a href="services3.html#service-06">
+                                <span>03.6</span>
+                                Architectural Millwork
+                            </a>
+
+                            <a href="services3.html#service-07">
+                                <span>03.7</span>
+                                Atmospheric Lighting
+                            </a>
+
+                            <a href="services3.html#service-08">
+                                <span>03.8</span>
+                                Spa &amp; Bath Design
+                            </a>
+
+                            <a href="services3.html#service-09">
+                                <span>03.9</span>
+                                Material &amp; Texture Design
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </li>
+
+
+            <!-- =================================================
+                 04 / PROJECTS ACCORDION
+                 ================================================= -->
+
+            <li style="--n:3">
+
+                <button
+                    type="button"
+                    class="shaw-editorial-row shaw-editorial-accordion"
+                    aria-controls="projectsPanel"
+                    aria-expanded="false"
+                >
+
+                    <span class="shaw-editorial-number">
+                        04
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        PROJECTS
+                    </span>
+
+                    <span class="shaw-editorial-plus" aria-hidden="true">
+                        +
+                    </span>
+
+                </button>
+
+
+                <!-- PROJECTS SUBMENU -->
+
+                <div
+                    id="projectsPanel"
+                    class="shaw-editorial-submenu"
+                >
+
+                    <div class="shaw-editorial-submenu-inner">
+
+                        <div class="shaw-editorial-submenu-links">
+
+                            <a href="projects5.html" class="shaw-submenu-featured">
+
+                            <span>04.0</span>
+
+                            <span class="shaw-submenu-featured-text">
+                                  Explore AlL
+                            </span>
+
+                            </a>
+
+                            <a href="projects5.html#project-01">
+                                <span>04.1</span>
+                                Commercial Works
+                            </a>
+
+                            <a href="projects5.html#project-02">
+                                <span>04.2</span>
+                                Residential Works
+                            </a>
+
+                            <a href="projects5.html#project-03">
+                                <span>04.3</span>
+                                Corporate Works
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </li>
+
+
+            <!-- 05 / GALLERY -->
+
+            <li style="--n:4">
+
+                <a href="gallerry3.html" class="shaw-editorial-row">
+
+                    <span class="shaw-editorial-number">
+                        05
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        GALLERY
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- 06 / CONTACT -->
+
+            <li style="--n:5">
+
+                <a href="contact.html" class="shaw-editorial-row">
+
+                    <span class="shaw-editorial-number">
+                        06
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        CONTACT
+                    </span>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+<!-- =====================================================
+     NAVIGATION FOOTER
+     ===================================================== -->
+
+<div class="shaw-editorial-footer">
+
+    <div class="shaw-editorial-footer-label">
+        Architecture / Interiors / Design
+    </div>
+
+    <div class="shaw-editorial-journal">
+
+        <a href="journal.html" class="mobi-j-link">
+            visit our Journal &rarr;
+
+            
+        </a>
+
+    </div>
+
+</div>
+
+    </div>
+
+</nav> 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<!-- =========================================================
+     SECTION 2: HERO BANNER CAROUSEL (BOTTOM-ALIGNED EDITORIAL + BUOYANT MASK)
+     ========================================================= -->
+<div class="position-relative overflow-hidden text-white pb-2 pb-sm-3 gsap-hero-stage" style="margin-top: 0px;">
+
+  <!-- HERO CAROUSEL FRAME -->
+   <div class="hero-img-wrapper hero-monograph-img ">
+    <div class="hero-carousel-layer gsap-hero-media">
+      <div id="heroCarousel" class="carousel slide carousel-fade w-100 h-100" data-bs-ride="carousel" data-bs-interval="3500">
+        <div class="carousel-inner w-100 h-100">
+          <!-- Slide 1 -->
+          <div class="carousel-item active w-100 h-100">
+            <img src="build136.webp" class="editorial-img w-100 h-100 filt" alt="Banner 1">
+          </div>
+          <!-- Slide 2 -->
+          <div class="carousel-item w-100 h-100">
+            <img src="build101.webp" class="editorial-img w-100 h-100 filt" alt="Banner 2">
+          </div>
+          <!-- Slide 3 -->
+          <div class="carousel-item w-100 h-100">
+            <img src="build118.webp" class="editorial-img w-100 h-100 filt" alt="Banner 3">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM-ALIGNED EDITORIAL TEXT CONTENT -->
+   <div class="container position-absolute bottom-0 start-50 translate-middle-x h-100 d-flex align-items-end hero-content-wrap" style="z-index: 2;">
+      <div class="row w-100 align-items-end g-4">
+        <div class="col-lg-8">
+          <span class="mask-line bg-transparent mb-1 mb-sm-2" style="display: inline-block;">
+  <span class="mask-line-inner bg-transparent gsap-hero-line" style="display: inline-block;">
+    <span class="hero-kicker2">Architecture &amp; Interior Design</span>
+  </span>
+</span>
+          <h1 class="hero-title ">
+            <span class="mask-line-inner bg-transparent gsap-hero-line ">Form follows stillness</span>
+          </h1>
+        </div>
+      </div>
+    </div>
+
+</div>
+  
+  
+  
+  
+  
+
+    <div  class="container px-2 px-sm-3 pt-4 mt-4 pb-2">
+      <span class="text-uppercase text-muted small tracking-wider fs-8 fw-semibold mb-2 d-block text-center trigger1">Cape Town &amp; Johannesburg</span>
+      <h1 class="fw-medium text-dark  mb-3 text-center trigger1">About Who We Are</h1>
+      <div class="divider-line-dk mx-auto mt-3 mb-4  trigger1"></div>
+    </div>
+  
+  
+  
+
+
+
+
+
+  <hr class=" border-1 opacity-25 my-4 trigger1">
+
+
+
+
+    <!-- 2. STICKY INTRODUCTION SECTION (01 / THE BRIEF) -->
+    <div class="container px-2 px-sm-3 py-3 py-md-5 mt-3 mt-sm-5 counter-mg">
+      <div class="row align-items-start opacity-fade-block2">
+        <div class="col-lg-3 mb-3 mb-lg-0">
+          <div class="project-sticky-inner2">
+            <span class="eye-tag-sml">
+              01 / Philosophy
+            </span>
+            <span class = " gone-lg"> <div  class = "mt-3 ." style="width: 97%; height: 1px; background-color: rgba(33, 37, 41, 0.3);"></div> </span>
+          </div>
+        </div>
+        <div class="col-lg-8 scroll-reveal-group">
+          <h2 class="mn-pg-heading mb-4 scroll-word-reveal" >
+            We curate the subtle texture of human living through raw geometry.
+          </h2>
+          <p class="scroll-word-reveal mn-pg-txt-md " >
+            Operating across South Africa and international destinations, SHAW Interiors approaches spatial design as an immersive dialogue between structural proportion, light movement, and sensory warmth. <span class="word-highlight">Each environment is thoughtfully composed</span> through considered materiality, refined detailing, and a deep appreciation for the relationship between architecture and human experience.
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+
+<!-- HORIZONTAL METRICS STRIP UNDER 01 / PHILOSOPHY -->
+
+<div class = "container-fluid  trigger1 mt-5 counter-mg py-4 py-md-0 " style = "background-color:#1a1a1a;"          >
+<div class = "container">
+      <div class="row g-4 py-4 trigger1" id="statsSection">
+        <div class="col-6 col-lg-3">
+          <div class="bd-right pe-lg-3 h-100">
+            <span class=" counter-hd-dk ">Years in Practice</span>
+            <div class="stat-number counter-number-dk my-3" data-target="12" data-suffix="+" >12+</div>
+            <p class="counter-txt-dk">Sustained architectural and interior direction across residential, commercial, and corporate.</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="bd-right pe-lg-5 h-100">
+            <span class="counter-hd-dk">Area Envisioned</span>
+            <div class="stat-number counter-number-dk my-3" data-target="85" data-suffix="K" >85K</div>
+            <p class="counter-txt-dk">Measured architectural volume shaped by natural daylight, calm sightlines, and tactile finishes.</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="bd-right pe-lg-5 h-100">
+            <span class="counter-hd-dk">Core Disciplines</span>
+            <div class="stat-number counter-number-dk my-3" data-target="9" data-prefix="0" >09</div>
+            <p class="counter-txt-dk">Integrated interior architecture, custom millwork, lighting, kitchen, suite, and material specializations.</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="h-100">
+            <span class="counter-hd-dk">Turnkey Delivery</span>
+            <div class="stat-number counter-number-dk my-3" data-target="100" data-suffix="%" >100%</div>
+            <p class="counter-txt-dk">End-to-end oversight from initial spatial study through bespoke fabrication and final handover.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+
+<style>
+
+.bd-right{
+
+//border-right:1px solid #d7d7d9;
+border-right:1px solid #3a3a3a;
+
+
+
+}
+
+
+
+
+ @media screen and (max-width: 991px) {
+    .bd-right{
+
+border-right:0;
+
+
+
+}
+}
+
+
+.counter-hd-dk {
+
+font-size:clamp(0.6em, 2.2vw, 0.8rem); 
+letter-spacing: 0.18em;
+display:block;
+text-transform:uppercase;
+font-weight:600;
+color:#a1a1a1;
+line-height: 1.8;
+
+}
+
+.counter-mg {
+
+
+
+margin-bottom:4.6em;
+
+
+
+}
+
+
+
+
+.counter-number-dk {
+
+font-size:clamp(2.1em, 5vw, 3em); 
+line-height: 1.1; 
+letter-spacing: 0.04em;
+font-weight:300;
+color:#ffffff;
+
+}
+
+
+.counter-txt-dk {
+
+font-weight: 300; 
+line-height: 1.7;
+color:#9a9a9a;
+font-size:clamp(0.8em, 2.6vw, 0.89em);
+
+}
+
+
+
+/* HIDE METRICS DESCRIPTIONS BELOW 576PX */
+
+@media (max-width: 575.98px) {
+    #statsSection .counter-txt-dk {
+        display: none !important;
+    }
+}
+
+
+
+
+}
+  
+
+
+
+
+
+
+
+
+
+
+</style>
+
+
+
+
+
+
+
+
+
+
+    <!-- 3. ASYMMETRICAL PHILOSOPHY & STATISTICS (02 / METHODOLOGY) -->
+    <div class="container px-2 px-sm-3 py-3 py-md-5 mt-3 mt-md-5 ">
+      <div class="row align-items-start g-sm-5 opacity-fade-block">
+        <div class="col-lg-7 ">
+          <div class="gsap-reveal-box  profile-plate-tall">
+            <img src="build108.webp" alt="SHAW Interiors Philosophy Feature" class="gsap-reveal-img ">
+          </div>
+         
+		  
+		  
+		  
+		   <div class="pic-lbl-contain mb-5 mb-sm-0 ">
+              <span class="text-uppercase left-photo-txt" >photo 01</span>
+              <span class="text-uppercase right-photo-txt">Modern Gabled Residence</span>
+            </div>
+		  
+		  
+		  
+        </div>
+
+        <div class="col-lg-5 ps-lg-5  " >
+          <div class="project-sticky-inner  pt-2">
+        <span class="eye-tag-sml trigger1    " >Perspective</span>
+        <h4 class="about-hd mb-4  mt-4 trigger1" >Physical Narrative &amp; Purposeful Flow</h4>
+        <p class="text-secondary mb-4 trigger1" style="font-weight: 300; font-size: 1rem; line-height: 1.85;">
+  Operating across Cape Town, Johannesburg, and international projects, SHAW Interiors connects structural clarity with tailored interior execution across residential, commercial, and corporate commissions.
+</p>
+
+<p class="text-secondary mb-4 trigger1" style="font-weight: 300; font-size: 1rem; line-height: 1.85;">
+  Working out of our Waterkant Street and Rosebank studios, we oversee all nine core disciplines from custom joinery and spatial planning to lighting and material finishes so every detail stays aligned from sketch to handover.
+</p>
+     
+        
+      </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. SPATIAL DISCIPLINE & ATMOSPHERE (03 / SPATIAL) -->
+<div class="container px-2 px-sm-3 pt-5 pb-4 mt-4">
+  <div class="row g-sm-5 align-items-start opacity-fade-block">
+    <!-- Left Column (Desktop) / Bottom (Mobile): Sticky Editorial Narrative -->
+    <div class="col-lg-6 pe-lg-5 order-2 order-lg-1">
+      <div class="project-sticky-inner pt-2">
+        <span class="eye-tag-sml trigger1  " >spatial</span>
+        <h4 class="about-hd mb-4 trigger1 mt-4" >spatial design as a physical narrative</h4>
+        <p class="text-secondary mb-4 trigger1" style="font-weight: 300; font-size: 1.05rem; line-height: 1.9;">
+          Our practice views spatial design as a physical narrative. We strip away excess to reveal the essential geometry of a room, allowing natural materials and purposeful spatial flow to dictate the human experience within it.
+        </p>
+        <p class="text-secondary mb-4 trigger1" style="font-weight: 300; font-size: 1rem; line-height: 1.85;">
+          Rather than imposing temporary trends, our approach responds directly to site, orientation, and context. By balancing grand structural volumes with intimate, human-scaled niches, we create environments that evoke a sense of permanence and serene focus.
+        </p>
+        <p class="text-secondary mb-0 trigger1" style="font-weight: 300; font-size: 1rem; line-height: 1.85;">
+          Light becomes an active material in our work&mdash;tracing raw surfaces throughout the day and continuously transforming the character of each room.
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Column (Desktop) / Top (Mobile): Tall Atmospheric Plate -->
+    <div class="col-lg-6 order-1 order-lg-2">
+      <div class="gsap-reveal-box profile-plate-tall">
+        <img src="build91.png" alt="The Architecture of Atmosphere" class="gsap-reveal-img ">
+      </div>
+      <div class="pic-lbl-contain mb-5 mb-sm-0 ">
+              <span class="text-uppercase left-photo-txt " >photo 02</span>
+              <span class="text-uppercase right-photo-txt">Brick Mixed-Use Complex</span>
+            </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+   <!-- 5. CURATION CRAFT & ARTISANAL PALETTE (04 / PALETTE) -->
+<div class="container px-2 px-sm-3 pt-3 pt-md-5 mt-5">
+  <div class="row align-items-start g-sm-5 opacity-fade-block">
+    <!-- Left Column (Desktop) / Top (Mobile): Tall Image -->
+    <div class="col-lg-7">
+      <div class="gsap-reveal-box profile-plate-tall">
+        <img src="build119.webp" alt="A Dialogue of Form and Finish" class="gsap-reveal-img">
+      </div>
+      
+	  
+	    <div class="pic-lbl-contain mb-5 mb-sm-0 ">
+              <span class="text-uppercase left-photo-txt" >photo 03</span>
+              <span class="text-uppercase right-photo-txt">Double Campus Atrium</span>
+            </div>
+	  
+	  
+	  
+    </div>
+
+    <!-- Right Column (Desktop) / Bottom (Mobile): Sticky Text -->
+    <div class="col-lg-5 ps-lg-5">
+      <div class="project-sticky-inner">
+        <span class="eye-tag-sml trigger1 " >04 / Palette</span>
+        <h3 class="about-hd mb-4 trigger1 mt-3" >A Dialogue of Form &amp; Finish</h3>
+        <p class="text-secondary mb-4 trigger1" style="font-weight: 300; font-size: 1rem; line-height: 1.85;">
+          Every element we introduce&mdash;from custom joinery to hand-trowelled plaster surfaces&mdash;is chosen for its weight, tactile honesty, and ability to ground a space. Our process bridges timeless architectural heritage with modern restraint.
+        </p>
+        <p class="text-secondary mb-4 trigger1" style="font-weight: 300; font-size: 1rem; line-height: 1.85;">
+          We collaborate closely with master artisans, stone masons, and metalworkers to develop bespoke architectural features that carry an authentic hand-crafted quality, layered to age gracefully over time.
+        </p>
+       
+		
+		
+		 <div class="border-top border-dark border-opacity-25 pt-3 trigger1">
+              <div class="py-2 text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.15em;"><strong>01.</strong> Bespoke Architectural Millwork</div>
+              <div class="py-2 text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.15em;"><strong>02.</strong> Hand-Trowelled Plaster Surfaces</div>
+              <div class="py-2 text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.15em;"><strong>03.</strong> Stone Masonry &amp; Natural Patina</div>
+              <div class="py-2 text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.15em;"><strong>04.</strong> Custom Metalwork &amp; Joinery</div>
+            </div>
+		
+		
+		
+		
+		
+		
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- 6. CLOSING MONOGRAPH PLATE & GLOBAL FOOTPRINT (05 / OUTCOME) -->
+    <div class="container px-3 px-sm-3  mt-5" style="padding-top: 5rem; padding-bottom: 6rem;">
+      <div class="profile-closing-img buoyant-image">
+    <img src="build13.jpg" alt="Space is the framework of emotion">
+</div>
+      
+
+ <div class="pic-lbl-contain ">
+              <span class="text-uppercase left-photo-txt" >photo 04</span>
+              <span class="text-uppercase right-photo-txt">Minimalist Reading Corner</span>
+            </div>
+
+
+
+
+
+
+
+      <div class="row pt-5 opacity-fade-block">
+    <div class="col-lg-3 mb-3 mb-lg-0">
+        <div class="project-sticky-inner">
+            <span class="eye-tag-sml">
+                05 / Global Reach
+            </span>
+            <div class="mt-3 monograph-rule"></div>
+        </div>
+    </div>
+
+    <div class="col-lg-9">
+        <h3 class="mn-pg-heading mb-4 trigger1" >
+            Global Footprint
+        </h3>
+
+        <p class=" mb-5 trigger1 mn-pg-txt-md" >
+            From coastal African estates to international private residences, our spatial interventions respond directly to site, climate, and architectural context. Each project is carefully shaped by its surroundings, balancing natural materials, considered proportions, and the subtle interplay of light and shadow to create environments that feel grounded & harmonious.
+        </p>
+
+        <div class="row g-4 pt-2 trigger1">
+
+            <div class="col-sm-4 text-center text-sm-start">
+                <div class="global-stat-number text-dark fw-light"
+                     data-target="33.92"
+                     data-suffix="° S"
+                     style="font-size: 1.9rem; letter-spacing: 0.06em;">
+                    0.00° S
+                </div>
+
+                <span class="d-block text-uppercase text-dark fw-semibold mt-3" style="font-size: 0.8rem; letter-spacing: 0.15em;">
+                    Cape Town Studio
+                </span>
+
+                <span class="d-block text-dark small mt-1" style="font-weight: 300;">
+                    Headquarters &amp; Fabrication
+                </span>
+            </div>
+
+            <div class="col-sm-4 text-center text-sm-start">
+                <div class="global-stat-number text-dark fw-light"
+                     data-target="26.04"
+                     data-suffix="° E"
+                     style="font-size: 1.9rem; letter-spacing: 0.06em;">
+                    0.00° E
+                </div>
+
+                <span class="d-block text-uppercase text-dark fw-semibold mt-3" style="font-size: 0.8rem; letter-spacing: 0.15em;">
+                    Johannesburg Studio
+                </span>
+
+                <span class="d-block text-dark small mt-1" style="font-weight: 300;">
+                    Commercial &amp; Urban Architecture
+                </span>
+            </div>
+
+            <div class="col-sm-4 text-center text-sm-start">
+
+    <div class="global-stat-number text-dark fw-light"
+         data-target="100"
+         data-suffix="K"
+         style="font-size: 1.9rem; letter-spacing: 0.06em;">
+        0K
+    </div>
+
+    <span class="d-block text-uppercase text-dark fw-semibold mt-3"
+          style="font-size: 0.8rem; letter-spacing: 0.15em;">
+        DESIGN HOURS
+    </span>
+
+    <span class="d-block text-dark small mt-1"
+          style="font-weight: 300;">
+        Dedicated to Spatial Exploration
+    </span>
+
+</div>
+
+        </div>
+    </div>
+</div>
+    </div>
+  
+
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <!-- =========================================================
+     SECTION 8: EDITORIAL FOOTER & PROJECT ENQUIRY
+     ========================================================= -->
+<div id="contact" class="shaw-footer-shell">
+    <footer class="shaw-footer text-white">
+        <div class="container">
+
+            <!-- EDITORIAL INTRODUCTION -->
+            <div class="shaw-footer-intro">
+                <!-- Monochrome architectural image, softly blended into the charcoal footer -->
+                <div class="shaw-footer-intro-photo" aria-hidden="true"></div>
+                <div class="shaw-footer-intro-copy">
+                <span class="shaw-footer-mask">
+                    <span class="shaw-footer-buoyant shaw-footer-eyebrow">SHAW INTERIORS / LET'S CONNECT</span>
+                </span>
+                <h2>
+                    <span class="shaw-footer-mask"><span class="shaw-footer-buoyant">Let's shape something</span></span>
+                    <span class="shaw-footer-mask"><span class="shaw-footer-buoyant">extraordinary.</span></span>
+                </h2>
+                <p class="shaw-footer-mask">
+                    <span class="shaw-footer-buoyant">Every considered space begins with a conversation. Share your vision and let's explore what is possible.</span>
+                </p>
+            </div>
+            </div>
+
+            <div class="shaw-footer-rule"></div>
+
+            <div class="row g-5 shaw-footer-main">
+                <!-- STUDIO DETAILS -->
+                <div class="col-lg-5 order-2 order-lg-1">
+                    <h3 class="shaw-footer-section-title">Our Studios</h3>
+                    <div class="row g-4">
+                        <div class="col-sm-6 col-lg-12">
+                            <h4 class="shaw-footer-studio">Cape Town</h4>
+                            <address>12 Waterkant Street, Studio 401<br>Cape Town, 8001, South Africa</address>
+                            <a href="tel:+27112000000">+27 (0)11 200 0000</a>
+                            <a href="mailto:info.ct@shawint.co.za">info.ct@shawint.co.za</a>
+                        </div>
+                        <div class="col-sm-6 col-lg-12">
+                            <h4 class="shaw-footer-studio">Johannesburg</h4>
+                            <address>45 Rosebank Road, Suite 12<br>Rosebank, 2196, South Africa</address>
+                            <a href="tel:+27112000000">+27 (0)11 200 0000</a>
+                            <a href="mailto:info.jb@shawint.co.za">info.jb@shawint.co.za</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT ENQUIRY -->
+                <div class="col-lg-7 order-1 order-lg-2">
+                    <h3 class="shaw-footer-section-title">01 / Project Enquiry</h3>
+                    <p class="shaw-footer-form-note">Prefer a direct conversation? Leave your details and a SHAW Interiors design consultant can call you back.</p>
+                    <form class="shaw-footer-form" id="shawFooterForm">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label for="footerName">Your Name *</label>
+                                <input type="text" id="footerName" name="name" autocomplete="name" placeholder="Your full name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="footerPhone">Phone Number *</label>
+                                <input type="tel" id="footerPhone" name="phone" autocomplete="tel" placeholder="+27 00 000 0000" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="footerMessage">Project Details / Message *</label>
+                                <textarea id="footerMessage" name="message" rows="3" placeholder="Location, project type and timeline..." required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="shaw-footer-submit">Submit Enquiry <span aria-hidden="true">&nearr;</span></button>
+                        <p class="shaw-footer-form-status" id="shawFooterStatus" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- BOTTOM LINKS -->
+            <div class="shaw-footer-rule"></div>
+            <div class="shaw-footer-bottom">
+                <div class="shaw-footer-links-row">
+                <div class="shaw-footer-links-group">
+                <nav class="shaw-footer-nav" aria-label="Footer navigation">
+                    <a href="index.html">Home</a>
+                    <a href="profile2.html">About</a>
+                    <a href="services3.html">Services</a>
+                    <a href="projects5.html">Projects</a>
+                    <a href="gallerry3.html">Gallery</a>
+                    <a href="journal.html">Journal</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+                <div class="shaw-footer-social" aria-label="Social links">
+                    
+                    <!-- Replace # with your real social URLs before publishing -->
+                    <a href="#" aria-label="Instagram" class="shaw-footer-social-icon"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a3.81 3.81 0 1 0 0 7.619 3.81 3.81 0 0 0 0-7.619zm0 1.441a2.368 2.368 0 1 1 0 4.736 2.368 2.368 0 0 1 0-4.736z"/></svg><span class="visually-hidden">Instagram</span></a>
+                    <a href="#" aria-label="LinkedIn" class="shaw-footer-social-icon"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg><span class="visually-hidden">LinkedIn</span></a>
+                    <a href="#" aria-label="Facebook" class="shaw-footer-social-icon"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/></svg><span class="visually-hidden">Facebook</span></a>
+                </div>
+                </div>
+                <div class="shaw-footer-wordmark" aria-label="SHAW Designs 2026"><span class="shaw-footer-year">2026</span><span class="shaw-footer-brand-name">SHAW DESIGNS</span></div>
+                </div>
+                <div class="shaw-footer-legal">
+                    <span>&copy; 2026 SHAW Interiors. All rights reserved.</span>
+                    <div><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- FLOATING BACK TO TOP BUTTON -->
+  <button id="backToTopBtn" aria-label="Back to Top" class="btn btn-dark square-btn position-fixed shadow">
+    &uarr;
+  </button>
+
+  <!-- JAVASCRIPT CONTROLLERS -->
+ 
+  <script src="back to top.js"></script>
+  <script src="desktop header peek.js"></script>
+  <script src="stat calc.js"></script>
+
+  <!-- GSAP Scroll & Text Reveal Animations -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof gsap === "undefined") return;
+      if (typeof ScrollTrigger !== "undefined") {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      document.querySelectorAll(".trigger1").forEach((el) => {
+        gsap.fromTo(el,
+          { opacity: 0, y: 35 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1.1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 88%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+      });
+    });
+  </script>
+
+  <!-- Lenis & Page Curtain Transition Controller -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const curtain = document.querySelector(".gsap-page-curtain");
+      if (!curtain) return;
+
+      window.addEventListener("load", function () {
+        curtain.classList.add("fade-out");
+
+        const savedAnchor = sessionStorage.getItem("pendingAnchor");
+        const destinationHash = savedAnchor || window.location.hash;
+
+        if (destinationHash) {
+          sessionStorage.removeItem("pendingAnchor");
+          setTimeout(function () {
+            const target = document.querySelector(decodeURIComponent(destinationHash));
+            if (target) {
+              if (window.lenis) {
+                window.lenis.scrollTo(target, { duration: 1.2 });
+              } else {
+                target.scrollIntoView({ behavior: "smooth" });
+              }
+            }
+          }, 400);
+        }
+      });
+
+      document.addEventListener("click", function (e) {
+        const link = e.target.closest("a[href]");
+        if (!link) return;
+
+        if (link.target === "_blank" || link.hasAttribute("download")) return;
+
+        const url = new URL(link.href, window.location.href);
+        if (url.origin !== location.origin) return;
+
+        if (url.pathname === location.pathname && url.search === location.search) {
+          return;
+        }
+
+        e.preventDefault();
+
+        if (url.hash) {
+          sessionStorage.setItem("pendingAnchor", url.hash);
+        } else {
+          sessionStorage.removeItem("pendingAnchor");
+        }
+
+        curtain.classList.remove("fade-out");
+
+        setTimeout(function () {
+          window.location.href = url.href;
+        }, 500);
+      });
+    });
+  </script>
+
+  <!-- Sticky Narrative ScrollTrigger -->
+  <script>
+    let profileScrollMm = gsap.matchMedia();
+
+    profileScrollMm.add("(min-width: 991px)", () => {
+      const profileRows = document.querySelectorAll(".opacity-fade-block");
+      const triggers = [];
+
+      profileRows.forEach((row) => {
+        const stickyInner = row.querySelector(".project-sticky-inner");
+        if (!stickyInner) return;
+
+        const tween = ScrollTrigger.create({
+          trigger: row,
+          start: "top top+=100px",
+                end: () => `+=${row.offsetHeight - stickyInner.offsetHeight - 60}`,
+          pin: stickyInner,
+          pinSpacing: false,
+          invalidateOnRefresh: true
+        });
+
+        triggers.push(tween);
+      });
+
+      return () => {
+        triggers.forEach((t) => t.kill());
+      };
+    });
+  </script>
+
+
+
+ <!-- GSAP ScrollTrigger Initialization Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      const revealBoxes = document.querySelectorAll('.gsap-reveal-box');
+
+      revealBoxes.forEach((box) => {
+        const img = box.querySelector('.gsap-reveal-img');
+        if (!img) return;
+
+        gsap.to(img, {
+          clipPath: "inset(0% 0% 0% 0%)",
+          scale: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: box,
+            start: "top 85%",
+            end: "top 25%",
+            scrub: 1
+          }
+        });
+      });
+    });
+  </script>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  document.querySelectorAll(".mega-dropdown-box").forEach(box => {
+
+    const currentImg = document.getElementById(box.dataset.previewImgId);
+    const tag = document.getElementById(box.dataset.previewTagId);
+    const desc = document.getElementById(box.dataset.previewDescId);
+
+    if (!currentImg) return;
+
+    const wrap = currentImg.parentElement;
+
+    let requestId = 0;
+    let displayedSrc = currentImg.getAttribute("src");
+    let lastTarget = null;
+
+    box.addEventListener("mouseover", e => {
+
+      const target = e.target.closest(".mega-item, .mega-journal-card");
+
+      if (!target || !box.contains(target) || target === lastTarget) return;
+
+      lastTarget = target;
+
+      // Update active navigation item
+      box.querySelectorAll(".mega-item, .mega-journal-card").forEach(el => {
+        el.classList.toggle("is-active", el === target);
+      });
+
+      const nextSrc = target.dataset.previewImg;
+      const thisRequest = ++requestId;
+
+      if (nextSrc && nextSrc !== displayedSrc) {
+
+        const preload = new Image();
+
+        preload.onload = () => {
+
+          // Ignore outdated image requests
+          if (thisRequest !== requestId) return;
+
+          const nextImg = document.createElement("img");
+
+          nextImg.alt = currentImg.alt || "Preview";
+          nextImg.src = preload.src;
+          nextImg.style.opacity = "0";
+
+          wrap.appendChild(nextImg);
+
+          // Start crossfade
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+
+              if (thisRequest !== requestId) {
+                nextImg.remove();
+                return;
+              }
+
+              nextImg.style.opacity = "1";
+
+            });
+          });
+
+          // Remove previous images after transition
+          const cleanUp = () => {
+
+            if (thisRequest !== requestId) return;
+
+            wrap.querySelectorAll("img").forEach(img => {
+              if (img !== nextImg) img.remove();
+            });
+
+            displayedSrc = nextSrc;
+          };
+
+          nextImg.addEventListener("transitionend", event => {
+            if (event.propertyName === "opacity") cleanUp();
+          }, { once: true });
+
+          // Fallback cleanup
+          setTimeout(cleanUp, 420);
+
+        };
+
+        preload.src = nextSrc;
+      }
+
+      // Update caption
+      if (tag && target.dataset.previewTitle) {
+        tag.textContent = target.dataset.previewTitle;
+      }
+
+      if (desc && target.dataset.previewSub) {
+        desc.textContent = target.dataset.previewSub;
+      }
+
+    });
+
+    // Cancel pending requests when leaving menu
+    box.addEventListener("mouseleave", () => {
+      lastTarget = null;
+      requestId++;
+    });
+
+  });
+
+});
+</script>
+  
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const heroMasks = document.querySelectorAll(".gsap-hero-line");
+    if (heroMasks.length) {
+      gsap.fromTo(
+        heroMasks,
+        { yPercent: 130, opacity: 0 },
+        { yPercent: 0, opacity: 1, duration: 1.25, stagger: 0.18, ease: "back.out(1.9)", delay: 0.25 }
+      );
+    }
+
+    const heroMedia = document.querySelector(".gsap-hero-media");
+    if (heroMedia) {
+      gsap.fromTo(
+        heroMedia,
+        { scale: 1.14, yPercent: 0 },
+        {
+          yPercent: 25,
+          scale: 1.14,
+          ease: "none",
+          scrollTrigger: { trigger: ".gsap-hero-stage", start: "top top", end: "bottom top", scrub: 0.6 }
+        }
+      );
+    }
+
+    document.querySelectorAll(".gsap-buoyant-mask").forEach(el => {
+      gsap.fromTo(
+        el,
+        { yPercent: 130, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 1.2,
+            stagger: 0.18,
+            ease: "back.out(1.9)",
+            scrollTrigger: { trigger: divider, start: "top 82%", toggleActions: "play none none reverse" }
+        }
+      );
+    });
+  });
+</script>
+
+
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+document.querySelectorAll(".buoyant-image img").forEach(image => {
+
+    gsap.fromTo(image,
+        { yPercent: -25 },
+        {
+            yPercent: 25,
+            ease: "none",
+            scrollTrigger: {
+                trigger: image.parentElement,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.5
+            }
+        }
+    );
+
+});
+</script>
+
+
+
+<script>
+/* =========================================================
+   GLOBAL STATISTICS - ANIMATED COUNTER CONTROLLER
+   ========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const section = document.querySelector(
+        ".global-stat-number"
+    )?.closest(".row");
+
+    if (!section) return;
+
+    const counters = section.querySelectorAll(
+        ".global-stat-number"
+    );
+
+    if (!counters.length) return;
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach((entry) => {
+
+            if (!entry.isIntersecting) return;
+
+            counters.forEach((counter) => {
+
+                if (counter.dataset.animated) return;
+
+                counter.dataset.animated = "true";
+
+                const target = parseFloat(
+                    counter.dataset.target
+                );
+
+                if (!Number.isFinite(target)) return;
+
+                const prefix = counter.dataset.prefix || "";
+                const suffix = counter.dataset.suffix || "";
+
+                const duration = 2000;
+                const start = performance.now();
+
+                // Whole numbers display without decimals.
+                // Decimal values retain two decimal places.
+                const decimals = Number.isInteger(target) ? 0 : 2;
+
+                function animate(now) {
+
+                    const progress = Math.min(
+                        (now - start) / duration,
+                        1
+                    );
+
+                    // Smooth ease-out animation
+                    const eased = 1 - Math.pow(1 - progress, 3);
+
+                    const currentValue = target * eased;
+
+                    counter.textContent =
+                        prefix +
+                        currentValue.toFixed(decimals) +
+                        suffix;
+
+                    if (progress < 1) {
+
+                        requestAnimationFrame(animate);
+
+                    } else {
+
+                        counter.textContent =
+                            prefix +
+                            target.toFixed(decimals) +
+                            suffix;
+
+                    }
+
+                }
+
+                requestAnimationFrame(animate);
+
+            });
+
+            observer.disconnect();
+
+        });
+
+    }, {
+        threshold: 0.3
+    });
+
+    observer.observe(section);
+
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    if (typeof gsap === "undefined" ||
+        typeof ScrollTrigger === "undefined") return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // INDEPENDENT INTRODUCTION STICKY CONTROLLER
+    const introductionMm = gsap.matchMedia();
+
+    introductionMm.add("(min-width: 992px)", () => {
+
+        // Select ALL introduction sections
+        const introductionRows = document.querySelectorAll(
+            ".opacity-fade-block2"
+        );
+
+        const triggers = [];
+
+        introductionRows.forEach((row) => {
+
+            const stickyInner = row.querySelector(
+                ".project-sticky-inner2"
+            );
+
+            if (!stickyInner) return;
+
+            const introductionTrigger = ScrollTrigger.create({
+
+                trigger: row,
+
+                start: "top top+=80",
+
+                end: () => "+=" + Math.max(
+                    1,
+                    row.offsetHeight -
+                    stickyInner.offsetHeight -
+                    15
+                ),
+
+                pin: stickyInner,
+
+                pinSpacing: false,
+
+                invalidateOnRefresh: true
+
+            });
+
+            triggers.push(introductionTrigger);
+
+        });
+
+        // Cleanup when switching screen sizes
+        return () => {
+            triggers.forEach(trigger => trigger.kill());
+        };
+
+    });
+
+    window.addEventListener("load", () => {
+        ScrollTrigger.refresh();
+    });
+
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Lenis Library CDN & Global Initialization -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="lenis-global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  
+  
+  
+  
+  
+  
+  
+<script src="scroll-word-high.js"></script>  
+  
+  
+ <script src="mobi-nav.js"></script> 
+  
+  
+  
+  
+  
+  
+  
+  
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("shawFooterForm");
+    if (!form) return;
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        document.getElementById("shawFooterStatus").textContent =
+            "Enquiry sending is not configured yet. Please contact us using the studio email above.";
+    });
+});
+</script>
+<script>
+/* =========================================================
+   FOOTER EDITORIAL BUOYANT TEXT REVEAL
+   Same movement as the hero, triggered when footer enters view.
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const footerIntro = document.querySelector(".shaw-footer-intro");
+    if (!footerIntro) return;
+
+    const lines = footerIntro.querySelectorAll(".shaw-footer-buoyant");
+    if (!lines.length) return;
+
+    gsap.fromTo(
+        lines,
+        { yPercent: 130, opacity: 0 },
+        {
+            yPercent: 0,
+            opacity: 1,
+            duration: 1.25,
+            stagger: 0.18,
+            ease: "back.out(1.9)",
+            scrollTrigger: {
+                trigger: footerIntro,
+                start: "top 82%",
+                toggleActions: "play none none reverse"
+            }
+        }
+    );
+});
+</script>
+</body>
+</html>

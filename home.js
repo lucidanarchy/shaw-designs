@@ -730,13 +730,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (dividerMasks.length) {
         gsap.fromTo(
           dividerMasks,
-          { yPercent: 180, opacity: 0 },
+          { yPercent: 130, opacity: 0 },
           {
             yPercent: 0,
             opacity: 1,
             duration: 1.2,
             stagger: 0.18,
-            ease: "back.out(4)",
+            ease: "back.out(2)",
             scrollTrigger: {
               trigger: divider,
               start: "top 82%",
@@ -748,15 +748,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       gsap.fromTo(
         divider,
-        { backgroundPositionY: "25%" },
+        { backgroundPositionY: "10%" },
         {
-          backgroundPositionY: "75%",
+          backgroundPositionY: "90%",
           ease: "none",
           scrollTrigger: {
             trigger: divider,
             start: "top bottom",
             end: "bottom top",
-            scrub: true
+            scrub: 1
           }
         }
       );
