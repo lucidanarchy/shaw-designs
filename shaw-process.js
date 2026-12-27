@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let started = false;
         let inView = false;
 
-        const duration = 4;
+        const duration = 6;
 
         /* =================================================
            ACTIVATE A STEP

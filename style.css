@@ -2356,6 +2356,68 @@ max-width: 80ch;
 }
 
 
+
+/* =========================================================
+   the process - at the bottom of pages
+   ========================================================= */ 
+
+
+.procss-num {
+	
+font-size: clamp(1.7em, 3vw, 2em); 
+letter-spacing: 0.06em;
+font-weight:300;
+color:1a1a1a;	
+	
+	
+	
+}
+
+
+
+
+
+.procss-hd   {
+	
+font-size: clamp(0.8em, 3vw, 0.9em); 
+letter-spacing: 0.15em;	
+display:block;
+text-transform:uppercase;
+color:1a1a1a;
+font-weight:500;
+	
+}
+
+
+
+.procss-txt   {
+	
+font-size: clamp(0.95em, 3vw, 1em);
+font-weight: 300; 
+line-height: 1.75; 
+max-width: 40ch;
+color:#5a5a5a;
+
+
+	
+}
+
+
+.pointer-line {
+	
+	width: 97%; 
+	height: 1px; 
+	background-color: rgba(33, 37, 41, 0.50);
+	
+	
+	
+	
+}
+
+
+
+
+
   
    
    
@@ -3167,6 +3229,9 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
 }
 
 
+
+
+
 /* =========================================================
    13. FOOTER NAVIGATION
    ========================================================= */
@@ -3284,11 +3349,6 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
 
 
 }
-
-
-
-
-
 
 
 
@@ -3501,15 +3561,6 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
 
 
 
-
-
-
-
-
-
-
-
-
 /* =========================================================
    16. COPYRIGHT AND LEGAL LINKS
    ========================================================= */
@@ -3701,7 +3752,7 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
    
  /* SHAW PROCESS: scoped timed highlights and progress */
 .shaw-process-timer .shaw-process-step > :not(.shaw-process-track) {
-    opacity: 0.35;
+    opacity: 0.47;
     transition: opacity 0.6s ease;
 }
 .shaw-process-timer .shaw-process-step.is-active > :not(.shaw-process-track) {
@@ -3739,7 +3790,9 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
    
    
    
-   
+ /* =========================================================
+   highlight timer and select
+   ========================================================= */  
    
    
    
