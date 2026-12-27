@@ -2366,7 +2366,7 @@ max-width: 80ch;
 	
 font-size: clamp(1.7em, 3vw, 2em); 
 letter-spacing: 0.06em;
-font-weight:300;
+font-weight:400;
 color:1a1a1a;	
 	
 	
@@ -2384,7 +2384,7 @@ letter-spacing: 0.15em;
 display:block;
 text-transform:uppercase;
 color:1a1a1a;
-font-weight:500;
+font-weight:600;
 	
 }
 
@@ -3743,57 +3743,90 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
 
 
 
+/* =========================================================
+   SHAW PROCESS - TIMED HIGHLIGHTING & PROGRESS
+   ========================================================= */
+
+/* INACTIVE TEXT */
+
+.shaw-process-timer .shaw-process-step > :not(.shaw-process-track) {
+    color: #B8B8B8 !important;
+    transition: color 0.6s ease;
+}
+
+
+/* ACTIVE TEXT */
+
+.shaw-process-timer .shaw-process-step.is-active > :not(.shaw-process-track) {
+    color: #3a3a3a !important;
+}
+
 
 /* =========================================================
-   highlight timer and select
+   PROCESS PROGRESS TRACK
    ========================================================= */
- 
-   
-   
- /* SHAW PROCESS: scoped timed highlights and progress */
-.shaw-process-timer .shaw-process-step > :not(.shaw-process-track) {
-    opacity: 0.47;
-    transition: opacity 0.6s ease;
-}
-.shaw-process-timer .shaw-process-step.is-active > :not(.shaw-process-track) {
-    opacity: 1;
-}
+
 .shaw-process-timer .shaw-process-track {
     position: relative;
     overflow: hidden;
     background-color: rgba(26, 26, 26, 0.18);
     opacity: 1;
 }
+
+
+/* =========================================================
+   PROCESS INTERACTION
+   ========================================================= */
+
 .shaw-process-timer .shaw-process-step {
     cursor: pointer;
 }
+
 .shaw-process-timer .shaw-process-step:focus-visible {
-    outline: 2px solid #1a1a1a;
+    outline: 2px solid #3a3a3a;
     outline-offset: 5px;
 }
+
+
+/* =========================================================
+   PROCESS PROGRESS FILL
+   ========================================================= */
+
 .shaw-process-timer .shaw-process-track::after {
     content: "";
     position: absolute;
     inset: 0;
     width: 100%;
-    background-color: #1a1a1a;
+    background-color: #3a3a3a;
     transform: scaleX(var(--shaw-process-progress, 0));
     transform-origin: left center;
 }
+
+
+/* =========================================================
+   DESKTOP HOVER - FULL TEXT COLOR
+   ========================================================= */
+
+@media (min-width: 767px) and (hover: hover) {
+
+    .shaw-process-timer .shaw-process-step:hover > :not(.shaw-process-track) {
+        color: #3a3a3a !important;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
+
     .shaw-process-timer .shaw-process-step > :not(.shaw-process-track) {
-        opacity: 1;
         transition: none;
     }
-}  
-   
-   
-   
-   
- /* =========================================================
-   highlight timer and select
-   ========================================================= */  
-   
+
+}
    
    
    
