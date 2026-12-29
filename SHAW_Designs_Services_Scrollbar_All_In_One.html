@@ -1,0 +1,6187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+  <title>SHAW Interiors</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- CSS Stylesheets -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="service.css">
+  <link rel="stylesheet" href="profile.css">
+  <style>
+ 
+ 
+ 
+ 
+ /* =========================================================
+   3. HERO CAROUSEL SECTION
+   ========================================================= */
+
+/* =========================================================
+   CAROUSEL BLOCK (FULL CSS)
+   ========================================================= */
+
+.full-width-carousel {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: #1a1a1a; /* Prevents raw white background flashes during transitions */
+  border-bottom: solid 40px #1a1a1a;
+}
+
+.carousel,
+.carousel-inner,
+.carousel-item {
+  height: 780px;
+  overflow: hidden; /* Ensures inner scaling never leaks past the slide bounds */
+}
+
+/* Base Image Styling */
+.carousel-item img.carousel-img-fit {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 0;
+  transform: scale(1);
+  will-change: transform;
+}
+
+/* Smooth slow zoom ONLY on the active slide while visible */
+.full-width-carousel .carousel-item.active img.carousel-img-fit {
+  transform: scale(1.08);
+  transition: transform 6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Instant reset when slide deactivates so it doesn't distort or shrink during horizontal sliding */
+.full-width-carousel .carousel-item:not(.active):not(.carousel-item-next):not(.carousel-item-prev) img.carousel-img-fit {
+  transform: scale(1);
+  transition: none !important;
+}
+
+.carousel-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  //background: radial-gradient(circle, rgba(0, 0, 0, 0.2) 60%, rgba(0, 0, 0, 0.75) 90%);
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+/* =========================================================
+   CAROUSEL STAGGERED FLY-IN ANIMATIONS
+   ========================================================= */
+
+.carousel-item .animate-title,
+.carousel-item .animate-desc,
+.carousel-item .animate-btn {
+  opacity: 0;
+  transform: translateX(-80px);
+  transition: none;
+}
+
+.carousel-item.active .animate-title {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+
+.carousel-item.active .animate-desc {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+}
+
+.carousel-item.active .animate-btn {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
+}
+
+.carousel-caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 19%;
+  left: 15%;
+  right: 15%;
+  text-align: center;
+}
+
+.carousel-caption h2 {
+  font-size: 2.1rem;
+  font-weight: 400;
+  letter-spacing: 10px;
+  line-height: 1.4em;
+  text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.3);
+  margin-bottom: 15px;
+}
+
+.carousel-caption p {
+  font-size: 1.25rem;
+  text-shadow: 2px 2px 1px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-caption-glass {
+  background: rgba(0, 0, 0, 0.03);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: inline-block;
+  border-radius: 22px;
+}
+
+/* =========================================================
+   CAROUSEL RESPONSIVE MEDIA QUERIES
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+  //.full-width-carousel {
+    margin-top: 60px;
+  }
+
+  .carousel,
+  #carouselExample,
+  .carousel-inner,
+  .carousel-item {
+    height: 400px !important;
+  }
+
+  .carousel-caption {
+    bottom: 24% !important;
+    left: 18%;
+    right: 18%;
+  }
+
+  .carousel-caption h2 {
+    font-size: 1.1rem !important;
+    margin-bottom: 8px !important;
+    letter-spacing: 6px !important;
+  }
+
+  .carousel-caption p {
+    font-size: 0.75rem !important;
+    margin-bottom: 10px !important;
+  }
+
+  .carousel-caption .btn-shaw-outline,
+  a.btn-shaw-outline {
+    font-size: 10px !important;
+    padding: 10px 14px !important;
+    margin-top: 1rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  
+  //.full-width-carousel {
+    margin-top: 60px;
+  }
+  
+  
+  .carousel,
+  .carousel-inner,
+  .carousel-item {
+    height: 360px !important;
+  }
+
+  .carousel-caption {
+    bottom: 20% !important;
+  }
+
+  .carousel-caption h2 {
+    font-size: 0.95rem !important;
+    letter-spacing: 4px !important;
+  }
+  
+  .carousel-caption-glass {
+  background: rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  display: inline-block;}
+  
+  
+   .carousel-caption .btn-shaw-outline,
+  a.btn-shaw-outline {
+    font-size: 10px !important;
+    padding: 14px 14px !important;
+    margin-top: 1.2rem !important;
+  }
+  
+  
+}
+
+ 
+ 
+@media (max-width: 575.98px) {
+  /* Hide arrows and indicator dots */
+  .full-width-carousel .carousel-control-prev,
+  .full-width-carousel .carousel-control-next,
+  .full-width-carousel .carousel-indicators {
+    display: none !important;
+  }
+
+  /* Perfectly centered glass box on mobile */
+  .full-width-carousel .carousel-caption-glass {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 24px) !important; /* Leaves crisp 12px margins on left and right */
+    max-width: none !important;
+    bottom: 3rem !important;
+  }
+}
+ 
+ 
+ 
+  
+ /* =========================================================
+   CENTERED AGENCY PAGINATION (No Background, High Contrast)
+   ========================================================= */
+.full-width-carousel .carousel-indicators {
+  position: absolute !important;
+  bottom: 45px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  width: auto !important;
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  z-index: 20;
+  
+  /* NO background box — clean floating dots */
+  background: transparent !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+}
+
+.full-width-carousel .carousel-indicators button {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 9px !important;
+  height: 9px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  
+  /* Solid contrast design: clean white with a dark drop shadow for visibility over any image */
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1.5px solid #ffffff !important;
+  border-radius: 50% !important;
+  opacity: 0.85;
+  //box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); /* Punchy shadow makes them stand out on white photos */
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.full-width-carousel .carousel-indicators button:hover {
+  opacity: 1;
+  background-color: #ffffff !important;
+  transform: scale(1.3);
+}
+
+/* Active State: Morphs into a brilliant solid white dash */
+.full-width-carousel .carousel-indicators button.active {
+  width: 32px !important;
+  height: 9px !important;
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  border-radius: 5px !important;
+  opacity: 1;
+  //box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+
+@media (max-width: 575.98px) {
+  .full-width-carousel .carousel-indicators,
+  .full-width-carousel .carousel-control-prev,
+  .full-width-carousel .carousel-control-next {
+    display: none !important;
+  }
+} 
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ /* =========================================================
+       GSAP SCROLL IMAGE REVEAL STYLES (STATIC IMAGES + WHITE MASK)
+       ========================================================= */
+    .gsap-reveal-box {
+      position: relative;
+      overflow: hidden;
+      background-color: #FFFFFF !important;
+      background: #FFFFFF !important;
+    }
+
+    .gsap-reveal-img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      display: block;
+      will-change: clip-path, transform;
+      clip-path: inset(15% 12% 15% 12%);
+      transform: scale(1.12);
+    }
+
+    /* Force remove shadows, transitions, and hover lifts from cards */
+   .card, 
+    .light-card, 
+    .recent-work-card,
+    .featured-img-wrapper {
+      box-shadow: none !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .card:hover, 
+    .light-card:hover,
+    .recent-work-card:hover {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .recent-work-img, 
+    .featured-img-wrapper img {
+      transform: scale(1) !important;
+      transition: none !important;
+    }
+
+    .recent-work-card:hover img {
+      transform: scale(1) !important;
+    }
+
+   
+	
+	
+	
+	
+	
+	
+	  
+/* =========================================================
+   HERO LIFT & SCALE STYLES
+   ========================================================= */
+.hero-lift-section {
+  position: relative;
+  height: 100vh; /* Replaced fixed 768px with full viewport height */
+  min-height: 800px; /* Optional safety floor for ultra-wide screens */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #1a1a1a;
+  border-bottom: 1px solid #424242;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.hero-giant-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(4rem, 18vw, 14rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1;
+  text-align: center;
+  will-change: transform, opacity;
+  margin-top: 3rem;
+}
+
+.hero-subtitle {
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  
+  margin-top: 4rem;
+  will-change: transform, opacity;
+}
+
+
+
+/* =========================================================
+   MINIMALIST SCROLL DOWN INDICATOR & LOOP ANIMATION
+   ========================================================= */
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 6.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.hero-scroll-text {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.hero-scroll-bracket {
+  width: 14px;
+  height: 14px;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.7);
+  transform: rotate(45deg);
+  margin-top: -2px;
+}
+
+/* Continuous looping bobbing animation */
+.scroll-indicator-anim {
+  animation: scrollLoopBounce 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes scrollLoopBounce {
+  0%, 100% {
+    transform: translateY(0) translateX(-50%);
+  }
+  50% {
+    transform: translateY(8px) translateX(-50%);
+  }
+}
+
+@media (max-width: 575.98px) {  
+  .hero-lift-section {
+    height: 100svh;
+  }
+  
+  .hero-scroll-indicator {
+ 
+  bottom: 14rem;
+ 
+}
+  
+
+
+
+
+.hero-giant-title {
+
+
+  margin-top: 0rem;
+}
+
+.hero-subtitle {
+
+  
+  margin-top: 3rem;
+   font-size: 0.65rem;
+ 
+}
+
+
+
+  
+  
+  
+}
+
+
+  
+  
+
+
+/* =========================================================
+   ISOLATED 3-COLUMN SECTION & UNIQUE BUTTON STYLES
+   ========================================================= */
+.seq-lift-section {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  //min-height: 500px;
+  background-color: #1a1a1a;
+  //background-color: #ffffff;
+  overflow: hidden;
+  //border-bottom: 10px solid #424242;
+  //border-bottom: 10px solid rgba(255, 255, 255, 0.08);
+   border-bottom: 30px solid #1a1a1a;
+ //border: solid 1px #ffffff;
+  z-index: 15;
+}
+
+.seq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.seq-col {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  //border-right: 1px solid #424242;
+}
+
+.seq-col:last-child {
+  border-right: none;
+}
+
+.seq-col-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.seq-cover {
+  position: absolute;
+  inset: -1px; /* Slight bleed prevents 1px edge gaps */
+  background-color: #1a1a1a !important;
+   // background-color: #ffffff;
+  z-index: 10; /* Above .seq-img (1), gradient (2), and caption (4) */
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 2.5rem;
+}
+
+.seq-cover-num {
+  font-size: 1.1rem;
+  color: #6a6a6a;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.seq-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  filter: brightness(0.95);
+  will-change: transform;
+  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  //border: solid 1px #1a1a1a;
+}
+
+.seq-gradient-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80%;
+ background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0));
+  z-index: 2;
+  pointer-events: none;
+}
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   BUTTERY SMOOTH 3-COLUMN CAPTION & BUTTON HOVER STYLES
+   ========================================================= */
+.seq-caption {
+  position: absolute;
+  bottom: 6rem;
+  left: 2.25rem;
+  right: 2.25rem;
+  z-index: 4;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 20px, 0); /* Uses 3D transform for hardware acceleration */
+  text-align: center !important;
+  will-change: transform, opacity;
+  
+}
+
+.seq-caption span,
+.seq-caption h3 {
+  text-align: center !important;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8), 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Unique Button Class with smooth hardware acceleration */
+.seq-btn-proj {
+  display: inline-block;
+  background-color: transparent;
+  color: #9a9a9a;
+ // border: 1px solid #f3f3f3;
+  //font-size: 0.85rem;
+  font-size: clamp(0.55rem, 0.5vw + 0.45rem, 0.85rem);
+  letter-spacing: 2px;
+  font-weight: 500;
+  padding: 3px 8px;
+  text-decoration: none;
+  text-transform: uppercase;
+  text-shadow: none;
+  opacity: 0; /* Hidden initially so JS handles the smooth fade-in */
+  transform: translate3d(0, 15px, 0);
+  will-change: transform, opacity;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; /* Only color/bg transition via CSS, motion is handled smoothly by GSAP */
+}
+
+.seq-btn-proj:hover {
+  //background-color: #ffffff;
+   background-color: #5a5a5a;
+  color: #ffffff;
+  //border: 1px solid #ffffff;
+}
+
+
+.seq-txt {
+
+
+font-size: clamp(0.8em, 1.2vw + 0.55rem, 1.8em);
+
+}
+
+
+
+
+
+
+//* =========================================================
+   STORY SECTION FLUID RESPONSIVE STYLES
+   ========================================================= */
+.story-scroll-section {
+  position: relative;
+}
+
+/* Mobile & Tablet Default: Natural layout without forced giant heights */
+.story-tall-img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+
+.font-editorial {
+
+font-size:1.2em ;
+
+
+}
+
+
+.story-sticky-inner {
+  position: relative; /* Safe default for mobile */
+}
+
+/* Desktop Only (>= 992px): Tall runway & tracking container */
+@media (min-width: 992px) {
+  .story-tall-img {
+    height: 95vh; /* Gives enough scroll length */
+    
+  }
+  
+  .font-editorial {
+
+font-size:1.8em ;
+
+
+}
+  
+  
+  
+  
+  
+}
+
+  
+ @media (max-width: 991.98px) {
+  .story-scroll-section .row {
+    align-items: center !important; /* Vertically centers the text column relative to the image on mobile/tablet */
+  }
+  
+ 
+  
+} 
+  
+  
+  
+
+/* =========================================================
+   gsap curtain page transition
+   ========================================================= */ 
+
+ .gsap-page-curtain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #0f0f0f; /* Deep luxury black */
+  z-index: 99999;
+  opacity: 1; /* Start fully black on page load */
+  pointer-events: none;
+} 
+
+
+/* =========================================================
+   parallax code
+   ========================================================= */   
+  
+  .mask-line {
+  display: block;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.mask-line-inner {
+  display: block;
+  background-color: #FFFFFF;
+  will-change: transform, opacity;
+}
+
+.parallax-divider-wrap {
+  position: relative;
+  overflow: hidden;
+}
+  
+
+
+
+/* =========================================================
+   parallax for sections
+   ========================================================= */   
+
+
+
+ /* Sticky Project Narrative Styles */
+  .project-sticky-inner {
+    position: relative; /* Safe default for mobile */
+  }
+
+  .project-tall-img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 992px) {
+    .opacity-fade-block .gsap-reveal-box {
+      height: 400px;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .project-tall-img {
+    height: 96vh;
+     
+	 
+	 
+	 
+    }
+  }
+  
+  
+  
+  
+  
+  /* =========================================================
+   ARCHITECTURAL STICKY PULL-QUOTE
+   ========================================================= */
+.shaw-quote-block {
+  position: relative;
+  padding: 1.5rem 0 1.5rem 3rem;
+  border-left: 1px solid rgba(26, 26, 26, 0.40);
+}
+
+.shaw-quote-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.shaw-quote-tag {
+ 
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #3a3a3a;
+  white-space: nowrap;
+  
+}
+
+.shaw-quote-rule {
+  height: 1px;
+  flex-grow: 1;
+  background-color: rgba(26, 26, 26, 0.40);
+}
+
+.shaw-quote-glyph {
+  display: inline-block;
+  color: rgba(26, 26, 26, 0.21);
+  margin-left: 1rem;
+  margin-bottom: 0.9rem;
+  user-select: none;
+}
+
+.shaw-quote-glyph svg {
+  display: block;
+}
+
+.shaw-quote-text {
+  font-family: 'serif', Georgia, serif;
+  //font-family: ' Cormorant Garamond ''Montserrat';
+  
+  font-size: clamp(1.65em, 2.8vw, 2.6em);
+  font-weight: 100;
+  line-height: 1.31;
+  //letter-spacing: -0.01em;
+  color: #5a5a5a;
+}
+
+.shaw-quote-text span {
+font-family: 'serif', Georgia, serif;
+//font-size: clamp(1.65rem, 2.5vw, 3rem);
+  font-style: italic;
+  font-weight: 100;
+  color: rgba(26, 26, 26, 0.35);
+}
+
+.shaw-quote-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  border-top: 1px solid rgba(26, 26, 26, 0.30);
+}
+
+.shaw-quote-dash {
+  width: 24px;
+  height: 1px;
+  background-color: #1a1a1a;
+  flex-shrink: 0;
+}
+
+.shaw-quote-cite {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #4a4a4a;
+}
+
+@media (max-width: 992px) {
+  .shaw-quote-block {
+    padding: 1rem 0 0.5rem 1rem;
+    margin-top: 1rem;
+	border-left:0;
+  }
+}
+   
+  
+  
+  
+  
+  
+  
+  
+  /* =========================================================
+   parallax for badges
+   ========================================================= */ 
+   
+   
+   .opacity-fade-block2 {
+    position: relative;
+    align-items: flex-start;
+}
+
+/* Introduction sticky element */
+.project-sticky-inner2 {
+    position: relative;
+    width: 100%;
+    z-index: 2;
+}
+
+/* Mobile and tablet */
+@media (max-width: 991.98px) {
+
+    .project-sticky-inner2 {
+        position: relative;
+        top: auto;
+        transform: none;
+    }
+
+}
+
+
+
+ 
+
+
+
+
+/* =========================================================
+   explorer our services
+   ========================================================= */ 
+
+
+
+
+
+ /* =========================================================
+       RESPONSIVE SERVICES STYLES (DESKTOP HORIZONTAL / MOBILE RESPONSIVE)
+       ========================================================= */
+    .gsap-horizontal-wrapper {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0 !important; /* Removes any trailing bottom margins */
+  padding-bottom: 1rem !important;
+}
+
+.gsap-pin-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+  /* Ensures the container height wraps tightly around your cards */
+  min-height: auto !important; 
+}
+
+    .gsap-horizontal-track {
+      display: flex;
+      flex-wrap: nowrap;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+	  padding-bottom:2.2em;
+	  
+    }
+
+    
+
+    /* Mobile Natural Responsiveness: Fluid horizontal scroll container or clean layout without dead space */
+    @media (max-width: 575.98px) {
+      .gsap-horizontal-wrapper {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      .gsap-pin-container {
+        height: auto !important;
+        display: block !important;
+      }
+      .gsap-horizontal-track {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        display: flex !important;
+        padding-left: 1rem;
+        padding-right: 1rem;
+		padding-bottom:1.2em;
+      }
+      .gsap-horizontal-track::-webkit-scrollbar {
+        display: none;
+      }
+      .scrolly-card-item {
+        scroll-snap-align: start;
+        flex-shrink: 0;
+        width: 82vw !important;
+        max-width: 300px !important;
+      }
+    }
+	
+
+
+
+  /* Mobile Natural Responsiveness: Fluid horizontal scroll container or clean layout without dead space */
+  @media (max-width: 575.98px) {
+    .gsap-horizontal-wrapper {
+      overflow-x: auto !important;
+      overflow-y: visible !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+
+    .gsap-pin-container {
+      height: auto !important;
+      display: block !important;
+      overflow: visible !important;
+    }
+
+    .gsap-horizontal-track {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      gap: 1rem;
+      overflow-x: auto;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+      scrollbar-width: none;
+      padding-left: 1rem;
+      padding-right: 1rem;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+
+    .gsap-horizontal-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scrolly-card-item {
+      flex-shrink: 0;
+      width: 220px !important;
+      max-width: 220px !important;
+    }
+
+    .img-hover-overlay {
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  }
+
+  .exp-txt {
+    font-size: 1.1em;
+  }
+
+  @media (max-width: 575.98px) {
+    .exp-txt {
+      font-size: 0.85em;
+      line-height: 1.5;
+    }
+  }
+
+  /* Base Mobile Default (Fluid & Natural, No awkward gaps) */
+  #gsapServicesSection {
+    height: auto !important;
+    display: block !important;
+    background-color: #ffffff;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .gsap-pin-container {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Desktop Only (>= 576px): Locks to full screen height to eliminate bottom dead space during pin */
+  @media (min-width: 576px) {
+    #gsapServicesSection {
+      //height: 100vh !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+  }
+
+  .gsap-horizontal-wrapper {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 576px) {
+    .scrolly-card-item {
+      width: 420px;
+      max-width: 420px;
+    }
+    .service-card-img {
+      height: 520px;
+    }
+  }
+
+  /* Base Reset */
+  .card, .card img, .light-card {
+    border-radius: 0 !important;
+  }
+
+  /* Image Scale */
+  .service-card-img {
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  /* Overlay Box (Matches Image Bounds Exactly) */
+  //.img-hover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    //background: rgba(15, 15, 15, 0.3);
+    background: white;
+    //opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 2;
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+  }
+
+  /* Overlay Box (Controlled cleanly by GSAP) */
+  //.img-hover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    //background: rgba(15, 15, 15, 0.35);
+    //background: white;
+    background: rgba(255, 255, 255, 0.98);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 2;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+
+  /* Force absolute rendering stability for the image wrapper and overlay */
+  .service-img-wrapper,
+  .gsap-reveal-box {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+
+  /* 1. Force the image container to cleanly clip and hide any card outlines */
+  .service-img-wrapper,
+  .gsap-reveal-box {
+    position: relative;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+    -webkit-mask-image: -webkit-radial-gradient(white, black); /* Fixes Safari/Chrome rendering glitches */
+    transform: translateZ(0);
+  }
+
+  /* 2. Slightly over-extend the overlay (-1px) to trap outlines and kill jitter */
+  .img-hover-overlay {
+    position: absolute;
+    top: 62%;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    background: white !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none;
+    z-index: 2;
+
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+
+    /* GPU Layer Promotion to completely stop jitter */
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    will-change: clip-path;
+
+    clip-path: inset(calc(100% + 4px) 0 0 0);
+    transition: clip-path 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  /* Slide up smoothly on hover */
+  .scrolly-card-item .card:hover .img-hover-overlay,
+  .services-section-wrap:hover .img-hover-overlay {
+    clip-path: inset(0% 0 0 0);
+  }
+
+  /* Bottom Card Body Divider */
+  .divider-line-dk {
+    transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+	
+  }
+
+  /* Desktop Hover State */
+  @media (min-width: 576px) {
+    .scrolly-card-item .card:hover .service-card-img {
+      transform: scale(1.05);
+    }
+
+    .scrolly-card-item .card:hover .img-hover-overlay {
+      opacity: 1;
+    }
+
+    .scrolly-card-item .card:hover .divider-line-dk {
+      width: 25%;
+	  //height:4px;
+    }
+  }
+
+  /* Mobile Touch Guard */
+  @media (hover: none) {
+    .img-hover-overlay {
+      display: none !important;
+    }
+    .service-card-img {
+      transform: none !important;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .scrolly-card-item .card {
+      height: auto !important;
+    }
+    .scrolly-card-item .card-body {
+      padding: 1.25rem !important;
+    }
+  }
+
+  /* =========================================================
+     MOBILE & DESKTOP CARD SIZING FIX
+     ========================================================= */
+
+  /* 1. Base mobile card width (applies to phones < 576px) */
+  .scrolly-card-item {
+    width: 220px !important;
+    max-width: 220px !important;
+    transform: translateZ(0);
+    flex-shrink: 0;
+  }
+
+  .service-card-img {
+    height: 240px;
+  }
+
+  /* 2. Desktop & Tablet landscape sizing (>= 576px) */
+  @media (min-width: 576px) {
+    .scrolly-card-item {
+      width: 420px !important;
+      max-width: 420px !important;
+    }
+    .service-card-img {
+      height: 300px;
+    }
+  }
+
+  .service-card-img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    will-change: transform;
+  }
+
+  @media (min-width: 576px) {
+    .service-img-wrapper {
+      height: 420px;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .service-img-wrapper {
+      height: 240px;
+    }
+  }
+  
+  
+  
+  
+ /* =========================================================
+     OUR COMMITMENT / EXCELLENCE SECTION
+     ========================================================= */  
+  
+  
+/* =========================================================
+   EXCELLENCE SECTION - EDITORIAL NUMBERING
+   ========================================================= */
+
+/* OVERSIZED NUMBERS */
+
+.excellence-section .excellence-number {
+    display: block;
+
+    font-size: clamp(2.3rem, 3vw, 3rem);
+    font-weight: 400;
+
+    line-height: 1;
+    //letter-spacing: -0.065em;
+
+    color: rgba(255, 255, 255, 0.25);
+
+    margin-bottom: 2rem;
+}
+
+
+/* FEATURE HEADINGS */
+
+.excellence-section .excellence-heading {
+    font-weight: 500;
+    line-height: 1.5;
+
+    letter-spacing: 0.08em;
+
+    margin-bottom: 1.25rem;
+}
+
+
+/* RESPONSIVE ADJUSTMENTS */
+
+@media (max-width: 991.98px) {
+
+    .excellence-section .excellence-number {
+     
+        margin-bottom: 1.5rem;
+    }
+
+    .excellence-section .excellence-heading {
+        font-size: 0.9rem;
+    }
+
+}
+
+
+@media (max-width: 767.98px) {
+
+    .excellence-section .excellence-number {
+       
+        margin-bottom: 1.25rem;
+    }
+
+    .excellence-section .excellence-heading {
+        margin-bottom: 1rem;
+    }
+
+}
+
+  
+  
+  
+/* =========================================================
+   SECTION 7: FEATURED PROJECTS (STICKY SCROLL NARRATIVE)
+   ========================================================= */  
+  
+  
+  /* Architectural Project Copy & Spec Ledger */
+.shaw-project-desc {
+  font-size: 1em;
+  font-weight: 300;
+  line-height: 1.78;
+  letter-spacing: 0.01em;
+  color: #4a4a4a;
+  //max-width: 60ch;
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.shaw-project-specs {
+  margin: 0 0 2.25rem 0;
+  border-top: 1px solid rgba(26, 26, 26, 0.14);
+}
+
+.shaw-project-specs__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.14);
+  padding-right:3em;
+}
+
+.shaw-project-specs__row dt {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #4a4a4a;
+}
+
+.shaw-project-specs__row dd {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #1a1a1a;
+  text-align: right;
+}
+ 
+ 
+ 
+ 
+/* =========================================================
+   MINIMAL "[ click ]" HOVER CURSOR (TOP-RIGHT OF POINTER)
+   ========================================================= */
+.shaw-project-img-link {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.shaw-project-img-link img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shaw-project-img-link:hover img {
+  transform: scale(1.025);
+}
+
+.shaw-click-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9998;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  will-change: transform, opacity;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  
+}
+
+.shaw-click-cursor.is-visible {
+  opacity: 1;
+}
+
+.shaw-click-cursor.is-pressed {
+  opacity: 0.65;
+}
+
+.shaw-click-cursor__bracket {
+  font-size: 1.6em;
+  font-weight: 500;
+  line-height: 1;
+  //color: rgba(255, 255, 255, 0.75);
+  color: #ffffff;
+  //letter-spacing:0.8em;
+  padding:0  0.2em;
+  
+}
+
+.shaw-click-cursor__label {
+  font-size: 0.95em;
+  font-weight: 500;
+  //letter-spacing: 0.14em;
+  text-transform: capitalize;
+  line-height: 1;
+  color: #2a2a2a;
+  white-space: nowrap;
+  background-color:rgba(255, 255, 255, 0.88); 
+  padding:0.2em 0.3em;
+//border-radius:0.1em;  
+ 
+}
+
+/* Disable on touch devices */
+@media (hover: none), (pointer: coarse) {
+  .shaw-click-cursor {
+    display: none;
+  }
+}
+ 
+ 
+ 
+/* =========================================================
+   SHAW CURSOR - CONTINUOUS TEXT TICKER
+   ========================================================= */
+
+.shaw-click-cursor__label {
+    display: block;
+    width: 110px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.cursor-ticker {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+}
+
+.cursor-ticker-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: shawCursorTicker 3s linear infinite;
+    will-change: transform;
+}
+
+.cursor-ticker-text {
+    display: block;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding-right: 20px;
+}
+
+@keyframes shawCursorTicker {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Restart animation when hovering over project images */
+
+.shaw-click-cursor:not(.is-visible) .cursor-ticker-track {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor-ticker-track {
+        animation: none;
+    }
+}
+ 
+ 
+ 
+ 
+ 
+/* =========================================================
+   MODERN ARCHITECTURAL WORD SLIDER DIVIDER (CENTERED IN EACH BAND) option 1
+   ========================================================= 
+.shaw-word-divider {
+  position: relative;
+  width: 100%;
+  background-color: #1a1a1a;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 1.2rem;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+  user-select: none;
+}
+
+.shaw-word-divider__viewport {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+.shaw-word-divider__viewport--second {
+  margin-top: 0;
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.shaw-word-divider__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: shawContinuousMarquee var(--marquee-duration, 30s) linear infinite;
+}
+
+.shaw-word-divider:hover .shaw-word-divider__track {
+  animation-play-state: paused;
+}
+
+.shaw-word-divider__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.shaw-word-divider__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0 2rem;
+  white-space: nowrap;
+}
+
+.shaw-word-divider__idx {
+  font-family: 'Work Sans', sans-serif;
+  font-size: clamp(1rem, 3.1vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #ffffff !important;
+}
+
+.shaw-word-divider__word {
+  font-size: clamp(1rem, 3.1vw, 1.2rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.shaw-word-divider__word--italic {
+
+  
+font-weight: 400;
+  color: #ffffff !important;
+}
+
+//.shaw-word-divider__sep {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.58);
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.shaw-word-divider--compact .shaw-word-divider__item {
+  gap: 1rem;
+ padding: 0 1rem;
+}
+
+//.shaw-word-divider--compact .shaw-word-divider__idx {
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+}
+
+//.shaw-word-divider--compact .shaw-word-divider__word {
+  font-size: clamp(0.98rem, 2.2vw, 1.15rem);
+}
+
+.shaw-word-divider__track--left {
+  animation-name: shawContinuousMarquee;
+  animation-duration: var(--marquee-duration, 18s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.shaw-word-divider__track--reverse {
+  animation-name: shawContinuousMarqueeReverse;
+  animation-duration: var(--marquee-duration, 20s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes shawContinuousMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes shawContinuousMarqueeReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shaw-word-divider__track {
+    animation: none;
+  }
+}
+
+*/
+
+
+
+
+
+/* =========================================================
+   MODERN ARCHITECTURAL WORD SLIDER DIVIDER (CENTERED IN EACH BAND)  option 2
+   ========================================================= */
+.shaw-word-divider {
+  position: relative;
+  width: 100%;
+  background-color: #1a1a1a;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 1.2rem;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+  user-select: none;
+}
+
+.shaw-word-divider__viewport {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding-top: 1.4rem;
+ padding-bottom: 1.4rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+.shaw-word-divider__viewport--second {
+  margin-top: 0;
+  //padding-top: 2.25rem;
+  //padding-bottom: 2.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.shaw-word-divider__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: shawContinuousMarquee var(--marquee-duration, 30s) linear infinite;
+}
+
+.shaw-word-divider:hover .shaw-word-divider__track {
+  animation-play-state: paused;
+}
+
+.shaw-word-divider__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.shaw-word-divider__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0 2rem;
+  white-space: nowrap;
+}
+
+.shaw-word-divider__idx {
+  font-family: 'Work Sans', sans-serif;
+  font-size: clamp(1.6rem, 3.1vw, 3rem);
+  font-weight: 500;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #ffffff !important;
+}
+
+.shaw-word-divider__word {
+  font-size: clamp(1rem, 3.1vw, 1.4rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.shaw-word-divider__word--italic {
+
+  
+font-weight: 400;
+  color: #ffffff !important;
+}
+
+
+
+.shaw-word-divider--compact .shaw-word-divider__item {
+  gap: 0.75rem;
+ padding: 0 1rem;
+}
+
+
+
+.shaw-word-divider__track--left {
+  animation-name: shawContinuousMarquee;
+  animation-duration: var(--marquee-duration, 18s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.shaw-word-divider__track--reverse {
+  animation-name: shawContinuousMarqueeReverse;
+  animation-duration: var(--marquee-duration, 20s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes shawContinuousMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes shawContinuousMarqueeReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shaw-word-divider__track {
+    animation: none;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   NEWS TICKER - MOBILE BELOW 576PX
+   NO POPUP / NO PAUSE / CONTINUOUS SCROLL
+   ========================================================= */
+
+@media (max-width: 575.98px) {
+
+    /* Completely hide floating image preview */
+    .shaw-hud-preview,
+    .shaw-hud-preview.is-active {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+    }
+
+    /* Keep both ticker tracks moving */
+    .shaw-word-divider:hover .shaw-word-divider__track,
+    .shaw-word-divider:active .shaw-word-divider__track,
+    .shaw-word-divider:focus-within .shaw-word-divider__track {
+        animation-play-state: running !important;
+    }
+
+    /* Prevent touch interactions on ticker items */
+    .shaw-word-divider__item {
+        pointer-events: none !important;
+    }
+
+    /* Remove hover fading */
+    .shaw-word-divider:hover .shaw-word-divider__item[data-image] {
+        opacity: 1 !important;
+    }
+
+}
+
+
+
+
+
+/* =========================================================
+   HUD CORNER-BRACKETED POPUP PREVIEW (SMART TOP/BOTTOM FLIP)
+   ========================================================= */
+.shaw-word-divider__item[data-image] {
+  transition: opacity 0.25s ease;
+}
+
+.shaw-word-divider:hover .shaw-word-divider__item[data-image] {
+  opacity: 0.45;
+}
+
+.shaw-word-divider .shaw-word-divider__item[data-image]:hover {
+  opacity: 1;
+}
+
+.shaw-hud-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.shaw-hud-preview.is-active {
+  opacity: 1;
+}
+
+.shaw-hud-preview__inner {
+  transform: scale(0.95);
+  transform-origin: 0 100%;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shaw-hud-preview.is-active .shaw-hud-preview__inner {
+  transform: scale(1);
+}
+
+.shaw-hud-preview.is-below .shaw-hud-preview__inner {
+  transform-origin: 0 0;
+}
+
+/* Leader line sits in the 44x44 corner bridge between cursor and image */
+.shaw-hud-preview__line {
+  position: absolute;
+  left: 0;
+  bottom: 44px;
+  overflow: visible;
+}
+
+.shaw-hud-preview.is-below .shaw-hud-preview__line {
+  top: 0;
+  bottom: auto;
+}
+
+/* Landscape image card: default sits ABOVE cursor */
+.shaw-hud-preview__card {
+  position: relative;
+  margin-left: 44px;
+  margin-bottom: 44px;
+  margin-top: 0;
+  padding: 10px;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* When flipped BELOW cursor */
+.shaw-hud-preview.is-below .shaw-hud-preview__card {
+  margin-top: 44px;
+  margin-bottom: 0;
+}
+
+.shaw-hud-preview__card img {
+  width: 300px;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  border: none;
+  border-radius: 0;
+}
+
+/* Dark grey, thicker corner brackets spaced out from image */
+.shaw-hud-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #808080;
+  border-style: solid;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.shaw-hud-corner--tl {
+  top: 0;
+  left: 0;
+  border-width: 2.5px 0 0 2.5px;
+}
+
+.shaw-hud-corner--tr {
+  top: 0;
+  right: 0;
+  border-width: 2.5px 2.5px 0 0;
+}
+
+.shaw-hud-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2.5px 2.5px;
+}
+
+.shaw-hud-corner--br {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2.5px 2.5px 0;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .shaw-hud-preview {
+    display: none;
+  }
+}
+ 
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+/* GSAP SERVICES SCRUBBER */
+@media (min-width: 576px) {
+    #gsapServicesSection .gsap-pin-container {
+        position: relative;
+        padding-bottom: 65px;
+    }
+    .shaw-services-scrubber {
+        position: absolute;
+        bottom: 12px;
+        left: 5%;
+        width: 90%;
+        z-index: 20;
+    }
+    .shaw-services-scrubber label {
+        display: block;
+        font-size: 0.65rem;
+        letter-spacing: 0.16em;
+        color: #777;
+        margin-bottom: 8px;
+    }
+    .shaw-services-scrubber input {
+        display: block;
+        width: 100%;
+        height: 22px;
+        margin: 0;
+        appearance: none;
+        -webkit-appearance: none;
+        background: transparent;
+        cursor: pointer;
+        touch-action: none;
+    }
+    .shaw-services-scrubber input::-webkit-slider-runnable-track {
+        height: 3px;
+        background: linear-gradient(to right, #1a1a1a var(--shaw-progress, 0%), #dedede var(--shaw-progress, 0%));
+    }
+    .shaw-services-scrubber input::-moz-range-track {
+        height: 3px;
+        background: #dedede;
+    }
+    .shaw-services-scrubber input::-moz-range-progress {
+        height: 3px;
+        background: #1a1a1a;
+    }
+    .shaw-services-scrubber input::-webkit-slider-thumb {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        margin-top: -7.5px;
+        border-radius: 50%;
+        border: 0;
+        background: #777;
+    }
+    .shaw-services-scrubber input::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 0;
+        background: #777;
+    }
+    .shaw-services-scrubber input:hover::-webkit-slider-thumb {
+        background: #1a1a1a;
+    }
+    .shaw-services-scrubber input:focus-visible {
+        outline: 2px solid #1a1a1a;
+        outline-offset: 3px;
+    }
+}
+@media (max-width: 575.98px) {
+    .shaw-services-scrubber { display: none; }
+}
+
+</style>
+  <link rel="stylesheet" href="mobi.css">
+  
+  
+  <!-- Global Lenis Smooth Scroll CSS -->
+<link rel="stylesheet" href="lenis-global.css">
+  
+  <!-- Include GSAP Core and ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Google Fonts Import -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+
+    
+  
+ 
+  
+  
+  
+  
+</head>
+
+<body >
+<div class="gsap-page-curtain"></div>
+
+
+
+
+
+
+  <!-- =========================================================
+       SECTION 1: GLOBAL NAVIGATION HEADER
+       ========================================================= -->
+  <div class="bg">
+    <div class="container-md">
+      <div class="nv-containe">
+
+          <a href="index.html"><img src="logo-4.png" class="nav-logo" alt="Shaw Interiors Logo"></a>
+
+       <button
+    class="shaw-editorial-trigger"
+    id="shawEditorialTrigger"
+    type="button"
+    aria-expanded="false"
+    aria-controls="shawEditorialNav"
+    aria-label="Open navigation"
+>
+    <span id="shawEditorialTriggerText">MENU</span>
+
+    <span
+        class="shaw-editorial-symbol"
+        aria-hidden="true"
+    ></span>
+</button>
+
+        <ul class="menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="profile2.html">About</a></li>
+
+
+
+
+         <!-- SERVICES DROPDOWN -->
+          <li class="has-dropdown">
+            <input type="checkbox" id="services-toggle" class="dropdown-checkbox">
+            <a href="services3.html" class="dropdown-link">
+              <label for="services-toggle" class="accordion-trigger">
+                Services <span class="angle-bracket"></span>
+              </label>
+            </a>
+
+            <div class="dropdown-menu-box mega-dropdown-box" data-preview-img-id="megaServicesImg" data-preview-tag-id="megaServicesTag" data-preview-desc-id="megaServicesDesc">
+              <div class="mega-grid-layout">
+                <div class="mega-projects-stack">
+                  <div class="mega-links-grid">
+                    <a href="services3.html#service-01" class="mega-item is-active" data-preview-img="build121.webp" data-preview-title="01 / Residential Interior" data-preview-sub="Bespoke Homes &amp; Private Estates">
+                      <span class="mega-num">01</span>
+                      <div>
+                        <span class="item-title">Residential Design</span>
+                        <span class="item-sub">Bespoke Homes &amp; Private Estates</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-02" class="mega-item" data-preview-img="build135.webp" data-preview-title="02 / Commercial Interior" data-preview-sub="Retail, Hospitality &amp; Public Spaces">
+                      <span class="mega-num">02</span>
+                      <div>
+                        <span class="item-title">Commercial Design</span>
+                        <span class="item-sub">Retail, Hospitality &amp; Public Spaces</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-03" class="mega-item" data-preview-img="build101.webp" data-preview-title="03 / Corporate Interior" data-preview-sub="Corporate &amp; Modern Workspaces">
+                      <span class="mega-num">03</span>
+                      <div>
+                        <span class="item-title">Corporate Design</span>
+                        <span class="item-sub">Corporate &amp; Modern Workspaces</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-04" class="mega-item" data-preview-img="build170.webp" data-preview-title="04 / Custom Kitchen Design" data-preview-sub="High-End Culinary Environments">
+                      <span class="mega-num">04</span>
+                      <div>
+                        <span class="item-title">Custom Kitchen Design</span>
+                        <span class="item-sub">High-End Culinary Environments</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-05" class="mega-item" data-preview-img="build41.jpg" data-preview-title="05 / Master Suite Design" data-preview-sub="Private Bedroom Retreats">
+                      <span class="mega-num">05</span>
+                      <div>
+                        <span class="item-title">Master Suite Design</span>
+                        <span class="item-sub">Private Bedroom Retreats</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-06" class="mega-item" data-preview-img="build57.webp" data-preview-title="06 / Architectural Millwork" data-preview-sub="Custom Cabinetry &amp; Joinery">
+                      <span class="mega-num">06</span>
+                      <div>
+                        <span class="item-title">Architectural Millwork</span>
+                        <span class="item-sub">Custom Cabinetry &amp; Joinery</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-07" class="mega-item" data-preview-img="build62.jpg" data-preview-title="07 / Atmospheric Lighting" data-preview-sub="Architectural Illumination Plans">
+                      <span class="mega-num">07</span>
+                      <div>
+                        <span class="item-title">Atmospheric Lighting</span>
+                        <span class="item-sub">Architectural Illumination Plans</span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-08" class="mega-item" data-preview-img="build171.webp" data-preview-title="08 / Spa & Bath Design" data-preview-sub="Sanctuary Bathrooms &amp; Wellness">
+                      <span class="mega-num">08</span>
+                      <div>
+                        <span class="item-title">Spa &amp; Bath Design</span>
+                        <span class="item-sub">Sanctuary Bathrooms </span>
+                      </div>
+                    </a>
+
+                    <a href="services3.html#service-09" class="mega-item" data-preview-img="build103.webp" data-preview-title="09 / Material & Texture Design" data-preview-sub="Fine Finishes &amp; Textiles">
+                      <span class="mega-num">09</span>
+                      <div>
+                        <span class="item-title">Material Texture Design</span>
+                        <span class="item-sub">Fine Finishes &amp; Textiles</span>
+                      </div>
+                    </a>
+                  </div>
+
+                  <div class="mega-journal-feature">
+                    <div class="mega-journal-head">
+                      <span class="mega-journal-kicker mb-2 mt-2">Featured Journal &mdash; Vol. 01 &ndash; 03</span>
+                      <a href="journal.html" class="mega-menu-link">All Entries &rarr;</a>
+                    </div>
+
+                    <div class="mega-journal-row">
+                      <a href="journal.html#vol-1"
+                         class="mega-journal-card"
+                         data-preview-img="jnl1.jpg"
+                         data-preview-title="Vol. 01 / Projects"
+                         data-preview-sub="Monolithic Travertine Residence Set to Anchor Cape Town Coastline">
+                        <div class="mega-journal-thumb">
+                          <img src="jnl1.jpg" alt="Vol. 01 Thumbnail">
+                        </div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 01</span>
+                          <span class="mega-journal-title">Monolithic Travertine Residence Set to Anchor Cape Town Coastline</span>
+                        </div>
+                      </a>
+
+                      <a href="journal.html#vol-2"
+                         class="mega-journal-card"
+                         data-preview-img="art2.jpg"
+                         data-preview-title="Vol. 02 / Studio"
+                         data-preview-sub="Shaping Timeless Spaces Across Southern Africa and Beyond">
+                        <div class="mega-journal-thumb">
+                          <img src="art2.jpg" alt="Vol. 02 Thumbnail">
+                        </div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 02</span>
+                          <span class="mega-journal-title">Shaping Timeless Spaces Across Southern Africa and Beyond</span>
+                        </div>
+                      </a>
+
+                      <a href="journal.html#vol-3"
+                         class="mega-journal-card"
+                         data-preview-img="jnl4.png"
+                         data-preview-title="Vol. 03 / Insights"
+                         data-preview-sub="Tactile Honesty and Hand-Trowelled Finishes in Modern Interiors">
+                        <div class="mega-journal-thumb">
+                          <img src="jnl4.png" alt="Vol. 03 Thumbnail">
+                        </div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 03</span>
+                          <span class="mega-journal-title">Tactile Honesty and Hand-Trowelled Finishes in Modern Interiors</span>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mega-preview-pane d-none d-lg-flex">
+                  <div class="mega-preview-img-wrap">
+                    <img id="megaServicesImg" src="build121.png" alt="Service Preview">
+                  </div>
+                  <div class="mega-preview-caption">
+                    <span id="megaServicesTag" class="mega-preview-tag">01 / Residential Interior</span>
+                    <p id="megaServicesDesc" class="mega-preview-desc mb-0">Bespoke Homes &amp; Private Estates</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+<!-- PROJECTS DROPDOWN -->
+          <li class="has-dropdown">
+            <input type="checkbox" id="projects-toggle" class="dropdown-checkbox">
+            <a href="projects5.html" class="dropdown-link">
+              <label for="projects-toggle" class="accordion-trigger">
+                Projects <span class="angle-bracket"></span>
+              </label>
+            </a>
+
+            <div class="dropdown-menu-box mega-dropdown-box" data-preview-img-id="megaProjectsImg" data-preview-tag-id="megaProjectsTag" data-preview-desc-id="megaProjectsDesc">
+              <div class="mega-grid-layout">
+                <div class="mega-projects-stack">
+                  <div class="mega-links-grid">
+                    <a href="projects5.html#project-01" class="mega-item is-active" data-preview-img="build101.webp" data-preview-title="01 / Commercial Works" data-preview-sub="Commercial Metros">
+                      <span class="mega-num">01</span>
+                      <div>
+                        <span class="item-title">Commercial Works</span>
+                        <span class="item-sub">Commercial Metros</span>
+                      </div>
+                    </a>
+
+                    <a href="projects5.html#project-02" class="mega-item" data-preview-img="build106.webp" data-preview-title="02 / Residential Works" data-preview-sub="Residential Estates">
+                      <span class="mega-num">02</span>
+                      <div>
+                        <span class="item-title">Residential Works</span>
+                        <span class="item-sub">Residential Estates</span>
+                      </div>
+                    </a>
+
+                    <a href="projects5.html#project-03" class="mega-item" data-preview-img="build151.webp" data-preview-title="03 / Corporate Works" data-preview-sub="Corporate Offices">
+                      <span class="mega-num">03</span>
+                      <div>
+                        <span class="item-title">Corporate Works</span>
+                        <span class="item-sub">Corporate Offices</span>
+                      </div>
+                    </a>
+                  </div>
+
+                  <div class="mega-journal-feature">
+                    <div class="mega-journal-head">
+                      <span class="mega-journal-kicker mb-2 mt-2">Featured Journal &mdash; Vol. 01 &ndash; 03</span>
+                      <a href="journal.html" class="mega-menu-link">All Entries &rarr;</a>
+                    </div>
+
+                    <div class="mega-journal-row">
+                      <a href="journal.html#vol-1"
+                         class="mega-journal-card"
+                         data-preview-img="jnl1.jpg"
+                         data-preview-title="Vol. 01 / Projects"
+                         data-preview-sub="Monolithic Travertine Residence Set to Anchor Cape Town Coastline">
+                        <div class="mega-journal-thumb">
+                          <img src="jnl1.jpg" alt="Vol. 01 Thumbnail">
+                        </div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 01</span>
+                          <span class="mega-journal-title">Monolithic Travertine Residence Set to Anchor Cape Town Coastline</span>
+                        </div>
+                      </a>
+
+                      <a href="journal.html#vol-2"
+                         class="mega-journal-card"
+                         data-preview-img="art2.jpg"
+                         data-preview-title="Vol. 02 / Studio"
+                         data-preview-sub="Shaping Timeless Spaces Across Southern Africa and Beyond">
+                        <div class="mega-journal-thumb">
+                          <img src="art2.jpg" alt="Vol. 02 Thumbnail">
+                        </div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 02</span>
+                          <span class="mega-journal-title">Shaping Timeless Spaces Across Southern Africa and Beyond</span>
+                        </div>
+                      </a>
+
+                      <a href="journal.html#vol-3"
+                         class="mega-journal-card"
+                         data-preview-img="jnl4.png"
+                         data-preview-title="Vol. 03 / Insights"
+                         data-preview-sub="Tactile Honesty and Hand-Trowelled Finishes in Modern Interiors">
+                        <div class="mega-journal-thumb">
+                          <img src="jnl4.png" alt="Vol. 03 Thumbnail">
+                        </div>
+                        <div class="mega-journal-copy">
+                          <span class="mega-journal-vol">Vol. 03</span>
+                          <span class="mega-journal-title">Tactile Honesty and Hand-Trowelled Finishes in Modern Interiors</span>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mega-preview-pane d-none d-lg-flex">
+                  <div class="mega-preview-img-wrap">
+                    <img id="megaProjectsImg" src="build101.webp" alt="Project Preview">
+                  </div>
+                  <div class="mega-preview-caption">
+                    <span id="megaProjectsTag" class="mega-preview-tag">01 / Residential Works</span>
+                    <p id="megaProjectsDesc" class="mega-preview-desc mb-0">Residential Estates</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li><a href="gallerry3.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+      </div>
+    </div> 
+  </div> 
+
+
+
+
+
+ <!-- =========================================================
+     SECTION 1.1: MOBILE EDITORIAL NAVIGATION
+     ========================================================= -->
+
+<nav
+    id="shawEditorialNav"
+    class="shaw-editorial-overlay"
+    aria-label="Mobile navigation"
+    aria-hidden="true"
+>
+
+    <div class="shaw-editorial-scroll" data-lenis-prevent>
+
+        <!-- =====================================================
+             NAVIGATION HEADER
+             ===================================================== -->
+
+        <div class="shaw-editorial-kicker">
+            SHAW DESIGNS / NAVIGATION
+        </div>
+
+
+        <!-- =====================================================
+             MAIN NAVIGATION
+             ===================================================== -->
+
+        <ul class="shaw-editorial-list">
+
+
+            <!-- 01 / HOME -->
+
+            <li style="--n:0">
+
+                <a href="index.html" class="shaw-editorial-row">
+
+                    <span class="shaw-editorial-number">
+                        01
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        HOME
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- 02 / ABOUT -->
+
+            <li style="--n:1">
+
+                <a href="profile2.html" class="shaw-editorial-row">
+
+                    <span class="shaw-editorial-number">
+                        02
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        ABOUT
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- =================================================
+                 03 / SERVICES ACCORDION
+                 ================================================= -->
+
+            <li style="--n:2">
+
+                <button
+                    type="button"
+                    class="shaw-editorial-row shaw-editorial-accordion"
+                    aria-controls="servicesPanel"
+                    aria-expanded="false"
+                >
+
+                    <span class="shaw-editorial-number">
+                        03
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        SERVICES
+                    </span>
+
+                    <span class="shaw-editorial-plus" aria-hidden="true">
+                        +
+                    </span>
+
+                </button>
+
+
+                <!-- SERVICES SUBMENU -->
+
+                <div
+                    id="servicesPanel"
+                    class="shaw-editorial-submenu"
+                >
+
+                    <div class="shaw-editorial-submenu-inner">
+
+                        <div class="shaw-editorial-submenu-links">
+
+                            <a href="services3.html" class="shaw-submenu-featured">
+
+                             <span>03.0</span>
+
+                             <span class="shaw-submenu-featured-text">
+                                   Explore All
+                             </span>
+
+                              </a>
+
+                            <a href="services3.html#service-01">
+                                <span>03.1</span>
+                                Residential Design
+                            </a>
+
+                            <a href="services3.html#service-02">
+                                <span>03.2</span>
+                                Commercial Design
+                            </a>
+
+                            <a href="services3.html#service-03">
+                                <span>03.3</span>
+                                Corporate Design
+                            </a>
+
+                            <a href="services3.html#service-04">
+                                <span>03.4</span>
+                                Custom Kitchen Design
+                            </a>
+
+                            <a href="services3.html#service-05">
+                                <span>03.5</span>
+                                Master Suite Design
+                            </a>
+
+                            <a href="services3.html#service-06">
+                                <span>03.6</span>
+                                Architectural Millwork
+                            </a>
+
+                            <a href="services3.html#service-07">
+                                <span>03.7</span>
+                                Atmospheric Lighting
+                            </a>
+
+                            <a href="services3.html#service-08">
+                                <span>03.8</span>
+                                Spa &amp; Bath Design
+                            </a>
+
+                            <a href="services3.html#service-09">
+                                <span>03.9</span>
+                                Material &amp; Texture Design
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </li>
+
+
+            <!-- =================================================
+                 04 / PROJECTS ACCORDION
+                 ================================================= -->
+
+            <li style="--n:3">
+
+                <button
+                    type="button"
+                    class="shaw-editorial-row shaw-editorial-accordion"
+                    aria-controls="projectsPanel"
+                    aria-expanded="false"
+                >
+
+                    <span class="shaw-editorial-number">
+                        04
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        PROJECTS
+                    </span>
+
+                    <span class="shaw-editorial-plus" aria-hidden="true">
+                        +
+                    </span>
+
+                </button>
+
+
+                <!-- PROJECTS SUBMENU -->
+
+                <div
+                    id="projectsPanel"
+                    class="shaw-editorial-submenu"
+                >
+
+                    <div class="shaw-editorial-submenu-inner">
+
+                        <div class="shaw-editorial-submenu-links">
+
+                            <a href="projects5.html" class="shaw-submenu-featured">
+
+                            <span>04.0</span>
+
+                            <span class="shaw-submenu-featured-text">
+                                  Explore AlL
+                            </span>
+
+                            </a>
+
+                            <a href="projects5.html#project-01">
+                                <span>04.1</span>
+                                Commercial Works
+                            </a>
+
+                            <a href="projects5.html#project-02">
+                                <span>04.2</span>
+                                Residential Works
+                            </a>
+
+                            <a href="projects5.html#project-03">
+                                <span>04.3</span>
+                                Corporate Works
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </li>
+
+
+            <!-- 05 / GALLERY -->
+
+            <li style="--n:4">
+
+                <a href="gallerry3.html" class="shaw-editorial-row">
+
+                    <span class="shaw-editorial-number">
+                        05
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        GALLERY
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- 06 / CONTACT -->
+
+            <li style="--n:5">
+
+                <a href="contact.html" class="shaw-editorial-row">
+
+                    <span class="shaw-editorial-number">
+                        06
+                    </span>
+
+                    <span class="shaw-editorial-title">
+                        CONTACT
+                    </span>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+<!-- =====================================================
+     NAVIGATION FOOTER
+     ===================================================== -->
+
+<div class="shaw-editorial-footer">
+
+    <div class="shaw-editorial-footer-label">
+        Architecture / Interiors / Design
+    </div>
+
+    <div class="shaw-editorial-journal">
+
+        <a href="journal.html" class="mobi-j-link">
+            visit our Journal &rarr;
+
+            
+        </a>
+
+    </div>
+
+</div>
+
+    </div>
+
+</nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- =========================================================
+       SECTION 1: HERO PINNED TITLE INTRO
+       ========================================================= -->
+  <section class="hero-lift-section" id="heroLiftSection">
+    <div class="text-center">
+      <h1 class="hero-giant-title" id="giantTitle">SHAW</h1>
+      <p class="hero-subtitle px-3">Architectural interior design</p>
+    </div>
+	
+    <!-- Animated Scroll Indicator & Downward Bracket -->
+    <div class="hero-scroll-indicator scroll-indicator-anim">
+      <span class="hero-scroll-text">Scroll</span>
+      <div class="hero-scroll-bracket"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 2: FULL-WIDTH CINEMATIC CAROUSEL (MOTION & IMAGERY)
+       ========================================================= -->
+  <div class="full-width-carousel d-sm-none">
+    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+      
+      <div class="container-sm">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+      </div>
+
+      <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <img src="build94.webp" class="d-block carousel-img-fit" alt="Raw Geometry">
+          <div class="carousel-overlay"></div>
+          <div class="carousel-caption carousel-caption-glass">
+            <h2 class="animate-title">RAW GEOMETRY MEETS REFINED FINISHES</h2>
+            <p class="fst-italic animate-desc">Interior &amp; luxury residential design</p>
+            <a href="projects5.html#project-01" class="btn btn-shaw-outline text-uppercase tracking-wider mt-5 animate-btn">Our Expertise</a>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <img src="build89.webp" class="d-block carousel-img-fit" alt="Light & Silence">
+          <div class="carousel-overlay"></div>
+          <div class="carousel-caption carousel-caption-glass">
+            <h2 class="animate-title">HARNESSING LIGHT, MATERIAL &amp; SILENCE.</h2>
+            <p class="fst-italic animate-desc">Crafting spaces that matter.</p>
+            <a href="projects5.html#project-02" class="btn btn-shaw-outline text-uppercase tracking-wider mt-5 animate-btn">Our Expertise</a>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <img src="build91.webp" class="d-block carousel-img-fit" alt="Generational Design">
+          <div class="carousel-overlay"></div>
+          <div class="carousel-caption carousel-caption-glass">
+            <h2 class="animate-title">BEYOND TRENDS &amp; DESIGNED FOR GENERATIONS.</h2>
+            <p class="fst-italic animate-desc">Built to last generations.</p>
+            <a href="projects5.html#project-03" class="btn btn-shaw-outline text-uppercase tracking-wider mt-5 animate-btn">Our Expertise</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-sm">
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+ 
+ 
+ 
+ 
+ <!-- =========================================================
+     DESKTOP ONLY (>= 576px): SHORTER 3-COLUMN CURTAIN LIFT
+     ========================================================= -->
+<section class="seq-lift-section d-none d-sm-block" id="sequentialLiftSection">
+  <div class="seq-grid">
+
+    <!-- COLUMN 1 -->
+    <div class="seq-col">
+      <div class="seq-col-link">
+        <div class="seq-cover seq-cover-1">
+          <span class="seq-cover-num fs-8 px-2 py-1"style="color:#9a9a9a;">01 / Commercial</span>
+        </div>
+        <img src="build94.webp" class="seq-img seq-img-1" alt="Residential Architecture">
+        <div class="seq-gradient-overlay"></div>
+        <div class="seq-caption seq-cap-1">
+           <span class="text-uppercase small   px-1 py-1" style="letter-spacing: 0.25em; font-size: 0.7rem; color:#f9f9f9; background-color:#5a5a5a;">01 / Commercial</span>
+          <h3 class="seq-txt text-white fw-light  mb-3 pt-3 lh-base">RAW GEOMETRY & <br>FINISHES</h3>
+          <div class="mt-3">
+            <a href="projects5.html#project-01" class="seq-btn-proj mt-2 ">Explore Project &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div class="seq-col">
+      <div class="seq-col-link">
+        <div class="seq-cover seq-cover-2">
+          <span class="seq-cover-num fs-8 px-2 py-1"style="color:#9a9a9a;">02 / Residential</span>
+        </div>
+        <img src="build89.webp" class="seq-img seq-img-2" alt="Interior Sanctuary">
+        <div class="seq-gradient-overlay"></div>
+        <div class="seq-caption seq-cap-2">
+          <span class="text-uppercase small   px-1 py-1" style="letter-spacing: 0.25em; font-size: 0.7rem; color:#f1f1f1; background-color:#5a5a5a;">02 / Residential</span>
+          <h3 class="seq-txt text-white fw-light  mb-3 pt-3 lh-base">Tactile Stone &amp;<br> Silence</h3>
+          <div class="mt-3">
+            <a href="projects5.html#project-02" class="seq-btn-proj mt-2">Explore Project &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div class="seq-col">
+      <div class="seq-col-link">
+        <div class="seq-cover seq-cover-3">
+          <span class="seq-cover-num fs-8 px-2 py-1"style="color:#9a9a9a;">03 / Corporate</span>
+        </div>
+        <img src="build91.webp" class="seq-img seq-img-3" alt="Bespoke Living">
+        <div class="seq-gradient-overlay"></div>
+        <div class="seq-caption seq-cap-2">
+          <span class="text-uppercase small   px-1 py-1" style="letter-spacing: 0.25em; font-size: 0.7rem; color:#f1f1f1; background-color:#5a5a5a;">03 / Corporate</span>
+          <h3 class="seq-txt text-white fw-light  mb-3 pt-3 lh-base">Designed For<br> Generations</h3>
+          <div class="mt-3">
+            <a href="projects5.html#project-03" class="seq-btn-proj mt-2">Explore Project &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+		
+		 
+  
+	
+		
+		
+		
+      </div>
+    </div>
+
+  </div>
+  
+ 
+  
+  
+  
+  
+</section>
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+
+
+
+<!-- =========================================================
+     INDEPENDENT STICKY INTRODUCTION SECTION
+     ========================================================= -->
+
+<div id="after-intro" class="container px-4 px-sm-3 py-3 py-md-5 mt-5 mb-5">
+
+    <div class="row align-items-start opacity-fade-block2">
+
+        <!-- LEFT STICKY LABEL -->
+        <div class="col-lg-3 mb-3 mb-lg-0">
+
+           <div class="project-sticky-inner2">
+            <span class="eye-tag-sml">
+              01 / intro
+            </span>
+			<span class = " gone-lg"> <div  class = "mt-3 ." style="width: 97%; height: 1px; background-color: rgba(33, 37, 41, 0.50);"></div> </span>
+          </div>
+
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="col-lg-8 scroll-reveal-group">
+
+            <h2 class="mn-pg-heading mb-4 scroll-word-reveal"
+                >
+
+                Where Architectural Form Meets the Art of Living
+
+            </h2>
+
+            <p class="mn-pg-txt scroll-word-reveal"
+               >
+
+                Our approach brings together architectural precision and thoughtful interior 
+				composition, creating <span class="word-highlight">environments defined by clarity,</span> texture, and atmosphere. 
+				From expansive residential settings to contemporary commercial spaces, every 
+				design explores the connection between structural expression, functional 
+				purpose, and the evolving experience of modern living.
+
+
+
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<hr class=" border-1 opacity-50 my-2 pb-4">
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <!-- =========================================================
+       SECTION 3: STORY & PARALLAX PULL-QUOTE (Sticky Scroll Effect)
+       ========================================================= -->
+  <div class="container my-3 py-sm-4 pt-3 pt-sm-5 pb-md-5 pb-3 mb-5 story-scroll-section" id="storySection" >
+    <div class="row align-items-start justify-content-center g-4 g-lg-5">
+      
+      <!-- Left Column: Longer Image -->
+      <div class="col-lg-6 story-img-col">
+        <div class="gsap-reveal-box" style="height: 100%;">
+          <img src="build136.webp" class="gsap-reveal-img story-tall-img" alt="Parallax Interior Showcase"> 
+        </div>
+      </div>
+
+     <!-- Right Column: Sticky Architectural Quote Block -->
+<div class="col-lg-5 story-text-col">
+  <div class="story-sticky-inner shaw-quote-block">
+    
+    <!-- Top Architectural Eyebrow & Hairline -->
+    <div class="shaw-quote-header pb-3 pb-md-4">
+      <span class="shaw-quote-tag">02 / Philosophy</span>
+      <span class="shaw-quote-rule" aria-hidden="true"></span>
+    </div>
+
+    <!-- Oversized Typographic Quote Mark (Replaces pngegg.png) -->
+   <span class="shaw-quote-glyph" aria-hidden="true">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9.5 4v6.6c0 4.9-3.1 8.4-7.6 9.4l-.8-1.8c2.1-.8 3.4-3.1 3.4-5H1.5V4H9.5zm13 0v6.6c0 4.9-3.1 8.4-7.6 9.4l-.8-1.8c2.1-.8 3.4-3.1 3.4-5H14.5V4H22.5z"/>
+  </svg>
+</span>
+
+    <blockquote class="shaw-blockquote mb-0">
+      <p class="shaw-quote-text pb-4">
+        We are bespoke interior architects; we curate the <span>subtle texture</span> of human living.
+      </p>
+
+      <footer class="shaw-quote-footer mt-3 mt-md-5 pt-4">
+        <span class="shaw-quote-dash" aria-hidden="true"></span>
+        <cite class="shaw-quote-cite fst-normal">Shaw Designs &mdash; Principal Studio</cite>
+      </footer>
+    </blockquote>
+
+  </div>
+</div>
+    </div>
+  </div>
+
+ 
+  
+  
+  
+  
+  
+  
+  
+  <!-- PARALLAX DIVIDER 2 (BUOYANT MASK + SCRUB) -->
+  <div class="container-fluid px-0 my-3 my-md-5 py-3">
+    <div class="parallax-section-3 parallax-divider-wrap d-flex align-items-center justify-content-center text-center text-white position-relative">
+      <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.28);"></div>
+      <div class="container-fluid position-relative px-1 py-4" style="z-index: 2;">
+        <span class="bg-transparent ">
+          <span class="mask-line-inner bg-transparent gsap-divider-buoyant">
+            <span class="editorial-label text-white d-inline-block ">Sanctuary of Calm</span>
+          </span>
+        </span>
+        <h2 class="text-white fw-light display-5 text-uppercase  mb-0">
+          
+            <span class="mask-line-inner bg-transparent gsap-divider-buoyant pt-3 ">Refined proportions for modern living</span>
+          
+        </h2>
+      </div>
+    </div>
+  </div>
+  
+  
+  
+  
+
+
+  
+  
+  
+  
+  
+  
+  
+
+
+  <!-- =========================================================
+       SECTION 5: CAPABILITIES (RESPONSIVE GSAP HORIZONTAL)
+       ========================================================= -->
+  <div class="pt-4 pb-4    ">
+    <span class="big-hd-kicker trigger1">our design Capabilities</span>
+    <h1 class="big-main-heading mb-3 text-center trigger1">EXPLORE OUR SERVICES</h1>
+    <div class="divider-line-dk mx-auto mt-3 trigger1"></div>
+  </div>
+
+ <div class="gsap-horizontal-wrapper overflow-hidden " id="gsapServicesSection">
+    <div class="gsap-pin-container">
+      <div class="gsap-horizontal-track d-flex gap-1 pt-5 px-3  " id="gsapServicesTrack">
+
+        <!-- Card 1 -->
+        <div class="scrolly-card-item flex-shrink-0">
+          <div class="card h-100 overflow-hidden border-0 gsap-service-card">
+            <a href="services3.html#service-01" class="text-decoration-none d-block h-100 d-flex flex-column">
+              <div class="position-relative overflow-hidden service-img-wrapper">
+                <img src="build121.webp" class="card-img-top w-100 object-fit-cover service-card-img gsap-service-img" alt="Residential Design">
+                <div class="img-hover-overlay d-flex flex-column justify-content-center align-items-center text-center p-4">
+                  <span class="fw-light text-dark d-block mb-3" style="font-size:3em;">01</span>
+                  <!--<h5 class="text-uppercase fs-6 tracking-wider text-dark mb-3">Residential Interior</h5>-->
+                  <span class="fs-6 fw-light fst-italic text-dark d-block mb-0 px-3">Comprehensive interior architectural design tailored for luxury residences.</span>
+                </div>
+              </div>
+              <div class="card-body p-4 bg-white d-flex flex-column flex-grow-1">
+                <h5 class="text-uppercase  exp-txt tracking-wider text-dark text-center mt-2 mb-4 tracking-wider">
+                  <span class="fw-medium text-dark d-inline d-sm-none me-1" style="font-size:1.2em;">01.</span>Residential Design
+                </h5>
+                <div class="divider-line-dk mx-auto mb-2"></div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="scrolly-card-item flex-shrink-0">
+          <div class="card h-100 overflow-hidden border-0 gsap-service-card">
+            <a href="services3.html#service-02" class="text-decoration-none d-block h-100 d-flex flex-column">
+              <div class="position-relative overflow-hidden service-img-wrapper">
+                <img src="build135.webp" class="card-img-top w-100 object-fit-cover service-card-img gsap-service-img" alt="Commercial Interior">
+                <div class="img-hover-overlay d-flex flex-column justify-content-center align-items-center text-center p-3">
+                  <span class="fw-light text-dark d-block mb-3" style="font-size:3em;">02</span>
+                  
+                  <span class="fs-6 fw-light fst-italic text-dark d-block mb-0 px-3">Curated design solutions for premium retail environments &amp; boutique hotels.</span>
+                </div>
+              </div>
+              <div class="card-body p-4 bg-white d-flex flex-column flex-grow-1">
+                <h5 class="text-uppercase exp-txt tracking-wider text-dark text-center mt-2 mb-4 tracking-wider">
+                  <span class="fw-medium text-dark d-inline d-sm-none me-1" style="font-size:1.2em;">02.</span>Commercial design
+                </h5>
+                <div class="divider-line-dk mx-auto mb-2"></div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="scrolly-card-item flex-shrink-0">
+          <div class="card h-100 overflow-hidden border-0 gsap-service-card">
+            <a href="services3.html#service-03" class="text-decoration-none d-block h-100 d-flex flex-column">
+              <div class="position-relative overflow-hidden service-img-wrapper">
+                <img src="build101.webp" class="card-img-top w-100 object-fit-cover service-card-img gsap-service-img" alt="Corporate Interior">
+                <div class="img-hover-overlay d-flex flex-column justify-content-center align-items-center text-center p-3">
+                  <span class="fw-light text-dark d-block mb-3" style="font-size:3em;">03</span>
+                 
+                  <span class="fs-6 fw-light fst-italic text-dark d-block mb-0 px-3">Elevated professional environments designed to inspire productivity.</span>
+                </div>
+              </div>
+              <div class="card-body p-4 bg-white d-flex flex-column flex-grow-1">
+                <h5 class="text-uppercase exp-txt tracking-wider text-dark text-center mt-2 mb-4 tracking-wider">
+                  <span class="fw-medium text-dark d-inline d-sm-none me-1" style="font-size:1.2em;">03.</span>Corporate design
+                </h5>
+                <div class="divider-line-dk mx-auto mb-2"></div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="scrolly-card-item flex-shrink-0">
+          <div class="card h-100 overflow-hidden border-0 gsap-service-card">
+            <a href="services3.html#service-04" class="text-decoration-none d-block h-100 d-flex flex-column">
+              <div class="position-relative overflow-hidden service-img-wrapper">
+                <img src="build170.webp" class="card-img-top w-100 object-fit-cover service-card-img gsap-service-img" alt="Custom Kitchen Design">
+                <div class="img-hover-overlay d-flex flex-column justify-content-center align-items-center text-center p-3">
+                  <span class="fw-light text-dark d-block mb-3" style="font-size:3em;">04</span>
+                 
+                  <span class="fs-6 fw-light fst-italic text-dark d-block mb-0 px-3">Architectural kitchen concepts merging state-of-the-art tech.</span>
+                </div>
+              </div>
+              <div class="card-body p-4 bg-white d-flex flex-column flex-grow-1">
+                <h5 class="text-uppercase exp-txt tracking-wider text-dark text-center mt-2 mb-4 tracking-wider">
+                  <span class="fw-medium text-dark d-inline d-sm-none me-1" style="font-size:1.2em;">04.</span>Kitchen Design
+                </h5>
+                <div class="divider-line-dk mx-auto mb-2"></div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="scrolly-card-item flex-shrink-0">
+          <div class="card h-100 overflow-hidden border-0 gsap-service-card">
+            <a href="services3.html#service-05" class="text-decoration-none d-block h-100 d-flex flex-column">
+              <div class="position-relative overflow-hidden service-img-wrapper">
+                <img src="build41.jpg" class="card-img-top w-100 object-fit-cover service-card-img gsap-service-img" alt="Master Suite Design">
+                <div class="img-hover-overlay d-flex flex-column justify-content-center align-items-center text-center p-3">
+                  <span class="fw-light text-dark d-block mb-3" style="font-size:3em;">05</span>
+                  
+                  <span class="fs-6 fw-light fst-italic text-dark d-block mb-0 px-3">Sanctuary-like private quarters and integrated luxury.</span>
+                </div>
+              </div>
+              <div class="card-body p-4 bg-white d-flex flex-column flex-grow-1">
+                <h5 class="text-uppercase exp-txt tracking-wider text-dark text-center mt-2 mb-4 tracking-wider">
+                 <span class="fw-medium text-dark d-inline d-sm-none me-1" style="font-size:1.2em;">05.</span>Master Suite Design
+                </h5>
+                <div class="divider-line-dk mx-auto mb-2"></div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="scrolly-card-item flex-shrink-0">
+          <div class="card h-100 overflow-hidden border-0 gsap-service-card">
+            <a href="services3.html#service-06" class="text-decoration-none d-block h-100 d-flex flex-column">
+              <div class="position-relative overflow-hidden service-img-wrapper">
+                <img src="build57.webp" class="card-img-top w-100 object-fit-cover service-card-img gsap-service-img" alt="Architectural Millwork">
+                <div class="img-hover-overlay d-flex flex-column justify-content-center align-items-center text-center p-3">
+                  <span class="fw-light text-dark d-block mb-3" style="font-size:3em;">06</span>
+                 
+                  <span class="fs-6 fw-light fst-italic text-dark d-block mb-0 px-3">Handcrafted woodwork and bespoke furniture pieces.</span>
+                </div>
+              </div>
+              <div class="card-body p-4 bg-white d-flex flex-column flex-grow-1">
+                <h5 class="text-uppercase exp-txt tracking-wider text-dark text-center mt-2 mb-4 tracking-wider">
+                      <span class="fw-medium text-dark d-inline d-sm-none me-1" style="font-size:1.2em;">06.</span>Handcrafted Millwork
+                </h5>
+                <div class="divider-line-dk mx-auto mb-2"></div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="scrolly-card-item flex-shrink-0">
+          <div class="card h-100 overflow-hidden border-0 gsap-service-card">
+            <a href="services3.html#service-07" class="text-decoration-none d-block h-100 d-flex flex-column">
+              <div class="position-relative overflow-hidden service-img-wrapper">
+                <img src="build62.jpg" class="card-img-top w-100 object-fit-cover service-card-img gsap-service-img" alt="Atmospheric Lighting">
+                <div class="img-hover-overlay d-flex flex-column justify-content-center align-items-center text-center p-3">
+                  <span class="fw-light text-dark d-block mb-3" style="font-size:3em;">07</span>
+                 
+                  <span class="fs-6 fw-light fst-italic text-dark d-block mb-0 px-3">Lighting designed to accentuate architectural features.</span>
+                </div>
+              </div>
+              <div class="card-body p-4 bg-white d-flex flex-column flex-grow-1">
+                <h5 class="text-uppercase exp-txt tracking-wider text-dark text-center mt-2 mb-4 tracking-wider">
+                  <span class="fw-medium text-dark d-inline d-sm-none me-1" style="font-size:1.2em;">07.</span>Atmospheric Lighting
+                </h5>
+                <div class="divider-line-dk mx-auto mb-2"></div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="scrolly-card-item flex-shrink-0">
+          <div class="card h-100 overflow-hidden border-0 gsap-service-card">
+            <a href="services3.html#service-08" class="text-decoration-none d-block h-100 d-flex flex-column">
+              <div class="position-relative overflow-hidden service-img-wrapper">
+                <img src="build171.webp" class="card-img-top w-100 object-fit-cover service-card-img gsap-service-img" alt="Spa & Bath Architecture">
+                <div class="img-hover-overlay d-flex flex-column justify-content-center align-items-center text-center p-3">
+                  <span class="fw-light text-dark d-block mb-3" style="font-size:3em;">08</span>
+                
+                  <span class="fs-6 fw-light fst-italic text-dark d-block mb-0 px-3">Spa-inspired wellness spaces featuring tactile organic stones.</span>
+                </div>
+              </div>
+              <div class="card-body p-4 bg-white d-flex flex-column flex-grow-1">
+                <h5 class="text-uppercase exp-txt tracking-wider text-dark text-center mt-2 mb-4 tracking-wider">
+                <span class="fw-medium text-dark d-inline d-sm-none me-1" style="font-size:1.2em;">08.</span>Spa &amp; Bath design
+                </h5>
+                <div class="divider-line-dk mx-auto mb-2"></div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="scrolly-card-item flex-shrink-0">
+          <div class="card h-100 overflow-hidden border-0 gsap-service-card">
+            <a href="services3.html#service-09" class="text-decoration-none d-block h-100 d-flex flex-column">
+              <div class="position-relative overflow-hidden service-img-wrapper">
+                <img src="build103.webp" class="card-img-top w-100 object-fit-cover service-card-img gsap-service-img" alt="Material & Texture Design">
+                <div class="img-hover-overlay d-flex flex-column justify-content-center align-items-center text-center p-3">
+                  <span class="fw-light text-dark d-block mb-3" style="font-size:3em;">09</span>
+                 
+                  <span class="fs-6 fw-light fst-italic text-dark d-block mb-0 px-3">Expert curation of tactile palettes and luxury textiles.</span>
+                </div>
+              </div>
+              <div class="card-body p-4 bg-white d-flex flex-column flex-grow-1">
+                <h5 class="text-uppercase exp-txt tracking-wider text-dark text-center mt-2 mb-4 tracking-wider">
+                 <span class="fw-medium text-dark d-inline d-sm-none me-1" style="font-size:1.2em;">09.</span>Material &amp; Texture Design
+                </h5>
+                <div class="divider-line-dk mx-auto mb-2"></div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+      <div class="shaw-services-scrubber">
+        <label for="shawServicesRange">DRAG TO EXPLORE SERVICES</label>
+        <input type="range" id="shawServicesRange" min="0" max="1000" value="0" aria-label="Navigate the nine services">
+      </div>
+    </div>
+  </div>
+
+
+  
+  
+  
+ 
+ 
+  
+  
+  
+  
+
+ <!-- =========================================================
+     OUR COMMITMENT / EXCELLENCE SECTION
+     ========================================================= -->
+
+<section class="excellence-section py-3 text-white ">
+
+
+  <div class="text-center mb-5 mt-5">
+
+            <span class="text-uppercase text-white-50 fs-8 tracking-widest d-block mb-3 trigger1">
+                Our Commitment
+            </span>
+
+            <h2 class="fw-medium text-uppercase tracking-wider fs-2 text-white lh-base trigger1">
+                We Pride Ourselves On Excellence
+            </h2>
+
+            <div class="divider-line mx-auto mt-4 trigger1"></div>
+
+        </div>
+
+<hr class="  border-1 opacity-25 my-2 trigger1">
+
+
+
+    <div class="container py-3">
+
+        <!-- SECTION HEADING -->
+      
+        <!-- EXCELLENCE FEATURES -->
+        <div class="row g-4 g-lg-5 mb-2">
+
+            <!-- 01 / CONSIDERED EXPERTISE -->
+            <div class="col-md-4">
+
+                <div class="feature-box p-4 h-100">
+
+                    <span class="excellence-number trigger1">
+                        01
+                    </span>
+
+                    <h4 class="excellence-heading text-uppercase fs-6 fw-medium tracking-wider text-white trigger1">
+                        Considered Expertise
+                    </h4>
+
+                    <p class="text-white-50 small lh-lg mb-0 trigger1">
+                        A multidisciplinary approach shaped by experience,
+                        creative insight, and a deep understanding of how
+                        people inhabit spaces.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- 02 / PRECISION IN EVERY DETAIL -->
+            <div class="col-md-4">
+
+                <div class="feature-box p-4 h-100">
+
+                    <span class="excellence-number trigger1">
+                        02
+                    </span>
+
+                    <h4 class="excellence-heading text-uppercase fs-6 fw-medium tracking-wider text-white trigger1">
+                        Precision in Every Detail
+                    </h4>
+
+                    <p class="text-white-50 small lh-lg mb-0 trigger1">
+                        From spatial planning and material selection to
+                        bespoke furnishings and final finishes, every
+                        element is thoughtfully resolved.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- 03 / DESIGN WITH INTENTION -->
+            <div class="col-md-4">
+
+                <div class="feature-box p-4 h-100">
+
+                    <span class="excellence-number trigger1">
+                        03
+                    </span>
+
+                    <h4 class="excellence-heading text-uppercase fs-6 fw-medium tracking-wider text-white trigger1">
+                        Design with Intention
+                    </h4>
+
+                    <p class="text-white-50 small lh-lg mb-0 trigger1">
+                        Timeless interiors guided by proportion,
+                        materiality, and purpose, creating spaces
+                        that feel personal, enduring, and distinctly yours.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ <!-- =========================================================
+       SECTION 7: FEATURED PROJECTS (STICKY SCROLL NARRATIVE)
+       ========================================================= -->
+  <div class=" pt-5 pb-2 pb-md-2 mt-4  ">
+    <span class="big-hd-kicker trigger1">interior & architectural works</span>
+    <h1 class="big-main-heading  mb-3 text-center trigger1">Featured Projects</h1>
+    <div class="divider-line-dk mx-auto mt-3 mb-5 trigger1"></div>
+  </div>
+  
+  
+  <hr class="  border-1 opacity-50 my-2">
+  
+  
+
+  <div class="container my-3 pt-5 pt-md-5 ">
+
+   <!-- === PROJECT ROW EXAMPLE === -->
+   <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-2 mb-md-5 pb-2 pb-md-5  opacity-fade-block">
+      
+      <!-- Image Column -->
+     <div class="col-lg-7 order-1 order-lg-1 mb-3 mb-md-2">
+  <div class="gsap-reveal-box">
+    <a href="projects5.html#project-01" class="shaw-project-img-link d-block" data-cursor-label="view project">
+      <img src="build101.webp" class="img-fluid w-100 gsap-reveal-img project-tall-img" style="filter: brightness(0.90);" alt="The Concrete Monolith">
+    </a>
+  </div>
+</div>
+
+      <!-- Text Block Column -->
+      <div class="col-lg-5 order-2 order-lg-2">
+  <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
+    <span class="text-uppercase text-white trigger1 fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">Commercial</span>
+    <h3 class="home-hd mb-4 mt-4 trigger1">The Geometric Pavilion</h3>
+
+    <p class="shaw-project-desc trigger1">
+    The building presents a striking composition of angular geometry, reflective glazing, and carefully articulated metallic surfaces. 
+	Its dramatic roofline establishes a strong architectural identity&hellip;
+    </p>
+
+<div>
+      <a href="projects5.html#project-01" class="text-link trigger1 mb-4">[ View This Project ]</a>
+	  
+	  
+	  
+    </div>
+
+
+    <dl class="shaw-project-specs trigger1 mt-5">
+      <div class="shaw-project-specs__row">
+        <dt>Location</dt>
+        <dd>Cape Town, SA</dd>
+      </div>
+      <div class="shaw-project-specs__row">
+        <dt>Completed</dt>
+        <dd>2025</dd>
+      </div>
+      <div class="shaw-project-specs__row">
+        <dt>Area</dt>
+        <dd>650 m²</dd>
+      </div>
+    </dl>
+
+    
+  </div>
+</div>
+
+    </div>
+
+</div>
+
+
+
+
+   <!-- PARALLAX DIVIDER 2 (BUOYANT MASK + SCRUB) -->
+  <div class="container-fluid px-0 my-3 my-md-5 py-3">
+    <div class="parallax-section-1 parallax-divider-wrap d-flex align-items-center justify-content-center text-center text-white position-relative">
+      <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.28);"></div>
+      <div class="container-fluid position-relative px-1 py-4" style="z-index: 2;">
+        <span class=" bg-transparent ">
+          <span class="mask-line-inner bg-transparent gsap-divider-buoyant">
+            <span class="editorial-label text-white d-inline-block ">Beyond the Structure</span>
+          </span>
+        </span>
+        <h2 class="text-white fw-light display-5 text-uppercase  mb-0">
+         
+            <span class="mask-line-inner bg-transparent gsap-divider-buoyant pt-3 ">Architecture That Transcends Form</span>
+         
+        </h2>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+<div class="container my-3 pt-4 pt-md-5">
+
+
+<!-- === PROJECT ROW EXAMPLE === -->
+    <div class="row align-items-start justify-content-center g-0 g-md-4 g-lg-5 mb-3 mb-md-5 pb-md-5 pb-3  opacity-fade-block">
+      
+      <!-- Text Block Column -->
+     <div class="col-lg-5 order-2 order-lg-1">
+  <div class="project-sticky-inner pt-3 pt-md-0 px-2 px-md-0">
+    <span class="text-uppercase text-white trigger1 fw-medium" style="font-size: 0.7rem; letter-spacing: 0.25em; padding:4px 8px; background-color:#6a6a6a;">Corporate</span>
+    <h3 class="home-hd mb-4 mt-4 trigger1">The Glass Pavilion</h3>
+
+    <p class="shaw-project-desc trigger1">
+      A striking composition of reflective glass and precise geometric lines defines the building's architectural identity. 
+	  The tower rises as a sculptural volume, its mirrored surfaces capturing the shifting sky&hellip; 
+	  
+    </p>
+
+
+ <div>
+      <a href="projects5.html#project-03" class="text-link trigger1 mb-4">[ View This Project ]</a>
+    </div>
+
+
+
+    <dl class="shaw-project-specs trigger1 mt-5">
+      <div class="shaw-project-specs__row">
+        <dt>Location</dt>
+        <dd>Johannesburg, SA</dd>
+      </div>
+      <div class="shaw-project-specs__row">
+        <dt>Completed</dt>
+        <dd>2026</dd>
+      </div>
+      <div class="shaw-project-specs__row">
+        <dt>Area</dt>
+        <dd>820 m²</dd>
+      </div>
+    </dl>
+
+   
+  </div>
+</div>
+
+      <!-- Image Column -->
+     <div class="col-lg-7 order-1 order-lg-2 mb-3 mb-md-2">
+  <div class="gsap-reveal-box">
+    <a href="projects5.html#project-03" class="shaw-project-img-link d-block" data-cursor-label="View Project">
+      <img src="build151.webp" class="img-fluid w-100 gsap-reveal-img project-tall-img" style="filter: brightness(0.90);" alt="The Glass Pavilion">
+    </a>
+  </div>
+</div>
+
+    </div>
+  
+  </div>
+  
+  
+ 
+  
+  
+  
+<div class="shaw-click-cursor" id="shawClickCursor" aria-hidden="true">
+  <span class="shaw-click-cursor__bracket" >[</span>
+  <span class="shaw-click-cursor__label">
+    <span class="cursor-ticker-track">
+        <span class="cursor-ticker-text">View Project</span>
+    </span>
+</span>
+  <span class="shaw-click-cursor__bracket">]</span>
+</div>
+  
+  
+  
+  
+  
+  
+  
+
+
+
+
+
+
+<!--<hr class="border-1 opacity-50 ">-->
+
+
+
+<div class="shaw-word-divider shaw-word-divider--stacked shaw-word-divider--compact gsap-word-divider">
+  <!-- Track 1: 01 - 04 (Left) -->
+  <div class="shaw-word-divider__viewport">
+    <div class="shaw-word-divider__track shaw-word-divider__track--left" style="--marquee-duration: 26s;">
+
+      <div class="shaw-word-divider__group">
+        <div class="shaw-word-divider__item" data-image="build174.jpg">
+          <span class="shaw-word-divider__idx">04</span>
+          <span class="shaw-word-divider__word">Kitchen Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">precision in form</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build137.webp">
+          <span class="shaw-word-divider__idx">03</span>
+          <span class="shaw-word-divider__word">Corporate</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">built for focus</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build91.webp">
+          <span class="shaw-word-divider__idx">02</span>
+          <span class="shaw-word-divider__word">Commercial</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">crafted to endure</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build92.webp">
+          <span class="shaw-word-divider__idx">01</span>
+          <span class="shaw-word-divider__word">Residential</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">crafted for living</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+      </div>
+
+      <div class="shaw-word-divider__group">
+        <div class="shaw-word-divider__item" data-image="build174.jpg">
+          <span class="shaw-word-divider__idx">04</span>
+          <span class="shaw-word-divider__word">Kitchen Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">precision in form</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build137.webp">
+          <span class="shaw-word-divider__idx">03</span>
+          <span class="shaw-word-divider__word">Corporate</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">built for focus</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build91.webp">
+          <span class="shaw-word-divider__idx">02</span>
+          <span class="shaw-word-divider__word">Commercial</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">crafted to endure</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build92.webp">
+          <span class="shaw-word-divider__idx">01</span>
+          <span class="shaw-word-divider__word">Residential</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">crafted for living</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Track 2: 05 - 09 (Right / Reverse) -->
+  <div class="shaw-word-divider__viewport shaw-word-divider__viewport--second">
+    <div class="shaw-word-divider__track shaw-word-divider__track--reverse" style="--marquee-duration: 22s;">
+
+      <div class="shaw-word-divider__group">
+        <div class="shaw-word-divider__item" data-image="build165avif.avif">
+          <span class="shaw-word-divider__idx">05</span>
+          <span class="shaw-word-divider__word">Suite Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">private sanctuary</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build161.webp">
+          <span class="shaw-word-divider__idx">06</span>
+          <span class="shaw-word-divider__word">Handcrafted Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">shaped by hand</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build113.webp">
+          <span class="shaw-word-divider__idx">07</span>
+          <span class="shaw-word-divider__word">Lighting Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">sculpted in light</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build54.jpg">
+          <span class="shaw-word-divider__idx">08</span>
+          <span class="shaw-word-divider__word">Spa & Bath Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">carved in stone</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build117.webp">
+          <span class="shaw-word-divider__idx">09</span>
+          <span class="shaw-word-divider__word">Material Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">built for time</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+      </div>
+
+     <div class="shaw-word-divider__group">
+        <div class="shaw-word-divider__item" data-image="build165avif.avif">
+          <span class="shaw-word-divider__idx">05</span>
+          <span class="shaw-word-divider__word">Suite Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">private sanctuary</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build161.webp">
+          <span class="shaw-word-divider__idx">06</span>
+          <span class="shaw-word-divider__word">Handcrafted Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">shaped by hand</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build113.webp">
+          <span class="shaw-word-divider__idx">07</span>
+          <span class="shaw-word-divider__word">Lighting Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">sculpted in light</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build54.jpg">
+          <span class="shaw-word-divider__idx">08</span>
+          <span class="shaw-word-divider__word">Spa & Bath Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">carved in stone</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+
+        <div class="shaw-word-divider__item" data-image="build117.webp">
+          <span class="shaw-word-divider__idx">09</span>
+          <span class="shaw-word-divider__word">Material Design</span>
+          <span class="shaw-word-divider__word shaw-word-divider__word--italic">built for time</span>
+        </div>
+        <span class="shaw-word-divider__sep" aria-hidden="true"></span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!--<hr class="border-1 opacity-50 ">-->
+
+
+
+
+
+
+
+ 
+
+  <!-- =========================================================
+       SECTION 9: COMPLETED WORK PROJECTS (FLUSH IMAGE GRID)
+       ========================================================= -->
+  <div class="container-fluid p-0 my-4">
+    <div class="pt-5 my-4">
+      <span class="big-hd-kicker trigger1">our spatial portfolio</span>
+      <h1 class="big-main-heading mb-3 text-center trigger1">Our Completed Projects</h1>
+      <div class="divider-line-dk mx-auto mt-3 mb-5 trigger1"></div>
+    </div>
+
+    <div class="row g-0 pt-4 t-5 trigger1">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="recent-work-card position-relative overflow-hidden">
+          <img src="build64.jpg" class="w-100 recent-work-img" alt="Project 1" style="height: 330px; object-fit: cover;">
+          <div class="recent-work-overlay d-flex flex-column justify-content-between align-items-center p-4 text-center">
+            <span class="category-tag text-uppercase fw-semibold">Residential</span>
+            <div class="overlay-content d-flex flex-column align-items-center w-100">
+              <h5 class="project-title fw-bold proj-text-hd text-white mb-2">Blue Estsate</h5>
+              <p class="project-desc text-white-50 small mb-4">Immersive sensory winelands dining.</p>
+              <a href="gallerry3.html#Blue-Suite" class="btn-view-proj mb-3">View Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="recent-work-card position-relative overflow-hidden">
+          <img src="build54.jpg" class="w-100 recent-work-img" alt="Project 2" style="height: 330px; object-fit: cover;">
+          <div class="recent-work-overlay d-flex flex-column justify-content-between align-items-center p-4 text-center">
+            <span class="category-tag text-uppercase fw-semibold">Corporate</span>
+            <div class="overlay-content d-flex flex-column align-items-center w-100">
+              <h5 class="project-title fw-bold proj-text-hd text-white mb-2">Private Vanity</h5>
+              <p class="project-desc text-white-50 small mb-4">18th century Cape Dutch restoration.</p>
+              <a href="gallerry3.html#Private-Vanity" class="btn-view-proj mb-3">View Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="recent-work-card position-relative overflow-hidden">
+          <img src="build13.jpg" class="w-100 recent-work-img" alt="Project 3" style="height: 330px; object-fit: cover;">
+          <div class="recent-work-overlay d-flex flex-column justify-content-between align-items-center p-4 text-center">
+            <span class="category-tag text-uppercase fw-semibold">Commercial</span>
+            <div class="overlay-content d-flex flex-column align-items-center w-100">
+              <h5 class="project-title fw-bold proj-text-hd text-white mb-2">Atrium Lounge</h5>
+              <p class="project-desc text-white-50 small mb-4">Frameless glass spatial design.</p>
+              <a href="gallerry3.html#Atrium-Lounge" class="btn-view-proj mb-3">View Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="recent-work-card position-relative overflow-hidden">
+          <img src="build35.jpg" class="w-100 recent-work-img" alt="Project 4" style="height: 330px; object-fit: cover;">
+          <div class="recent-work-overlay d-flex flex-column justify-content-between align-items-center p-4 text-center">
+            <span class="category-tag text-uppercase fw-semibold">Residential</span>
+            <div class="overlay-content d-flex flex-column align-items-center w-100">
+              <h5 class="project-title fw-bold proj-text-hd text-white mb-2">Urban Tower</h5>
+              <p class="project-desc text-white-50 small mb-4">Eco-friendly corporate facades.</p>
+              <a href="gallerry3.html#yellow-lounge" class="btn-view-proj mb-3">View Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="recent-work-card position-relative overflow-hidden">
+          <img src="build41.jpg" class="w-100 recent-work-img" alt="Project 5" style="height: 330px; object-fit: cover;">
+          <div class="recent-work-overlay d-flex flex-column justify-content-between align-items-center p-4 text-center">
+            <span class="category-tag text-uppercase fw-semibold">Residential</span>
+            <div class="overlay-content d-flex flex-column align-items-center w-100">
+              <h5 class="project-title fw-bold proj-text-hd text-white mb-2">Burgundy Suite</h5>
+              <p class="project-desc text-white-50 small mb-4">Smart ambient light styling.</p>
+              <a href="gallerry3.html#maroon-suite" class="btn-view-proj mb-3">View Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="recent-work-card position-relative overflow-hidden">
+          <img src="build62.jpg" class="w-100 recent-work-img" alt="Project 6" style="height: 330px; object-fit: cover;">
+          <div class="recent-work-overlay d-flex flex-column justify-content-between align-items-center p-4 text-center">
+            <span class="category-tag text-uppercase fw-semibold">Residential</span>
+            <div class="overlay-content d-flex flex-column align-items-center w-100">
+              <h5 class="project-title fw-bold text-white proj-text-hd mb-2">Master Suite Sanctuary</h5>
+              <p class="project-desc text-white-50 small mb-4">Sustainable steel framework.</p>
+              <a href="gallerry3.html#master-suite" class="btn-view-proj mb-3">View Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+
+
+
+
+<!-- =========================================================
+       SECTION 10: STUDIO JOURNAL FEED & SLIDER
+       ========================================================= -->
+  <div class="pt-4 my-5 pb-3">
+    <span class="big-hd-kicker trigger1">Essays, Field Notes &amp; Monographs</span>
+    <h1 class="big-main-heading mb-3 text-center trigger1">Journal &amp; News</h1>
+    <div class="divider-line-dk mx-auto mt-3  trigger1"></div>
+  </div>
+
+  <hr class="border-1 opacity-50 my-4 trigger1">
+
+  <div class="shaw-testimonial-section pb-5 mt-5 my-3">
+    <div class="container trigger1">
+      <div class="row justify-content-center">
+        <div class="col-12">
+          <div class="shaw-carousel-wrapper bg-white p-3  position-relative " id="shawSwipeContainer" style="overflow: hidden !important; width: 100%;">
+            <div class="shaw-track" id="shawTrack">
+
+              <!-- Slide 1 -->
+              <div class="shaw-slide shaw-active">
+                <div class="row align-items-center g-4 g-lg-5">
+                  <div class="col-lg-6">
+                    <div class="shaw-img-box shadow-sm position-relative">
+                      <img src="jnl1.jpg" alt="Monolithic Travertine Residence" class="img-fluid shaw-main-img">
+                      <div class="position-absolute bottom-0 start-0 w-100 p-3 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);">
+                        <span class="text-uppercase   "style = "background-color:#ad2a21; padding:3px 6px; font-size:0.75em;  ">01 / vol. 01  /  projects</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-6">
+                    <div class="testimonial-content-wrap ps-lg-3">
+                      <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="shaw-quote-mark">“</div>
+                        <span class="text-uppercase text-muted fs-9 tracking-widest fw-semibold">vol. 01 &nbsp;/&nbsp; projects</span>
+                      </div>
+                      <div class="text-lowercase text-secondary fs-8 tracking-wider fw-medium mb-3">
+                        cape town studio &nbsp;&bull;&nbsp; november 2026
+                      </div>
+                      <h3 class=" journal-heading-font  text-dark text-uppercase mb-3 tracking-wider " style="line-height: 1.35;">Introducing SHAW Magazine: The Launch of a New Design Publication</h3>
+                      <p class="text-secondary mb-0 trigger1" style="font-size: 1.05rem; line-height: 1.8;">
+                        The inaugural edition of SHAW Magazine marks the beginning of a new editorial platform dedicated to architecture, design culture, visual storytelling, and the ideas shaping the contemporary built environment.
+                      </p>
+                      <button type="button" class="btn btn-link p-0 text-start border-0 bg-transparent  text-uppercase tracking-wider fs-8 journal-open-btn mt-4 text-link bracket-link trigger1" data-bs-toggle="modal" data-bs-target="#journalReaderModal" data-journal-id="0">
+                        [ Read Journal Entry ]
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="shaw-slide">
+                <div class="row align-items-center g-4 g-lg-5">
+                  <div class="col-lg-6">
+                    <div class="shaw-img-box shadow-sm position-relative">
+                      <img src="art2.jpg" alt="SHAW Interiors Studio" class="img-fluid shaw-main-img">
+                      <div class="position-absolute bottom-0 start-0 w-100 p-3 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);">
+                        <span class="text-uppercase   "style = "background-color:#ad2a21; padding:3px 6px; font-size:0.75em;  ">02 / vol. 02  /  studio</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-6">
+                    <div class="testimonial-content-wrap ps-lg-2">
+                      <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="shaw-quote-mark">“</div>
+                        <span class="text-uppercase text-muted fs-9 tracking-widest fw-semibold">vol. 02 &nbsp;/&nbsp; studio</span>
+                      </div>
+                      <div class="text-lowercase text-secondary fs-8 tracking-wider fw-medium mb-3">
+                        johannesburg desk &nbsp;&bull;&nbsp; october 2026
+                      </div>
+                      <h3 class=" journal-heading-font  text-dark text-uppercase mb-3 tracking-wider " style="line-height: 1.35;">SHAPING TIMELESS SPACES ACROSS SOUTHERN AFRICA AND BEYOND</h3>
+                      <p class="text-secondary mb-0 trigger1" style="font-size: 1.05rem; line-height: 1.8;">
+                        With roots in Cape Town and Johannesburg, our multidisciplinary practice combines architectural restraint, bespoke fabrication, and people-centred spatial calm.
+                      </p>
+                      <button type="button" class="btn btn-link p-0 text-start border-0 bg-transparent  text-uppercase tracking-wider fs-8 journal-open-btn mt-4 text-link  bracket-link trigger1" data-bs-toggle="modal" data-bs-target="#journalReaderModal" data-journal-id="1">
+                        [ Read Journal Entry ]
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3 -->
+              <div class="shaw-slide">
+                <div class="row align-items-center g-4 g-lg-5">
+                  <div class="col-lg-6">
+                    <div class="shaw-img-box shadow-sm position-relative">
+                      <img src="jnl4.png" alt="Tactile Honesty & Hand-Trowelled Finishes" class="img-fluid shaw-main-img">
+                      <div class="position-absolute bottom-0 start-0 w-100 p-3 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);">
+                        <span class="text-uppercase   "style = "background-color:#ad2a21; padding:3px 6px; font-size:0.75em;  ">03 / vol. 03  /  insights</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-6">
+                    <div class="testimonial-content-wrap ps-lg-3">
+                      <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="shaw-quote-mark">“</div>
+                        <span class="text-uppercase text-muted fs-9 tracking-widest fw-semibold">vol. 03 &nbsp;/&nbsp; insights</span>
+                      </div>
+                      <div class="text-lowercase text-secondary fs-8 tracking-wider fw-medium mb-3">
+                        materiality lab &nbsp;&bull;&nbsp; september 2026
+                      </div>
+                     <h3 class=" journal-heading-font  text-dark text-uppercase mb-3 tracking-wider " style="line-height: 1.35;">TACTILE HONESTY AND HAND-TROWWELLED FINISHES IN MODERN INTERIORS</h3>
+                      <p class="text-secondary mb-0 trigger1" style="font-size: 1.05rem; line-height: 1.8;">
+                        Collaborating directly with master stone masons and metalworkers allows raw lime plasters and patinated bronze to define the true atmosphere of a room.
+                      </p>
+                      <button type="button" class="btn btn-link p-0 text-start border-0 bg-transparent  text-uppercase tracking-wider fs-8 journal-open-btn mt-4 text-link bracket-link trigger1" data-bs-toggle="modal" data-bs-target="#journalReaderModal" data-journal-id="2">
+                        [ Read Journal Entry ]
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 4 -->
+              <div class="shaw-slide">
+                <div class="row align-items-center g-4 g-lg-5">
+                  <div class="col-lg-6">
+                    <div class="shaw-img-box shadow-sm position-relative">
+                      <img src="jnl2.jpg" alt="Global Turnkey Commissions" class="img-fluid shaw-main-img">
+                      <div class="position-absolute bottom-0 start-0 w-100 p-3 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);">
+                        <span class="text-uppercase   "style = "background-color:#ad2a21; padding:3px 6px; font-size:0.75em;  ">04 / vol. 04  /  insights</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-6">
+                    <div class="testimonial-content-wrap ps-lg-3">
+                      <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="shaw-quote-mark">“</div>
+                        <span class="text-uppercase text-muted fs-9 tracking-widest fw-semibold">vol. 04 &nbsp;/&nbsp; insights</span>
+                      </div>
+                      <div class="text-lowercase text-secondary fs-8 tracking-wider fw-medium mb-3">
+                        international desk &nbsp;&bull;&nbsp; august 2026
+                      </div>
+                     <h3 class=" journal-heading-font  text-dark text-uppercase mb-3 tracking-wider " style="line-height: 1.35;">BEYOND BORDERS: CURATING TURNKEY PRIVATE COMMISSIONS GLOBALLY</h3>
+                      <p class="text-secondary mb-0 trigger1" style="font-size: 1.05rem; line-height: 1.8;">
+                        In this reflection, we unpack how a studio deeply rooted in South African materiality translates contextual architecture for international residences.
+                      </p>
+                      <button type="button" class="btn btn-link p-0 text-start border-0 bg-transparent text-uppercase text-link tracking-wider fs-8 journal-open-btn mt-4 bracket-link trigger1" data-bs-toggle="modal" data-bs-target="#journalReaderModal" data-journal-id="3">
+                        [ Read Journal Entry ]
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- NAVIGATION CONTROLS & ARCHIVE LINK -->
+          <div class=" mt-4 pt-2 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-5 px-3">
+            <div class="d-flex align-items-center gap-3">
+              <button class="shaw-nav-dot active" data-index="0" aria-label="Slide 1"></button>
+              <button class="shaw-nav-dot" data-index="1" aria-label="Slide 2"></button>
+              <button class="shaw-nav-dot" data-index="2" aria-label="Slide 3"></button>
+              <button class="shaw-nav-dot" data-index="3" aria-label="Slide 4"></button>
+            </div>
+            <div>
+              <a href="journal.html" class="text-dark text-uppercase tracking-wider fs-8 fw-bold text-decoration-none text-link bracket-link">[ View All Journal Entries ]</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JOURNAL ARTICLE MODAL READER (BOOTSTRAP 5)
+       ========================================================= -->
+  <div class="modal fade" id="journalReaderModal" tabindex="-1" aria-labelledby="journalModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content rounded-0 border-0 shadow-lg bg-white">
+        <div class="modal-header border-bottom px-4 px-lg-5 py-3">
+          <span id="journalModalMeta" class="text-uppercase text-muted fs-9 tracking-widest fw-semibold">vol. 01 / projects</span>
+          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 p-lg-5">
+          <div class="mb-4" style="max-height: 360px; overflow: hidden;">
+            <img id="journalModalImg" src="art1.jpg" alt="" class="w-100 object-fit-cover" style="height: 340px;">
+          </div>
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span id="journalModalAuthor" class="text-uppercase text-muted fs-8 tracking-wider fw-bold">SHAW Interiors Editorial Desk</span>
+            <span id="journalModalReadTime" class="text-uppercase text-muted fs-8 tracking-wider">4 Min Read</span>
+          </div>
+          <h3 id="journalModalTitle" class="journal-heading-font mb-4 text-dark text-uppercase mb-3 tracking-wider fs-4"></h3>
+          <div id="journalModalBody" class="text-secondary" style="font-size: 1.05rem; line-height: 1.85;"></div>
+        </div>
+        <div class="modal-footer border-top px-4 px-lg-5 py-3 d-flex justify-content-between">
+          <button type="button" class="btn btn-outline-dark rounded-0 px-3 py-2 text-uppercase fs-8 tracking-wider" id="journalPrevBtn">Prev</button>
+          <button type="button" class="btn btn-outline-dark rounded-0 px-3 py-2 text-uppercase fs-8 tracking-wider" id="journalNextBtn">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+ <link rel="stylesheet" href="journal-section.css">
+
+
+<script src="journal-section.js"></script>
+
+
+
+
+
+
+
+
+<div class="shaw-hud-preview" id="shawHudPreview" aria-hidden="true">
+  <!--<svg class="shaw-hud-preview__line" width="44" height="44" viewBox="0 0 44 44" fill="none">
+    <circle class="shaw-hud-preview__dot" cx="2" cy="42" r="2" fill="#808080" />
+    <line class="shaw-hud-preview__seg" x1="2" y1="42" x2="44" y2="0" stroke="#808080" stroke-width="1.5" />
+  </svg>-->
+
+  <div class="shaw-hud-preview__card">
+    <span class="shaw-hud-corner shaw-hud-corner--tl"></span>
+    <span class="shaw-hud-corner shaw-hud-corner--tr"></span>
+    <span class="shaw-hud-corner shaw-hud-corner--bl"></span>
+    <span class="shaw-hud-corner shaw-hud-corner--br"></span>
+    <img src="" alt="" id="shawHudPreviewImg">
+  </div>
+</div>
+
+
+<script src="ticker-image.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+   <!-- =========================================================
+     SECTION 8: SHAW DESIGNS EDITORIAL FOOTER
+     ========================================================= -->
+
+<div id="contact" class="shaw-footer-shell px-3  px-sm-0">
+
+    <footer class="shaw-footer text-white">
+
+        <div class="container">
+
+
+            <!-- =====================================================
+                 1. EDITORIAL INTRODUCTION
+                 ===================================================== -->
+
+            <div class="shaw-footer-intro">
+
+               
+
+                    <span class="shaw-footer-buoyant shaw-footer-eyebrow">
+                        SHAW designs / LET'S CONNECT
+                    </span>
+
+                
+
+
+                <h2>
+
+                    
+
+                        <span class="shaw-footer-buoyant">
+                            Let's shape something
+                        </span>
+
+                    
+
+                   
+
+                        <span class="shaw-footer-buoyant">
+                            extraordinary.
+                        </span>
+
+                    
+
+                </h2>
+
+
+                <p class="shaw-footer-mask">
+
+                    <span class="shaw-footer-buoyant">
+                        Every considered space begins with a conversation.
+                        Share your vision and let's explore what is possible.
+                    </span>
+
+                </p>
+
+            </div>
+
+
+            <!-- FULL-WIDTH DIVIDER -->
+
+            <div class="shaw-footer-rule"></div>
+
+
+            <!-- =====================================================
+                 2. STUDIOS AND PROJECT ENQUIRY
+                 ===================================================== -->
+
+            <div class="row g-5 shaw-footer-main">
+
+
+                <!-- =================================================
+                     CAPE TOWN AND JOHANNESBURG STUDIOS
+                     ================================================= -->
+
+                <div class="col-lg-5 order-2 order-lg-1">
+
+                    <h3 class="shaw-footer-section-title">
+                        01&nbsp; /&nbsp; Our Studios
+                    </h3>
+
+
+                    <div class="row g-4">
+
+
+                        <!-- CAPE TOWN -->
+
+                        <div class="col-sm-6 col-lg-12">
+
+                            <h4 class="shaw-footer-studio">
+                                Cape Town
+                            </h4>
+
+                            <address>
+                                12 Waterkant Street, Studio 401
+                                <br>
+                                Cape Town, 8001, South Africa
+                            </address>
+
+                            <a href="tel:+27112000000">
+                                +27 (0)11 200 0000
+                            </a>
+
+                            <a href="mailto:info.ct@shawint.co.za">
+                                info.ct@shawint.co.za
+                            </a>
+
+                        </div>
+
+
+                        <!-- JOHANNESBURG -->
+
+                        <div class="col-sm-6 col-lg-12  mt-lg-5">
+
+                            <h4 class="shaw-footer-studio">
+                                Johannesburg
+                            </h4>
+
+                            <address>
+                                45 Rosebank Road, Suite 12
+                                <br>
+                                Rosebank, 2196, South Africa
+                            </address>
+
+                            <a href="tel:+27112000000">
+                                +27 (0)11 200 0000
+                            </a>
+
+                            <a href="mailto:info.jb@shawint.co.za">
+                                info.jb@shawint.co.za
+                            </a>
+
+                        </div>
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     3. PROJECT ENQUIRY FORM
+                     ================================================= -->
+
+                <div class="col-lg-7 order-1 order-lg-2">
+
+                    <h3 class="shaw-footer-section-title">
+                        02&nbsp; /&nbsp; Project Enquiry
+                    </h3>
+
+                    <p class="shaw-footer-form-note">
+                        Prefer a direct conversation? Leave your details
+                        and a SHAW Interiors design consultant can call
+                        you back.
+                    </p>
+
+
+                    <form
+                        id="shawFooterForm"
+                        class="shaw-footer-form"
+                    >
+
+                        <div class="row g-4 ">
+
+
+                            <!-- NAME -->
+
+                            <div class="col-md-6">
+
+                                <label for="footerName">
+                                    Your Name *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="footerName"
+                                    name="name"
+                                    autocomplete="name"
+                                    placeholder="Your full name"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- PHONE NUMBER -->
+
+                            <div class="col-md-6">
+
+                                <label for="footerPhone">
+                                    Phone Number *
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="footerPhone"
+                                    name="phone"
+                                    autocomplete="tel"
+                                    placeholder="+27 00 000 0000"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- PROJECT DETAILS -->
+
+                            <div class="col-12">
+
+                                <label for="footerMessage" class = "mt-2">
+                                    Project Details / Message *
+                                </label>
+
+                                <textarea
+                                    id="footerMessage"
+                                    name="message"
+                                    rows="3"
+                                    placeholder="Location, project type and timeline..."
+                                    required
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SUBMIT BUTTON -->
+
+                        <button
+                            type="submit"
+                            class="shaw-footer-submit mt-5">Submit Enquiry</button>
+
+
+                        <!-- FORM STATUS -->
+
+                        <p
+                            id="shawFooterStatus"
+                            class="shaw-footer-form-status"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- FULL-WIDTH DIVIDER -->
+
+            <div class="shaw-footer-rule"></div>
+
+
+            <!-- =====================================================
+                 4. FOOTER NAVIGATION AND BRANDING
+                 ===================================================== -->
+
+            <div class="shaw-footer-bottom">
+
+                <div class="shaw-footer-links-row">
+
+
+                    <!-- NAVIGATION AND SOCIAL LINKS -->
+
+                    <div class="shaw-footer-links-group">
+
+
+                        <!-- FOOTER NAVIGATION -->
+
+                        <nav
+                            class="shaw-footer-nav "
+                            aria-label="Footer navigation"
+                        >
+
+                            <a href="index.html">Home</a>
+
+                            <a href="profile2.html">About</a>
+
+                            <a href="services3.html">Services</a>
+
+                            <a href="projects5.html">Projects</a>
+
+                            <a href="gallerry3.html">Gallery</a>
+
+                           
+
+                            <a href="contact.html">Contact</a>
+
+                        </nav>
+
+
+                        <!-- =================================================
+                             5. SOCIAL MEDIA ICONS
+                             ================================================= -->
+
+                        <div
+                            class="shaw-footer-social"
+                            aria-label="Social links"
+                        >
+
+
+                            <!-- INSTAGRAM -->
+
+                            <a
+                                href="#"
+                                class="shaw-footer-social-icon"
+                                aria-label="Instagram"
+                            >
+
+                                <svg
+                                    width="18"
+                                    height="18"
+                                    fill="currentColor"
+                                    viewBox="0 0 16 16"
+                                    aria-hidden="true"
+                                >
+
+                                    <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a3.81 3.81 0 1 0 0 7.619 3.81 3.81 0 0 0 0-7.619zm0 1.441a2.368 2.368 0 1 1 0 4.736 2.368 2.368 0 0 1 0-4.736z"/>
+
+                                </svg>
+
+                            </a>
+
+
+                            <!-- LINKEDIN -->
+
+                            <a
+                                href="#"
+                                class="shaw-footer-social-icon"
+                                aria-label="LinkedIn"
+                            >
+
+                                <svg
+                                    width="18"
+                                    height="18"
+                                    fill="currentColor"
+                                    viewBox="0 0 16 16"
+                                    aria-hidden="true"
+                                >
+
+                                    <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/>
+
+                                </svg>
+
+                            </a>
+
+
+                            <!-- FACEBOOK -->
+
+                            <a
+                                href="#"
+                                class="shaw-footer-social-icon"
+                                aria-label="Facebook"
+                            >
+
+                                <svg
+                                    width="18"
+                                    height="18"
+                                    fill="currentColor"
+                                    viewBox="0 0 16 16"
+                                    aria-hidden="true"
+                                >
+
+                                    <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
+
+                                </svg>
+
+                            </a>
+
+
+
+<!-- SOCIAL LABEL -->
+
+<span class="shaw-footer-social-label">
+    03 / Let's Connect
+</span>
+
+
+
+
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         6. SHAW DESIGNS BRANDING
+                         ================================================= -->
+
+
+
+
+
+
+
+
+
+
+
+                    <div
+                        class="shaw-footer-wordmark shaw-footer-animate "
+                        aria-label="SHAW Designs 2026"
+                    >
+
+
+
+ <span class="shaw-footer-year shaw-footer-buoyant">
+    2026
+</span>
+
+<span class="shaw-footer-brand-name shaw-footer-buoyant">
+    SHAW DESIGNS
+</span>
+
+
+
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================================
+                     7. COPYRIGHT AND LEGAL INFORMATION
+                     ===================================================== -->
+
+                <div class="shaw-footer-legal">
+
+                    <span>
+                        &copy; 2026 SHAW Interiors. All rights reserved.
+                    </span>
+
+                    <div>
+
+                        <a href="#">
+                            Privacy Policy
+                        </a>
+
+                        <a href="#">
+                            Terms of Service
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- BACK TO TOP BUTTON -->
+  <button id="backToTopBtn" aria-label="Back to Top" class="btn btn-dark square-btn position-fixed shadow">
+    &uarr;
+  </button>
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC & COMPONENT CONTROLLERS
+       ========================================================= -->
+
+
+
+  <script src="back to top.js"></script>
+
+  <script src="desktop header peek.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+  
+  <!-- Lenis Library CDN -->
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+<!-- Global Lenis Initialization -->
+<script src="lenis-global.js"></script>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+
+
+
+
+
+/* =========================================================
+   01. MOBILE TOUCH SWIPE HANDLER
+   ========================================================= */
+ 
+ 
+    document.addEventListener("DOMContentLoaded", () => {
+      function setupCleanSwipe(sliderId, prevBtnSelector, nextBtnSelector) {
+        const sliderEl = document.getElementById(sliderId);
+        const prevBtn = document.querySelector(prevBtnSelector);
+        const nextBtn = document.querySelector(nextBtnSelector);
+        if (!sliderEl || !prevBtn || !nextBtn) return;
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let isScrolling = false;
+
+        sliderEl.addEventListener("touchstart", (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+          touchStartY = e.changedTouches[0].screenY;
+          isScrolling = false;
+        }, { passive: true });
+
+        sliderEl.addEventListener("touchmove", (e) => {
+          if (isScrolling) return;
+          let diffX = Math.abs(e.changedTouches[0].screenX - touchStartX);
+          let diffY = Math.abs(e.changedTouches[0].screenY - touchStartY);
+          if (diffY > diffX && diffY > 10) {
+            isScrolling = true;
+          }
+        }, { passive: true });
+
+        sliderEl.addEventListener("touchend", (e) => {
+          if (isScrolling) return;
+          let diffX = touchStartX - e.changedTouches[0].screenX;
+          if (Math.abs(diffX) > 50) {
+            if (diffX > 0) nextBtn.click();
+            else prevBtn.click();
+          }
+        }, { passive: true });
+      }
+
+      setupCleanSwipe("imageLeftSlider", ".imgleft-prev", ".imgleft-next");
+      setupCleanSwipe("textLeftSlider", ".textleft-prev", ".textleft-next");
+    });
+  
+
+
+
+
+
+
+
+/* =========================================================
+   02. TESTIMONIAL SLIDER - NAVIGATION & AUTO PLAY
+   ========================================================= */
+
+
+
+    (function() {
+      document.addEventListener("DOMContentLoaded", function() {
+        const track = document.getElementById('shawTrack');
+        const slides = document.querySelectorAll('.shaw-slide');
+        const dots = document.querySelectorAll('.shaw-nav-dot');
+        const container = document.getElementById('shawSwipeContainer');
+        if (!track || !slides.length || !dots.length) return;
+
+        let currentIndex = 0;
+        let timer = null;
+
+        function updateSlide(index) {
+          currentIndex = (index + slides.length) % slides.length;
+          track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+          slides.forEach((slide, i) => {
+            slide.classList.toggle('shaw-active', i === currentIndex);
+          });
+
+          dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentIndex);
+          });
+
+          restartTimer();
+        }
+
+        function nextSlide() { updateSlide(currentIndex + 1); }
+        function prevSlide() { updateSlide(currentIndex - 1); }
+
+        function restartTimer() {
+          if (timer) clearInterval(timer);
+          timer = setInterval(nextSlide, 6000);
+        }
+
+        dots.forEach((dot) => {
+          dot.addEventListener('click', function() {
+            updateSlide(parseInt(this.getAttribute('data-index'), 10));
+          });
+        });
+
+        if (container) {
+          let touchStartX = 0;
+          let touchStartY = 0;
+          container.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+          }, { passive: true });
+
+          container.addEventListener('touchend', (e) => {
+            let diffX = touchStartX - e.changedTouches[0].screenX;
+            let diffY = Math.abs(touchStartY - e.changedTouches[0].screenY);
+            if (Math.abs(diffX) > 50 && diffY < 80) {
+              if (diffX > 0) nextSlide();
+              else prevSlide();
+            }
+          }, { passive: true });
+        }
+
+        restartTimer();
+      });
+    })();
+
+  
+  
+  
+  
+  
+  
+  
+  
+ /* =========================================================
+   03. UNIFIED GSAP ANIMATIONS CONTROLLER
+       - Hero Lift & Scale
+       - Sequential Cover Animations
+       - Story Section Sticky Pinning
+       - Horizontal Services Track
+       - Image Reveal Animations
+       - Text Stagger Animations
+       - Three-Column Panel Hover Effects
+       - Service Card Hover Animations
+   ========================================================= */ 
+  
+  
+   
+  
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Register ScrollTrigger globally once
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 2. HERO LIFT & SCALE ANIMATION
+      let heroTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#heroLiftSection",
+          start: "top top",
+          end: "+=100%",
+          pin: true,
+          scrub: true,
+          anticipatePin: 1
+        }
+      });
+
+      heroTl.to("#giantTitle", {
+        scale: 1.25,
+        opacity: 0,
+        ease: "power2.in"
+      }, 0);
+
+      heroTl.to("#heroSubtitle", {
+        opacity: 0,
+        ease: "power2.in"
+      }, 0);
+
+
+      // 3. SEQUENTIAL 1 -> 2 -> 3 COVER LIFT & ZOOM (>= 576px)
+      let seqMm = gsap.matchMedia();
+
+      seqMm.add("(min-width: 576px)", () => {
+        let seqTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#sequentialLiftSection",
+            start: "top top",
+            end: "+=150%",
+            pin: true,
+            scrub: 0.6,
+            anticipatePin: 1
+          }
+        });
+
+        seqTl.to(".seq-cover-1", { yPercent: -100, ease: "power2.inOut", duration: 1 }, 0)
+             .fromTo(".seq-img-1", { scale: 1.22 }, { scale: 1.08, ease: "power2.out", duration: 1.2 }, 0)
+
+             .to(".seq-cover-2", { yPercent: -100, ease: "power2.inOut", duration: 1 }, 0.4)
+             .fromTo(".seq-img-2", { scale: 1.22 }, { scale: 1.08, ease: "power2.out", duration: 1.2 }, "<")
+
+             .to(".seq-cover-3", { yPercent: -100, ease: "power2.inOut", duration: 1 }, 0.8)
+             .fromTo(".seq-img-3", { scale: 1.22 }, { scale: 1.08, ease: "power2.out", duration: 1.2 }, "<");
+      });
+
+
+      // 4. STORY SECTION DESKTOP PINNING & STOPPING POINT (Desktop >= 992px Only)
+      let storyMm = gsap.matchMedia();
+      
+      storyMm.add("(min-width: 992px)", () => {
+        let storyTween = ScrollTrigger.create({
+          trigger: "#storySection",
+          start: "top top+=5px",
+          end: () => `+=${document.querySelector("#storySection").offsetHeight - document.querySelector(".story-sticky-inner").offsetHeight - 100}`,
+          pin: ".story-sticky-inner",
+          pinSpacing: false,
+          invalidateOnRefresh: true
+        });
+      });
+
+// 5. PINNED HORIZONTAL SERVICES TRACK
+      const track = document.getElementById("gsapServicesTrack");
+      const section = document.getElementById("gsapServicesSection");
+
+      if (track && section) {
+        let servicesMm = gsap.matchMedia();
+
+        servicesMm.add("(min-width: 576px)", () => {
+          gsap.set(track, { force3D: true, transform: "translate3d(0,0,0)" });
+          const getScrollAmount = () => -(track.scrollWidth - window.innerWidth + 50);
+
+          const scrubber = document.getElementById("shawServicesRange");
+          let draggingScrubber = false;
+          let servicesTween = gsap.to(track, {
+            x: getScrollAmount,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              pin: true,
+              pinSpacing: true, // SAFE: Keeps next section pushed cleanly below
+              scrub: 0.5,
+              start: "top top",
+              end: () => `+=${track.scrollWidth * 0.5}`,
+              invalidateOnRefresh: true,
+              anticipatePin: 1,
+              onUpdate: self => {
+                if (!scrubber || draggingScrubber) return;
+                scrubber.value = Math.round(self.progress * 1000);
+                scrubber.style.setProperty("--shaw-progress", (self.progress * 100) + "%");
+              }
+            }
+          });
+
+          const serviceTrigger = servicesTween.scrollTrigger;
+          const seek = () => {
+            const progress = Number(scrubber.value) / 1000;
+            const y = serviceTrigger.start + (serviceTrigger.end - serviceTrigger.start) * progress;
+            scrubber.style.setProperty("--shaw-progress", (progress * 100) + "%");
+            if (window.lenis) {
+              window.lenis.scrollTo(y, { immediate: true, force: true });
+            } else {
+              window.scrollTo({ top: y, behavior: "instant" });
+            }
+            ScrollTrigger.update();
+          };
+          const begin = () => { draggingScrubber = true; };
+          const finish = () => { draggingScrubber = false; };
+          if (scrubber) {
+            scrubber.addEventListener("pointerdown", begin);
+            scrubber.addEventListener("pointerup", finish);
+            scrubber.addEventListener("pointercancel", finish);
+            scrubber.addEventListener("change", finish);
+            scrubber.addEventListener("input", seek);
+          }
+          return () => {
+            if (scrubber) {
+              scrubber.removeEventListener("pointerdown", begin);
+              scrubber.removeEventListener("pointerup", finish);
+              scrubber.removeEventListener("pointercancel", finish);
+              scrubber.removeEventListener("change", finish);
+              scrubber.removeEventListener("input", seek);
+            }
+            servicesTween.kill();
+          };
+        });
+
+        servicesMm.add("(max-width: 575.98px)", () => {
+          gsap.set(track, { clearProps: "all" });
+        });
+      }
+
+
+      // 6. IMAGE REVEAL ANIMATIONS
+      document.querySelectorAll('.gsap-reveal-box').forEach((box) => {
+        const img = box.querySelector('.gsap-reveal-img');
+        if (!img) return;
+
+        gsap.to(img, {
+          clipPath: "inset(0% 0% 0% 0%)",
+          scale: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: box,
+            start: "top 85%",
+            end: "top 25%",
+            scrub: 1
+          }
+        });
+      });
+
+
+      // 7. SAFE TEXT STAGGER ANIMATIONS (Targeting .trigger1 elements)
+      document.querySelectorAll('.trigger1').forEach((el) => {
+        gsap.fromTo(el, 
+          { opacity: 0, y: 35 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1.1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 88%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+      });
+
+
+     // 8. BUTTERY SMOOTH GSAP HOVER REVEAL FOR 3-COLUMN PANELS
+      document.querySelectorAll('.seq-col-link').forEach((link) => {
+        const img = link.querySelector('.seq-img');
+        const caption = link.querySelector('.seq-caption');
+        const cta = link.querySelector('.seq-btn-proj');
+
+        if (!img || !caption || !cta) return;
+
+        link.addEventListener('mouseenter', () => {
+          gsap.killTweensOf([img, caption, cta]);
+
+          // Smooth image zoom-out
+          gsap.to(img, { 
+            scale: 1, 
+            duration: 0.8, 
+            ease: "power2.out", 
+            force3D: true 
+          });
+
+          // Smooth slide-up fade for caption box
+          gsap.to(caption, { 
+            autoAlpha: 1, 
+            y: 0, 
+            duration: 0.6, 
+            ease: "power2.out", 
+            force3D: true 
+          });
+
+          // Staggered smooth slide-up for the button
+          gsap.to(cta, { 
+            autoAlpha: 1, 
+            y: 0, 
+            duration: 0.6, 
+            delay: 0.08, 
+            ease: "power2.out", 
+            force3D: true 
+          });
+        });
+
+        link.addEventListener('mouseleave', () => {
+          gsap.killTweensOf([img, caption, cta]);
+
+          // Smooth return image scale
+          gsap.to(img, { 
+            scale: 1.08, 
+            duration: 0.7, 
+            ease: "power2.inOut", 
+            force3D: true 
+          });
+
+          // Fast, clean fade-out for caption
+          gsap.to(caption, { 
+            autoAlpha: 0, 
+            y: 20, 
+            duration: 0.4, 
+            ease: "power2.in", 
+            force3D: true 
+          });
+
+          // Fast, clean fade-out for button
+          gsap.to(cta, { 
+            autoAlpha: 0, 
+            y: 15, 
+            duration: 0.3, 
+            ease: "power2.in", 
+            force3D: true 
+          });
+        });
+      });
+
+      // Refresh ScrollTrigger calculations once all elements are loaded
+      ScrollTrigger.refresh();
+    });
+
+    window.addEventListener("load", () => {
+      if (typeof ScrollTrigger !== 'undefined') {
+        ScrollTrigger.refresh();
+      }
+    });
+	
+	
+	
+	
+	
+	// GSAP HOVER ZOOM & TEXT DROP-AWAY (Desktop Only >= 576px)
+      let serviceHoverMm = gsap.matchMedia();
+
+      serviceHoverMm.add("(min-width: 576px)", () => {
+        const serviceCards = document.querySelectorAll('.gsap-service-card');
+
+        serviceCards.forEach((card) => {
+          const img = card.querySelector('.gsap-service-img');
+          const overlay = card.querySelector('.img-hover-overlay');
+          const overlayText = overlay ? overlay.querySelectorAll('span, h5') : [];
+          if (!img) return;
+
+          // Set initial desktop resting states
+          gsap.set(img, { scale: 1.08, force3D: true });
+          if (overlayText.length) {
+            gsap.set(overlayText, { autoAlpha: 0, y: 20, force3D: true });
+          }
+          if (overlay) {
+            gsap.set(overlay, { autoAlpha: 0 });
+          }
+
+          const onMouseEnter = () => {
+            gsap.killTweensOf([img, overlay, overlayText]);
+
+            gsap.to(img, { 
+              scale: 1, 
+              duration: 0.7, 
+              ease: "power2.out", 
+              force3D: true 
+            });
+
+            if (overlay) {
+              gsap.to(overlay, { autoAlpha: 1, duration: 0.4, ease: "power2.out" });
+            }
+            if (overlayText.length) {
+              gsap.to(overlayText, {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.5,
+                stagger: 0.06,
+                ease: "power2.out",
+                force3D: true
+              });
+            }
+          };
+
+          const onMouseLeave = () => {
+            gsap.killTweensOf([img, overlay, overlayText]);
+
+            gsap.to(img, { 
+              scale: 1.08, 
+              duration: 0.7, 
+              ease: "power2.inOut", 
+              force3D: true 
+            });
+
+            if (overlayText.length) {
+              gsap.to(overlayText, {
+                autoAlpha: 0,
+                y: 20,
+                duration: 0.35,
+                ease: "power2.in",
+                force3D: true
+              });
+            }
+            if (overlay) {
+              gsap.to(overlay, { autoAlpha: 0, duration: 0.4, delay: 0.05, ease: "power2.in" });
+            }
+          };
+
+          card.addEventListener('mouseenter', onMouseEnter);
+          card.addEventListener('mouseleave', onMouseLeave);
+
+          // Clean up event listeners if media query changes
+          return () => {
+            card.removeEventListener('mouseenter', onMouseEnter);
+            card.removeEventListener('mouseleave', onMouseLeave);
+            gsap.set([img, overlay, overlayText], { clearProps: "all" });
+          };
+        });
+      });
+	
+	
+	
+  
+
+  
+  
+ /* =========================================================
+   04. FEATURED PROJECTS - STICKY SCROLL CONTROLLER
+   ========================================================= */
+  
+  
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+    // Sticky Scroll Narrative for Featured Projects (Desktop >= 992px Only)
+    let projectScrollMm = gsap.matchMedia();
+
+    projectScrollMm.add("(min-width: 992px)", () => {
+      const projectRows = document.querySelectorAll('.opacity-fade-block');
+      const triggers = [];
+
+      projectRows.forEach((row) => {
+        const stickyInner = row.querySelector('.project-sticky-inner');
+        if (!stickyInner) return;
+
+       let tween = ScrollTrigger.create({
+          trigger: row,
+          start: "top top+=100px",
+                end: () => `+=${row.offsetHeight - stickyInner.offsetHeight - 90}`,
+          pin: stickyInner,
+          pinSpacing: false,
+          invalidateOnRefresh: true
+        });
+
+        triggers.push(tween);
+      });
+
+      return () => {
+        triggers.forEach(t => t.kill());
+      };
+    });
+  });
+
+  
+  
+  
+  
+  
+  
+/* =========================================================
+   05. GSAP PAGE TRANSITIONS - FADE TO BLACK
+   ========================================================= */
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof gsap === 'undefined') return;
+
+      const curtain = document.querySelector('.gsap-page-curtain');
+      if (!curtain) return;
+
+      // 1. PAGE LOAD ENTRANCE (Fade from black to clear)
+      gsap.set(curtain, { opacity: 1 });
+      gsap.to(curtain, {
+        opacity: 0,
+        duration: 0.8,
+        ease: "power2.inOut",
+        onComplete: () => {
+          gsap.set(curtain, { pointerEvents: "none" });
+        }
+      });
+
+      // 2. LINK CLICK EXIT (Fade from clear to black before navigating)
+      document.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function(e) {
+          let href = this.getAttribute('href');
+
+          if (
+            href && 
+            !href.startsWith('#') && 
+            !href.startsWith('http') && 
+            !href.startsWith('mailto:') && 
+            !href.startsWith('tel:') &&
+            this.target !== '_blank'
+          ) {
+            e.preventDefault();
+
+            // Reactivate pointer events so clicks stop while fading
+            gsap.set(curtain, { pointerEvents: "auto" });
+
+            // Play fade-out animation
+            gsap.to(curtain, {
+              opacity: 1,
+              duration: 0.6,
+              ease: "power2.inOut",
+              onComplete: () => {
+                window.location.href = href;
+              }
+            });
+          }
+        });
+      });
+    });
+
+  
+  
+  
+
+/* =========================================================
+   06. AUTOMATIC INTRODUCTION SCROLL - PAGE NAVIGATION
+   ========================================================= */
+
+
+  window.addEventListener("load", () => {
+    const target = document.getElementById("after-intro");
+    if (!target) return;
+
+    const cameFromOtherPage =
+      document.referrer &&
+      new URL(document.referrer).origin === window.location.origin &&
+      !document.referrer.endsWith("/") &&
+      !document.referrer.toLowerCase().includes("index");
+
+    const hasAnchorHash = window.location.hash === "#after-intro";
+
+    if (cameFromOtherPage || hasAnchorHash) {
+      setTimeout(() => {
+        if (window.lenis) {
+          window.lenis.scrollTo(target, { immediate: true });
+        } else {
+          target.scrollIntoView({ behavior: "instant" });
+        }
+      }, 100);
+    }
+  });
+
+  
+
+
+
+
+
+
+/* =========================================================
+   07. MEGA MENU - IMAGE PREVIEW & CROSSFADE
+   ========================================================= */
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  document.querySelectorAll(".mega-dropdown-box").forEach(box => {
+
+    const currentImg = document.getElementById(box.dataset.previewImgId);
+    const tag = document.getElementById(box.dataset.previewTagId);
+    const desc = document.getElementById(box.dataset.previewDescId);
+
+    if (!currentImg) return;
+
+    const wrap = currentImg.parentElement;
+
+    let requestId = 0;
+    let displayedSrc = currentImg.getAttribute("src");
+    let lastTarget = null;
+
+    box.addEventListener("mouseover", e => {
+
+      const target = e.target.closest(".mega-item, .mega-journal-card");
+
+      if (!target || !box.contains(target) || target === lastTarget) return;
+
+      lastTarget = target;
+
+      // Update active navigation item
+      box.querySelectorAll(".mega-item, .mega-journal-card").forEach(el => {
+        el.classList.toggle("is-active", el === target);
+      });
+
+      const nextSrc = target.dataset.previewImg;
+      const thisRequest = ++requestId;
+
+      if (nextSrc && nextSrc !== displayedSrc) {
+
+        const preload = new Image();
+
+        preload.onload = () => {
+
+          // Ignore outdated image requests
+          if (thisRequest !== requestId) return;
+
+          const nextImg = document.createElement("img");
+
+          nextImg.alt = currentImg.alt || "Preview";
+          nextImg.src = preload.src;
+          nextImg.style.opacity = "0";
+
+          wrap.appendChild(nextImg);
+
+          // Start crossfade
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+
+              if (thisRequest !== requestId) {
+                nextImg.remove();
+                return;
+              }
+
+              nextImg.style.opacity = "1";
+
+            });
+          });
+
+          // Remove previous images after transition
+          const cleanUp = () => {
+
+            if (thisRequest !== requestId) return;
+
+            wrap.querySelectorAll("img").forEach(img => {
+              if (img !== nextImg) img.remove();
+            });
+
+            displayedSrc = nextSrc;
+          };
+
+          nextImg.addEventListener("transitionend", event => {
+            if (event.propertyName === "opacity") cleanUp();
+          }, { once: true });
+
+          // Fallback cleanup
+          setTimeout(cleanUp, 420);
+
+        };
+
+        preload.src = nextSrc;
+      }
+
+      // Update caption
+      if (tag && target.dataset.previewTitle) {
+        tag.textContent = target.dataset.previewTitle;
+      }
+
+      if (desc && target.dataset.previewSub) {
+        desc.textContent = target.dataset.previewSub;
+      }
+
+    });
+
+    // Cancel pending requests when leaving menu
+    box.addEventListener("mouseleave", () => {
+      lastTarget = null;
+      requestId++;
+    });
+
+  });
+
+});
+
+  
+  
+  
+  
+ /* =========================================================
+   08. PARALLAX DIVIDERS - BUOYANT TEXT & BACKGROUND
+   ========================================================= */ 
+  
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.querySelectorAll(".parallax-divider-wrap").forEach(divider => {
+      const dividerMasks = divider.querySelectorAll(".gsap-divider-buoyant");
+      if (dividerMasks.length) {
+        gsap.fromTo(
+          dividerMasks,
+          { yPercent: 130, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 1.2,
+            stagger: 0.18,
+            ease: "back.out(2)",
+            scrollTrigger: {
+              trigger: divider,
+              start: "top 82%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+      }
+
+      gsap.fromTo(
+        divider,
+        { backgroundPositionY: "10%" },
+        {
+          backgroundPositionY: "90%",
+          ease: "none",
+          scrollTrigger: {
+            trigger: divider,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1
+          }
+        }
+      );
+    });
+  });
+
+  
+  
+ 
+
+/* =========================================================
+   09. NEWS TICKER - HORIZONTAL SCROLL ANIMATION
+   ========================================================= */
+
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.querySelectorAll(".gsap-word-divider").forEach((divider) => {
+      const viewport = divider.querySelector(".shaw-word-divider__viewport");
+      if (!viewport) return;
+
+      gsap.fromTo(
+        viewport,
+        { x: 36 },
+        {
+          x: -36,
+          ease: "none",
+          scrollTrigger: {
+            trigger: divider,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.8
+          }
+        }
+      );
+    });
+  });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   11. CUSTOM PROJECT CURSOR - TRACKING & TEXT TICKER
+   ========================================================= */
+
+
+(function () {
+    const cursor = document.getElementById('shawClickCursor');
+    const labelEl = cursor ? cursor.querySelector('.shaw-click-cursor__label') : null;
+    const targets = document.querySelectorAll('[data-cursor-label]');
+
+    if (!cursor || !labelEl || !targets.length) return;
+
+    const OFFSET_X = 14;
+    const OFFSET_Y = -22;
+
+    let targetX = 0, targetY = 0;
+    let currentX = 0, currentY = 0;
+    let active = false;
+
+    // Create scrolling ticker inside existing cursor label
+    labelEl.innerHTML = `
+        <span class="cursor-ticker">
+            <span class="cursor-ticker-track">
+                <span class="cursor-ticker-text"></span>
+                <span class="cursor-ticker-text" aria-hidden="true"></span>
+            </span>
+        </span>
+    `;
+
+    const tickerTexts = labelEl.querySelectorAll('.cursor-ticker-text');
+
+    targets.forEach((el) => {
+
+        el.addEventListener('mouseenter', (e) => {
+
+            const text = (
+                el.getAttribute('data-cursor-label') || 'click'
+            ).toLowerCase();
+
+            // Update both ticker copies
+            tickerTexts.forEach(span => {
+                span.textContent = text;
+            });
+
+            targetX = e.clientX;
+            targetY = e.clientY;
+
+            if (!active) {
+                currentX = targetX;
+                currentY = targetY;
+            }
+
+            active = true;
+
+            cursor.classList.add('is-visible');
+        });
+
+        el.addEventListener('mouseleave', () => {
+            active = false;
+            cursor.classList.remove('is-visible', 'is-pressed');
+        });
+
+        el.addEventListener('mousedown', () => {
+            cursor.classList.add('is-pressed');
+        });
+
+    });
+
+    window.addEventListener('mouseup', () => {
+        cursor.classList.remove('is-pressed');
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+    }, { passive: true });
+
+    function tick() {
+
+        currentX += (targetX - currentX) * 0.18;
+        currentY += (targetY - currentY) * 0.18;
+
+        const x = currentX + OFFSET_X;
+        const y = currentY + OFFSET_Y;
+
+        cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+
+        requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+
+})();
+
+
+
+
+
+
+/* =========================================================
+   12. INTRODUCTION SECTION - INDEPENDENT STICKY CONTROLLER
+   ========================================================= */
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    if (typeof gsap === "undefined" ||
+        typeof ScrollTrigger === "undefined") return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Independent introduction sticky controller
+    const introductionMm = gsap.matchMedia();
+
+    introductionMm.add("(min-width: 992px)", () => {
+
+        const introductionRow = document.querySelector(
+            "#after-intro .opacity-fade-block2"
+        );
+
+        const stickyInner = introductionRow?.querySelector(
+            ".project-sticky-inner2"
+        );
+
+        if (!introductionRow || !stickyInner) return;
+
+        const introductionTrigger = ScrollTrigger.create({
+
+            trigger: introductionRow,
+
+            start: "top top+=100",
+
+            end: () => "+=" + Math.max(
+                1,
+                introductionRow.offsetHeight -
+                stickyInner.offsetHeight -
+                20
+            ),
+
+            pin: stickyInner,
+
+            pinSpacing: false,
+
+            invalidateOnRefresh: true
+
+        });
+
+        return () => {
+            introductionTrigger.kill();
+        };
+
+    });
+
+});
+
+
+</script>
+
+
+<script src="scroll-word-high.js"></script>
+
+
+
+<script src="mobi-nav.js"></script>
+
+ <script src="shaw-footer.js"></script> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- =====================================================
+     SHAW INTERIORS - EDUCATIONAL SHOWCASE POPUP
+     ===================================================== -->
+
+<style>
+#showcase-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: rgba(0, 0, 0, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .5s ease, visibility .5s ease;
+}
+
+#showcase-popup.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.showcase-modal {
+    background: #fff;
+    color: #222;
+    width: 100%;
+    max-width: 650px;
+    padding: 45px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.showcase-modal h2 {
+    font-weight: 300;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: 1.7rem;
+}
+
+.showcase-modal p {
+    font-size: .95rem;
+    line-height: 1.8;
+    //color: #666;
+	color:#4a4a4a;
+    font-weight: 300;
+}
+
+.showcase-modal .disclaimer {
+    background: #f4f4f4;
+    padding: 18px;
+    margin: 25px 0;
+    border-left: 3px solid #777;
+}
+
+.showcase-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    border: 0;
+    background: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: #333;
+}
+
+.showcase-button {
+    display: inline-block;
+    background: #222;
+    color: white;
+    padding: 15px 25px;
+    border: 1px solid #222;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    font-size: .72rem;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease;
+}
+
+.showcase-button:hover {
+    background: white;
+    color: #222;
+}
+
+/* Lock background scrolling */
+html.showcase-scroll-locked,
+body.showcase-scroll-locked {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+}
+
+@media(max-width: 575px) {
+    .showcase-modal {
+        padding: 40px 22px 30px;
+        max-height: 85dvh;
+    }
+
+    .showcase-modal h2 {
+        font-size: 1.45rem;
+    }
+}
+</style>
+
+
+<!-- POPUP STRUCTURE -->
+
+<div id="showcase-popup"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="showcase-title">
+
+    <div class="showcase-modal" data-lenis-prevent>
+
+        <button class="showcase-close"
+                id="close-showcase"
+                aria-label="Close">&times;</button>
+
+        <span class="text-uppercase text-muted"
+              style="font-size:.7rem; letter-spacing:.2em;">
+            An Independent Digital Showcase
+        </span>
+
+        <h2 class="mt-3 fs-1" id="showcase-title ">
+            SHAW Designs
+        </h2>
+
+        <h6 class="fw-light mt-3 fs-5" >
+            A Creative Portfolio and Learning Experience.
+        </h6>
+		
+		
+		<p class="fw-medium  fs-8 mt-4" style = "color:#4a4a4a;"><strong>Designed and Developed by WAYNE SHAW</strong> &nbsp &mdash;  </p>
+		
+
+        <p class="mt-3">
+            Welcome to SHAW DESIGNS, a fictional architectural and
+            interior design brand created to demonstrate web design,
+            development and interactive digital presentation.
+        </p>
+
+        <p>
+            This website serves as an educational resource for students,
+            showcasing responsive web design, HTML, CSS, JavaScript,
+            GSAP animations and modern web development techniques.
+        </p>
+
+        <div class="disclaimer">
+
+            <strong class="text-uppercase " style = "color:#1a1a1a;">
+                Important Disclaimer
+            </strong>
+
+            <p class="mt-2 mb-0">
+                SHAW DESIGNS is not a registered design agency or
+                operating commercial business. All architectural
+                projects, brand content and presentations are fictional
+                demonstrations.
+            </p>
+
+            <p class="mt-3 mb-0">
+                <strong style = "font-weight:600;">Image Copyright Notice:</strong>
+                All photographs, architectural images and project
+                visuals featured on this website belong to their
+                respective owners. They are not my original work
+                and are used for illustrative, educational and
+                demonstration purposes only.
+            </p>
+
+        </div>
+
+        <p>
+            Students are encouraged to explore the layouts, animations,
+            interactions and development techniques throughout the site.
+        </p>
+
+        <button class="showcase-button" id="enter-showcase">
+            Explore the Showcase &rarr;
+        </button>
+
+    </div>
+</div>
+
+
+<!-- POPUP CONTROLLER -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const popup = document.getElementById("showcase-popup");
+    const modal = document.querySelector(".showcase-modal");
+
+    if (!popup || !modal) return;
+
+    const closeButton = document.getElementById("close-showcase");
+    const enterButton = document.getElementById("enter-showcase");
+
+    let popupOpen = false;
+
+    function openPopup() {
+
+        popupOpen = true;
+
+        popup.classList.add("active");
+
+        document.documentElement.classList.add("showcase-scroll-locked");
+        document.body.classList.add("showcase-scroll-locked");
+
+        // Stop background Lenis scrolling.
+        if (window.lenis) {
+            window.lenis.stop();
+        }
+
+        modal.scrollTop = 0;
+
+    }
+
+    function closePopup() {
+
+        popupOpen = false;
+
+        popup.classList.remove("active");
+
+        document.documentElement.classList.remove("showcase-scroll-locked");
+        document.body.classList.remove("showcase-scroll-locked");
+
+        sessionStorage.setItem("shawShowcaseSeen", "true");
+
+        // Restore normal website scrolling.
+        if (window.lenis) {
+            window.lenis.start();
+        }
+
+    }
+
+    // Display once per browser session.
+    if (!sessionStorage.getItem("shawShowcaseSeen")) {
+        setTimeout(openPopup, 600);
+    }
+
+    closeButton.addEventListener("click", closePopup);
+    enterButton.addEventListener("click", closePopup);
+
+    // Close when clicking outside the modal.
+    popup.addEventListener("click", function(event) {
+        if (event.target === popup) {
+            closePopup();
+        }
+    });
+
+    // Escape key closes popup.
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape" && popupOpen) {
+            closePopup();
+        }
+    });
+
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

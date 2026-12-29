@@ -1,0 +1,62 @@
+/* =========================================================
+   SHAW DESIGNS - MINIMAL SERVICES SLIDER
+   Desktop / tablet only. No progress fill.
+   ========================================================= */
+
+@media (min-width: 576px) {
+    #gsapServicesSection .gsap-pin-container {
+        position: relative;
+        padding-bottom: 60px;
+    }
+
+    .shaw-services-slider {
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        bottom: 30px;
+        height: 20px;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        touch-action: none;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .shaw-services-slider-track {
+        position: relative;
+        width: 100%;
+        height: 1px;
+        background-color: rgba(26, 26, 26, 0.30);
+    }
+
+    .shaw-services-slider-thumb {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background-color: #5a5a5a;
+        transform: translate(-50%, -50%);
+        cursor: grab;
+        touch-action: none;
+    }
+
+    .shaw-services-slider-thumb:active {
+        cursor: grabbing;
+    }
+
+    .shaw-services-slider-thumb:focus-visible {
+        outline: 2px solid #1a1a1a;
+        outline-offset: 4px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .shaw-services-slider {
+        display: none !important;
+    }
+}

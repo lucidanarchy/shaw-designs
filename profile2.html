@@ -1176,7 +1176,8 @@ filter: brightness(0.65) contrast(1.05) grayscale(18%);
 
 <!-- HORIZONTAL METRICS STRIP UNDER 01 / PHILOSOPHY -->
 
-<div class = "container-fluid  px-4  px-sm-0 trigger1 mt-5 counter-mg py-4 py-md-0 " style = "background-color:#1a1a1a;"          >
+<div class="container-fluid px-4 px-sm-0 trigger1 mt-5 counter-mg py-4 py-md-0"
+     style="background-color:#1a1a1a;">
 <div class = "container">
       <div class="row g-4 py-4 trigger1" id="statsSection">
         <div class="col-6 col-lg-3">
@@ -1298,10 +1299,26 @@ font-size:clamp(0.8em, 2.6vw, 0.89em);
 
 
 
-}
+
   
+/* =========================================================
+   MOBILE STATISTICS - CENTER BLOCKS, LEFT-ALIGN TEXT
+   ========================================================= */
 
+@media (max-width: 575.98px) {
 
+    #statsSection > .col-6 {
+        display: flex;
+        justify-content: center;
+    }
+
+    #statsSection > .col-6 > div {
+        width: 100%;
+        max-width: 145px;
+        text-align: left;
+    }
+
+}
 
 
 
