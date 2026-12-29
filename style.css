@@ -33,16 +33,16 @@ body, p, input, button { font-family: 'Montserrat', sans-serif; font-size: 1.05r
 
 
 
-h1,  h3 {
+h1, h2,  h3 {
   font-family: 'Montserrat', sans-serif !important;
-  font-weight: 300 !important;             /* Bold / Heavy weight */
+  //font-weight: 300 !important;             /* Bold / Heavy weight */
   text-transform: uppercase;     /* All capital letters */
   letter-spacing: 2px;          /* Generous character spacing */
 }
 
 
 h5 {
-  //font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   //font-weight: 700;             /* Bold / Heavy weight */
   text-transform: uppercase;     /* All capital letters */
   letter-spacing: 1px;          /* Generous character spacing */
@@ -2634,22 +2634,6 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
    
    
    
-      /* =========================================================
-   big headings kicker 
-   ========================================================= */
-   
-   
-   .big-hd-kicker {
-    text-transform: uppercase;
-    color: #6c757d;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-	font-size: clamp(0.65rem, 3.1vw, 0.78rem);
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    display: block;
-    text-align: center;
-}
 
 
 
@@ -3830,10 +3814,36 @@ font-size: clamp(0.7rem, 2.6vw, 0.75rem);
    
    
    
+/* =========================================================
+   BIG MAIN HEADINGS
+   ========================================================= */   
+   
+   .big-main-heading {
+	   
+	   font-weight:700;
+	   text-transform:uppercase;
+	   color:#4a4a4a;
+	   
+	   
+	   
+   }
    
    
    
    
+      /* =========================================================
+   big headings kicker 
+   ========================================================= */
    
    
-   
+   .big-hd-kicker {
+    text-transform: uppercase;
+    color: #6c757d;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+	font-size: clamp(0.65rem, 3.1vw, 0.78rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: block;
+    text-align: center;
+}
