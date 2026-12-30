@@ -1,0 +1,41 @@
+/* =========================================================
+   SHAW JOURNAL - LIQUID PAGINATION
+   Add-on: retains existing .shaw-nav-dot buttons.
+   ========================================================= */
+.shaw-journal-liquid-dots {
+    position: relative;
+    isolation: isolate;
+}
+
+.shaw-journal-liquid-dots .shaw-nav-dot {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    background-color: #c2c2c2;
+    transform: none;
+}
+
+.shaw-journal-liquid-dots .shaw-nav-dot.active {
+    background-color: transparent;
+    transform: none;
+}
+
+.shaw-journal-liquid-indicator {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background-color: #4a4a4a;
+    pointer-events: none;
+    transform-origin: center center;
+    will-change: transform, width;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shaw-journal-liquid-indicator {
+        will-change: auto;
+    }
+}
