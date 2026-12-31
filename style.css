@@ -1571,8 +1571,8 @@ background-color:#202020;
 #backToTopBtn {
   bottom: 44px;
   right: 25px;
-  width: 45px;
-  height: 45px;
+  width: 40px;
+  height: 40px;
   z-index: 9999;
   opacity: 0;
   visibility: hidden;
@@ -1616,8 +1616,8 @@ background-color:#202020;
 
 #backToTopBtn svg {
     display: block;
-    width: 24px;
-    height: 24px;
+    width: 70px;
+    height: 70px;
     transition: transform 0.3s ease;
 }
 
