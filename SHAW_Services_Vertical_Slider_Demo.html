@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHAW Designs | Services Navigation Demo</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1a1a1a;font-family:Montserrat,Arial,sans-serif}
+.demo-heading{text-align:center;padding:72px 20px 36px}
+.demo-heading span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#777}
+.demo-heading h1{font-size:clamp(25px,4vw,52px);font-weight:300;letter-spacing:.06em;margin:16px 0}
+.demo-heading p{font-size:13px;color:#777;line-height:1.7}
+.services-section{width:100%;background:#fff}
+.services-pin{display:grid;grid-template-columns:96px minmax(0,1fr);height:min(680px,88vh);min-height:480px;background:#fff}
+.services-sidebar{position:relative;z-index:5;display:flex;align-items:center;justify-content:center;background:#fff;border-right:1px solid #ededed}
+.services-nav{display:flex;flex-direction:column;align-items:center;gap:20px;width:50px}
+.services-rail{height:240px;width:36px;position:relative;touch-action:none;cursor:pointer}
+.services-rail:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:rgba(26,26,26,.32)}
+.services-thumb{position:absolute;top:7px;left:50%;width:14px;height:14px;border:0;border-radius:50%;background:#5a5a5a;transform:translate(-50%,-50%);padding:0;cursor:grab;touch-action:none}
+.services-thumb:active{cursor:grabbing}
+.services-thumb:focus-visible{outline:2px solid #1a1a1a;outline-offset:4px}
+.services-count{font-size:11px;letter-spacing:.08em;color:#777;font-variant-numeric:tabular-nums;white-space:nowrap}
+.services-viewport{overflow:hidden;min-width:0;display:flex;align-items:center;background:#fff}
+.services-track{display:flex;align-items:stretch;gap:16px;padding:20px 28px;width:max-content;will-change:transform}
+.service-card{width:clamp(245px,30vw,400px);flex:none;background:#fff;text-decoration:none;color:inherit}
+.service-card img{width:100%;height:clamp(260px,31vw,420px);object-fit:cover;display:block;background:#eee}
+.service-card h2{text-align:center;font-size:13px;letter-spacing:.1em;font-weight:500;text-transform:uppercase;margin:22px 0 14px}
+.service-card .rule{height:1px;width:75%;margin:auto;background:#777}
+.after-section{background:#1a1a1a;color:white;text-align:center;padding:100px 24px}
+.after-section h2{font-size:clamp(22px,3vw,38px);font-weight:300;text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:575.98px){
+ .services-pin{display:block;height:auto;min-height:0}
+ .services-sidebar{display:none}
+ .services-viewport{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+ .services-track{padding:20px 16px;gap:12px}
+ .service-card{width:78vw;scroll-snap-align:start}
+ .service-card img{height:68vw;max-height:380px}
+}
+</style>
+</head>
+<body>
+<header class="demo-heading"><span>Our design capabilities</span><h1>EXPLORE OUR SERVICES</h1><p>Scroll normally or drag the vertical dot to explore the collection.</p></header>
+<section id="servicesSection" class="services-section" aria-label="Explore our services">
+ <div class="services-pin">
+  <aside class="services-sidebar" aria-label="Services navigation">
+   <div class="services-nav">
+    <div class="services-rail"><button class="services-thumb" type="button" role="slider" aria-label="Navigate services" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></button></div>
+    <span class="services-count">01 / 09</span>
+   </div>
+  </aside>
+  <div class="services-viewport">
+   <div class="services-track">
+    <a class="service-card" href="services3.html#service-01"><img src="build121.webp" alt="Residential interior"><h2>01 / Residential Design</h2><div class="rule"></div></a>
+    <a class="service-card" href="services3.html#service-02"><img src="build135.webp" alt="Commercial interior"><h2>02 / Commercial Design</h2><div class="rule"></div></a>
+    <a class="service-card" href="services3.html#service-03"><img src="build101.webp" alt="Corporate interior"><h2>03 / Corporate Design</h2><div class="rule"></div></a>
+    <a class="service-card" href="services3.html#service-04"><img src="build170.webp" alt="Kitchen interior"><h2>04 / Kitchen Design</h2><div class="rule"></div></a>
+    <a class="service-card" href="services3.html#service-05"><img src="build41.jpg" alt="Master suite"><h2>05 / Master Suite Design</h2><div class="rule"></div></a>
+    <a class="service-card" href="services3.html#service-06"><img src="build57.webp" alt="Millwork"><h2>06 / Handcrafted Millwork</h2><div class="rule"></div></a>
+    <a class="service-card" href="services3.html#service-07"><img src="build62.jpg" alt="Architectural lighting"><h2>07 / Atmospheric Lighting</h2><div class="rule"></div></a>
+    <a class="service-card" href="services3.html#service-08"><img src="build171.webp" alt="Spa and bath"><h2>08 / Spa &amp; Bath Design</h2><div class="rule"></div></a>
+    <a class="service-card" href="services3.html#service-09"><img src="build103.webp" alt="Materials and textures"><h2>09 / Material &amp; Texture</h2><div class="rule"></div></a>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="after-section"><span>OUR COMMITMENT</span><h2>We Pride Ourselves on Excellence</h2></section>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ if(typeof gsap==='undefined'||typeof ScrollTrigger==='undefined')return;
+ gsap.registerPlugin(ScrollTrigger);
+ const section=document.querySelector('#servicesSection');
+ const pin=section.querySelector('.services-pin');
+ const viewport=section.querySelector('.services-viewport');
+ const track=section.querySelector('.services-track');
+ const rail=section.querySelector('.services-rail');
+ const thumb=section.querySelector('.services-thumb');
+ const counter=section.querySelector('.services-count');
+ const cards=[...track.querySelectorAll('.service-card')];
+ const mm=gsap.matchMedia();
+ mm.add('(min-width: 576px)',()=>{
+  let dragging=false;
+  const travel=()=>Math.max(0,track.scrollWidth-viewport.clientWidth);
+  const tween=gsap.to(track,{x:()=>-travel(),ease:'none',scrollTrigger:{trigger:section,pin:pin,start:'top top',end:()=>'+='+Math.max(1,travel()),scrub:0.5,invalidateOnRefresh:true,anticipatePin:1}});
+  const st=tween.scrollTrigger;
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  function render(progress){
+   const p=clamp(progress),length=rail.clientHeight-thumb.offsetHeight;
+   thumb.style.top=`${thumb.offsetHeight/2+p*length}px`;
+   thumb.setAttribute('aria-valuenow',String(Math.round(p*100)));
+   const distance=p*travel();
+   let index=0,best=Infinity;
+   cards.forEach((card,i)=>{const d=Math.abs(distance-Math.min(travel(),card.offsetLeft-cards[0].offsetLeft));if(d<best){best=d;index=i;}});
+   if(p>=.995)index=cards.length-1;
+   counter.textContent=`${String(index+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}`;
+  }
+  function seek(p){const value=clamp(p);window.scrollTo(0,st.start+(st.end-st.start)*value);ScrollTrigger.update();render(value);}
+  function pointerValue(e){const r=rail.getBoundingClientRect(),half=thumb.offsetHeight/2;return (e.clientY-r.top-half)/Math.max(1,r.height-thumb.offsetHeight);}
+  const down=e=>{if(e.button!==0)return;dragging=true;rail.setPointerCapture(e.pointerId);seek(pointerValue(e));e.preventDefault();};
+  const move=e=>{if(dragging)seek(pointerValue(e));};
+  const up=()=>{dragging=false;};
+  const key=e=>{let p=st.progress;switch(e.key){case'ArrowUp':p-=.025;break;case'ArrowDown':p+=.025;break;case'PageUp':p-=.1;break;case'PageDown':p+=.1;break;case'Home':p=0;break;case'End':p=1;break;default:return;}e.preventDefault();seek(p);};
+  rail.addEventListener('pointerdown',down);rail.addEventListener('pointermove',move);rail.addEventListener('pointerup',up);rail.addEventListener('pointercancel',up);rail.addEventListener('lostpointercapture',up);thumb.addEventListener('keydown',key);
+  const tick=()=>{if(!dragging)render(st.progress);};gsap.ticker.add(tick);render(0);
+  return()=>{gsap.ticker.remove(tick);rail.removeEventListener('pointerdown',down);rail.removeEventListener('pointermove',move);rail.removeEventListener('pointerup',up);rail.removeEventListener('pointercancel',up);rail.removeEventListener('lostpointercapture',up);thumb.removeEventListener('keydown',key);};
+ });
+});
+</script>
+</body>
+</html>

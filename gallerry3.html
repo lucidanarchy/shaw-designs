@@ -46,8 +46,37 @@
     width: 100%;
     overflow: hidden;
     background-color: #ffffff;
-    padding: 2.2rem 0;
+    
+	//padding-bottom:2em !important;
+	padding-top:2em;
+	
   }
+
+
+
+
+
+
+
+
+
+
+@media (min-width: 576px) {
+  .horizontal-gallery-section.gsap-horizontal-track .gallery-track {
+    padding-bottom: 2rem;
+  }
+
+  .horizontal-gallery-section.gsap-horizontal-track .editorial-img-wrapper {
+    height: 70vh;
+  }
+}
+
+
+
+
+
+
+
 
   .gallery-track {
     display: flex;
@@ -55,10 +84,12 @@
     gap: 0.15rem;
     padding: 0 2.8vw;
     align-items: center;
+	
+	
   }
 
   .horizontal-slide-item {
-    width: 700px;
+    width: 800px;
     flex-shrink: 0;
   }
 
@@ -1974,6 +2005,147 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
   
   
   
+  
+  
+  
+  
+<div id="shawGalleryPill" class="shaw-gallery-pill" role="region" aria-label="Gallery collection navigation">
+  <div class="shaw-gallery-pill__status">
+    <span id="shawGalleryPillLabel">01 Residential</span>
+    <span id="shawGalleryPillCount" class="shaw-gallery-pill__count">1 / 3</span>
+  </div>
+  <div id="shawGalleryPillJumps" class="shaw-gallery-pill__jumps"></div>
+  <span id="shawGalleryPillLive" class="shaw-gallery-pill__live" role="status" aria-live="polite"></span>
+</div>  
+  
+  
+  
+  
+<style>
+
+
+
+.shaw-gallery-pill {
+  position: fixed;
+  left: 50%;
+  bottom: 35px;
+  transform: translate(-50%, 14px);
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px 12px 28px;
+  max-width: calc(100vw - 24px);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(17, 17, 17, 0.20);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  color: #111111;
+  font-family: 'Work Sans', sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
+}
+
+.shaw-gallery-pill.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.shaw-gallery-pill__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.shaw-gallery-pill__count {
+  color: rgba(17, 17, 17, 0.58);
+  font-variant-numeric: tabular-nums;
+}
+
+.shaw-gallery-pill__jumps {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.shaw-gallery-pill__btn {
+  appearance: none;
+  border: 1px solid rgba(17, 17, 17, 0.22);
+  background: transparent;
+  color: rgba(17, 17, 17, 0.85);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.shaw-gallery-pill__btn:hover,
+.shaw-gallery-pill__btn:focus-visible {
+  border-color: #111111;
+  color: #111111;
+}
+
+.shaw-gallery-pill__btn.is-active {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+
+
+@media (max-width: 575.98px) {
+  .shaw-gallery-pill {
+    bottom: 12px;
+    gap: 8px;
+    padding: 7px 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shaw-gallery-pill,
+  .shaw-gallery-pill__btn,
+  .collection-marker-slide.is-jump-target .editorial-img-wrapper {
+    transition: none;
+  }
+}
+
+
+
+.collection-marker-slide,
+.collection-marker-slide .editorial-item-card {
+  cursor: default !important;
+  pointer-events: none;
+}
+
+
+</style>  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
  
 
@@ -2947,13 +3119,24 @@ filter: brightness(0.65) contrast(1.05) grayscale(13%);
   
   
   
-  <!-- =========================================================
-       FLOATING BACK TO TOP BUTTON
-       Matches JS: Script 5 (Back to Top Button Functionality)
-       ========================================================= -->
+   <!-- BACK TO TOP BUTTON -->
   <button id="backToTopBtn" aria-label="Back to Top" class="btn btn-dark square-btn position-fixed shadow">
-    &uarr;
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+            d="M12 20V4M5 11L12 4L19 11"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        />
+    </svg>
   </button>
+
+
+
+
+
+
 
   <!-- JAVASCRIPT CONTROLLERS -->
   <script src="back to top.js"></script>
@@ -3724,6 +3907,193 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 })();
 </script>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const section = document.querySelector(".gsap-horizontal-track");
+  const track = section?.querySelector(".gallery-track");
+  const markers = Array.from(document.querySelectorAll(".collection-marker-slide"));
+  const pill = document.getElementById("shawGalleryPill");
+  const labelEl = document.getElementById("shawGalleryPillLabel");
+  const countEl = document.getElementById("shawGalleryPillCount");
+  const jumpsEl = document.getElementById("shawGalleryPillJumps");
+  const exitTarget = document.querySelector(".parallax-section-4") || document.querySelector(".spatial-monograph-section");
+
+  if (!section || !track || !markers.length || !pill || !jumpsEl) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let activeIndex = 0;
+
+  const meta = markers.map((marker, idx) => {
+    const num = (marker.querySelector(".collection-marker-num")?.textContent || String(idx + 1).padStart(2, "0")).trim();
+    const rawWord = (marker.querySelector(".collection-marker-word")?.textContent || `Collection ${idx + 1}`).trim();
+    const word = rawWord.charAt(0).toUpperCase() + rawWord.slice(1).toLowerCase();
+    return { marker, num, word, shortLabel: `${num} ${word}` };
+  });
+
+  const pulseMarker = (marker) => {
+    marker.classList.remove("is-jump-target");
+    void marker.offsetWidth;
+    marker.classList.add("is-jump-target");
+    setTimeout(() => marker.classList.remove("is-jump-target"), 650);
+  };
+
+  const setActiveCollection = (idx) => {
+    activeIndex = Math.max(0, Math.min(meta.length - 1, idx));
+    const current = meta[activeIndex];
+    if (labelEl) labelEl.textContent = current.shortLabel;
+    if (countEl) countEl.textContent = `${activeIndex + 1} / ${meta.length}`;
+    jumpsEl.querySelectorAll("[data-jump-index]").forEach((btn) => {
+      btn.classList.toggle("is-active", Number(btn.dataset.jumpIndex) === activeIndex);
+    });
+  };
+
+  const scrollToMarker = (idx) => {
+    const item = meta[idx];
+    if (!item) return;
+    const targetEl = item.marker;
+    const isDesktop = window.matchMedia("(min-width: 576px)").matches;
+    const trigger = window.ScrollTrigger?.getAll().find((t) => t.trigger === section);
+
+    setActiveCollection(idx);
+    pulseMarker(targetEl);
+
+    if (isDesktop && trigger) {
+      const styles = getComputedStyle(track);
+      const padRight = parseFloat(styles.paddingRight) || 0;
+      const maxTravel = Math.max(1, track.scrollWidth - window.innerWidth + padRight);
+      const firstSlide = track.querySelector(".horizontal-slide-item");
+      const offset = Math.max(0, targetEl.offsetLeft - (firstSlide ? firstSlide.offsetLeft : 0));
+      const progress = Math.max(0, Math.min(1, offset / maxTravel));
+      const targetY = trigger.start + (trigger.end - trigger.start) * progress;
+
+      if (window.lenis) window.lenis.scrollTo(targetY, { immediate: prefersReduced, duration: 0.65 });
+      else window.scrollTo({ top: targetY, behavior: prefersReduced ? "auto" : "smooth" });
+      return;
+    }
+
+    const top = targetEl.getBoundingClientRect().top + window.pageYOffset - 24;
+    if (window.lenis) window.lenis.scrollTo(top, { immediate: prefersReduced, duration: 0.6 });
+    else window.scrollTo({ top, behavior: prefersReduced ? "auto" : "smooth" });
+  };
+
+  const exitGallery = () => {
+    if (!exitTarget) return;
+    const top = exitTarget.getBoundingClientRect().top + window.pageYOffset - 32;
+    if (window.lenis) window.lenis.scrollTo(top, { immediate: prefersReduced, duration: 0.7 });
+    else window.scrollTo({ top, behavior: prefersReduced ? "auto" : "smooth" });
+  };
+
+  meta.forEach((item, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "shaw-gallery-pill__btn";
+    btn.dataset.jumpIndex = String(idx);
+    btn.textContent = item.num;
+    btn.setAttribute("aria-label", `Jump to ${item.shortLabel}`);
+    btn.addEventListener("click", () => scrollToMarker(idx));
+    jumpsEl.appendChild(btn);
+  });
+
+  if (exitTarget) {
+    const exitBtn = document.createElement("button");
+    exitBtn.type = "button";
+    exitBtn.className = "shaw-gallery-pill__btn";
+    exitBtn.textContent = "Exit";
+    exitBtn.setAttribute("aria-label", "Exit gallery to next section");
+    exitBtn.addEventListener("click", exitGallery);
+    jumpsEl.appendChild(exitBtn);
+  }
+
+  const syncPillFromScroll = () => {
+    const modalOpen = document.getElementById("portfolioModal")?.classList.contains("show");
+    const navOpen = document.getElementById("shawEditorialNav")?.getAttribute("aria-hidden") === "false";
+    if (modalOpen || navOpen) {
+      pill.classList.remove("is-visible");
+      return;
+    }
+
+    const isDesktop = window.matchMedia("(min-width: 576px)").matches;
+    const trigger = window.ScrollTrigger?.getAll().find((t) => t.trigger === section);
+
+    if (isDesktop && trigger) {
+      const y = window.scrollY || window.pageYOffset || 0;
+      const inside = y >= trigger.start - 40 && y <= trigger.end + 40;
+      pill.classList.toggle("is-visible", inside);
+      if (!inside) return;
+
+      const progress = Math.max(0, Math.min(1, (y - trigger.start) / Math.max(1, trigger.end - trigger.start)));
+      const styles = getComputedStyle(track);
+      const padRight = parseFloat(styles.paddingRight) || 0;
+      const maxTravel = Math.max(1, track.scrollWidth - window.innerWidth + padRight);
+      const currentX = progress * maxTravel;
+      const firstSlide = track.querySelector(".horizontal-slide-item");
+      const baseOffset = firstSlide ? firstSlide.offsetLeft : 0;
+
+      let idx = 0;
+      meta.forEach((item, i) => {
+        if (currentX + window.innerWidth * 0.35 >= item.marker.offsetLeft - baseOffset) {
+          idx = i;
+        }
+      });
+      setActiveCollection(idx);
+      return;
+    }
+
+    const rect = section.getBoundingClientRect();
+    const insideMobile = rect.top < window.innerHeight * 0.85 && rect.bottom > window.innerHeight * 0.2;
+    pill.classList.toggle("is-visible", insideMobile);
+    if (!insideMobile) return;
+
+    let idx = 0;
+    meta.forEach((item, i) => {
+      if (item.marker.getBoundingClientRect().top <= window.innerHeight * 0.55) {
+        idx = i;
+      }
+    });
+    setActiveCollection(idx);
+  };
+
+  setActiveCollection(0);
+  window.addEventListener("scroll", syncPillFromScroll, { passive: true });
+  window.addEventListener("resize", syncPillFromScroll, { passive: true });
+  document.addEventListener("shown.bs.modal", syncPillFromScroll);
+  document.addEventListener("hidden.bs.modal", syncPillFromScroll);
+  setTimeout(syncPillFromScroll, 250);
+});
+</script>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   

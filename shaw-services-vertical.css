@@ -1,0 +1,85 @@
+/* =========================================================
+   SHAW DESIGNS - VERTICAL SERVICES NAVIGATION
+   Scoped to existing pinned services section.
+   ========================================================= */
+
+@media (min-width: 576px) {
+    #gsapServicesSection .gsap-pin-container {
+        position: relative;
+    }
+
+    .shaw-services-vertical {
+        position: absolute;
+        left: 24px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 30;
+        width: 44px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        user-select: none;
+    }
+
+    .shaw-services-vertical-rail {
+        position: relative;
+        width: 32px;
+        height: 240px;
+        cursor: pointer;
+        touch-action: none;
+        display: flex;
+        justify-content: center;
+    }
+
+    .shaw-services-vertical-line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        transform: translateX(-50%);
+        background: rgba(26, 26, 26, 0.32);
+        pointer-events: none;
+    }
+
+    .shaw-services-vertical-thumb {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 14px;
+        height: 14px;
+        border: 0;
+        border-radius: 50%;
+        padding: 0;
+        background: #5a5a5a;
+        transform: translate(-50%, -50%);
+        cursor: grab;
+        touch-action: none;
+    }
+
+    .shaw-services-vertical-thumb:active {
+        cursor: grabbing;
+    }
+
+    .shaw-services-vertical-thumb:focus-visible {
+        outline: 2px solid #1a1a1a;
+        outline-offset: 4px;
+    }
+
+    .shaw-services-vertical-count {
+        font-family: Montserrat, Arial, sans-serif;
+        font-size: 0.7rem;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        color: #777777;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .shaw-services-vertical {
+        display: none !important;
+    }
+}

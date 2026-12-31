@@ -1571,20 +1571,21 @@ background-color:#202020;
 #backToTopBtn {
   bottom: 44px;
   right: 25px;
-  width: 40px;
-  height: 40px;
+  width: 45px;
+  height: 45px;
   z-index: 9999;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease, background-color 0.2s ease, transform 0.2s ease;
-  background-color: #121212;
+  background-color: #2a2a2a;
   color: #ffffff;
-  border: 1.5px solid #858483;
+  border: 1px solid #7a7a7a;
   border-radius: 0;
   font-size: 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 50px;
 }
 
 #backToTopBtn.show {
@@ -1595,8 +1596,8 @@ background-color:#202020;
 #backToTopBtn:hover {
   background-color: #ffffff;
   color: #121212;
-  border-color: #121212;
-  transform: translateY(-3px);
+  border-color: #2a2a2a;
+  //transform: translateY(-3px);
 }
 
 @media (max-width: 991.98px) {
@@ -1604,6 +1605,40 @@ background-color:#202020;
     display: none !important;
   }
 }
+
+
+
+
+
+/* =========================================================
+   BACK TO TOP - SVG ARROW
+   ========================================================= */
+
+#backToTopBtn svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+}
+
+#backToTopBtn:hover svg {
+    transform: translateY(-3px);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* =========================================================
    SERVICES CARD ACTION BUTTON (.custom-btn)
