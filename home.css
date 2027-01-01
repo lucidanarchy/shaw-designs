@@ -1560,6 +1560,129 @@ font-family: 'serif', Georgia, serif;
  
  
  
+ 
+/* =========================================================
+   SHAW PROJECT CURSOR - ARCHITECTURAL HUD
+   ========================================================= */
+
+.shaw-project-cursor-hud {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px;
+
+    background: transparent;
+    border: none;
+
+    min-width: 120px;
+    min-height: 30px;
+}
+
+
+/* =========================================================
+   HUD CORNER BRACKETS
+   ========================================================= */
+
+.shaw-project-hud-corner {
+    position: absolute;
+
+    width: 12px;
+    height: 12px;
+
+    border-color: #ffffff;
+    border-style: solid;
+
+    pointer-events: none;
+}
+
+
+/* TOP LEFT */
+
+.shaw-project-hud-corner--tl {
+    top: 0;
+    left: 0;
+
+    border-width: 2px 0 0 2px;
+}
+
+
+/* TOP RIGHT */
+
+.shaw-project-hud-corner--tr {
+    top: 0;
+    right: 0;
+
+    border-width: 2px 2px 0 0;
+}
+
+
+/* BOTTOM LEFT */
+
+.shaw-project-hud-corner--bl {
+    bottom: 0;
+    left: 0;
+
+    border-width: 0 0 2px 2px;
+}
+
+
+/* BOTTOM RIGHT */
+
+.shaw-project-hud-corner--br {
+    bottom: 0;
+    right: 0;
+
+    border-width: 0 2px 2px 0;
+}
+
+
+/* =========================================================
+   EXISTING TICKER LABEL - KEEP ANIMATION
+   ========================================================= */
+
+.shaw-project-cursor-hud .shaw-click-cursor__label {
+    width: 110px;
+
+    background-color: #ffffff;
+    color: #2a2a2a;
+
+    text-align: center;
+
+    padding: 5px 8px;
+}
+
+
+/* =========================================================
+   DISABLE ON TOUCH DEVICES
+   ========================================================= */
+
+@media (hover: none), (pointer: coarse) {
+
+    .shaw-project-cursor-hud {
+        display: none;
+    }
+
+} 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
 /* =========================================================
    MODERN ARCHITECTURAL WORD SLIDER DIVIDER (CENTERED IN EACH BAND) option 1
    ========================================================= 

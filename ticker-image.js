@@ -1,7 +1,7 @@
 
 /* =========================================================
    SHAW DESIGNS - FLOATING IMAGE & VIDEO PREVIEW
-   WITH ELASTIC CURSOR CONNECTOR
+   WITH STRAIGHT FLEXIBLE CURSOR CONNECTOR
    ========================================================= */
 
 (function () {
@@ -46,8 +46,6 @@
 
     const FOLLOW_SPEED = 0.18;
 
-    const ELASTIC_CURVE = 0.25;
-
 
     /* =========================================================
        POSITION VARIABLES
@@ -61,13 +59,15 @@
 
     let isHovering = false;
 
+    let activeItem = null;
+
     let activeVideoSrc = null;
 
-    let activeItem = null;
+    let videoRequest = 0;
 
 
     /* =========================================================
-       VIDEO ELEMENT
+       VIDEO ELEMENT - CREATED AUTOMATICALLY
        ========================================================= */
 
     const previewVideo = document.createElement("video");
@@ -75,25 +75,38 @@
     previewVideo.className = "shaw-hud-preview-video";
 
     previewVideo.muted = true;
+
+    previewVideo.defaultMuted = true;
+
     previewVideo.loop = true;
+
     previewVideo.playsInline = true;
+
     previewVideo.autoplay = false;
-    previewVideo.preload = "none";
+
+    previewVideo.preload = "auto";
+
+    previewVideo.setAttribute("muted", "");
+
+    previewVideo.setAttribute("playsinline", "");
 
     previewVideo.setAttribute("aria-hidden", "true");
 
     previewVideo.style.display = "none";
 
     previewVideo.style.width = "300px";
+
     previewVideo.style.height = "180px";
 
     previewVideo.style.objectFit = "cover";
 
     previewVideo.style.border = "none";
+
     previewVideo.style.borderRadius = "0";
 
     previewVideo.style.boxShadow =
         "0 12px 28px rgba(0, 0, 0, 0.22)";
+
 
     previewImg.insertAdjacentElement(
         "afterend",
@@ -102,7 +115,7 @@
 
 
     /* =========================================================
-       ORIGINAL PREVIEW DIRECTION
+       PREVIEW DIRECTION - ABOVE / BELOW CURSOR
        ========================================================= */
 
     function setDirection(below) {
@@ -112,11 +125,13 @@
         if (below) {
 
             cardEl.style.marginTop = OFFSET + "px";
+
             cardEl.style.marginBottom = "0px";
 
         } else {
 
             cardEl.style.marginTop = "0px";
+
             cardEl.style.marginBottom = OFFSET + "px";
 
         }
@@ -125,23 +140,25 @@
 
 
     /* =========================================================
-       STOP VIDEO
+       STOP VIDEO - KEEP SOURCE LOADED
        ========================================================= */
 
     function stopVideo() {
+
+        videoRequest++;
 
         previewVideo.pause();
 
         previewVideo.style.display = "none";
 
         previewVideo.onloadeddata = null;
+
         previewVideo.onerror = null;
 
-        activeVideoSrc = null;
-
-        previewVideo.removeAttribute("src");
-
-        previewVideo.load();
+        // IMPORTANT:
+        // Do not remove the video source.
+        // Do not call load() here.
+        // Keep the current video available for reuse.
 
     }
 
@@ -162,18 +179,34 @@
 
 
     /* =========================================================
-       SHOW VIDEO
+       SHOW VIDEO - REUSE LOADED SOURCE
        ========================================================= */
 
     function showVideo(videoSrc, fallbackImage) {
 
         stopVideo();
 
-        activeVideoSrc = videoSrc;
+        const requestId = videoRequest;
 
-        previewVideo.src = videoSrc;
 
-        previewVideo.style.display = "none";
+        /* -----------------------------------------------------
+           ONLY LOAD WHEN VIDEO SOURCE CHANGES
+           ----------------------------------------------------- */
+
+        if (activeVideoSrc !== videoSrc) {
+
+            activeVideoSrc = videoSrc;
+
+            previewVideo.src = videoSrc;
+
+            previewVideo.load();
+
+        }
+
+
+        /* -----------------------------------------------------
+           FALLBACK IMAGE
+           ----------------------------------------------------- */
 
         if (fallbackImage) {
 
@@ -183,16 +216,27 @@
 
         } else {
 
-            // Video-only items must not show a previous image.
+            // Video-only previews must not show an old image.
 
             previewImg.style.display = "none";
 
         }
 
 
-        previewVideo.onloadeddata = function () {
+        previewVideo.style.display = "none";
 
-            if (!isHovering || activeVideoSrc !== videoSrc) {
+
+        /* -----------------------------------------------------
+           REVEAL VIDEO WHEN READY
+           ----------------------------------------------------- */
+
+        function revealVideo() {
+
+            if (
+                !isHovering ||
+                videoRequest !== requestId ||
+                activeVideoSrc !== videoSrc
+            ) {
                 return;
             }
 
@@ -200,12 +244,22 @@
 
             previewImg.style.display = "none";
 
-        };
+        }
 
+
+        previewVideo.onloadeddata = revealVideo;
+
+
+        /* -----------------------------------------------------
+           VIDEO ERROR FALLBACK
+           ----------------------------------------------------- */
 
         previewVideo.onerror = function () {
 
-            if (activeVideoSrc !== videoSrc) {
+            if (
+                videoRequest !== requestId ||
+                activeVideoSrc !== videoSrc
+            ) {
                 return;
             }
 
@@ -220,15 +274,51 @@
         };
 
 
-        previewVideo.load();
+        /* -----------------------------------------------------
+           ALREADY LOADED VIDEO - SHOW IMMEDIATELY
+           ----------------------------------------------------- */
+
+        if (previewVideo.readyState >= 2) {
+
+            revealVideo();
+
+        }
+
+
+        /* -----------------------------------------------------
+           RESTART VIDEO FROM BEGINNING
+           ----------------------------------------------------- */
+
+        if (previewVideo.readyState >= 1) {
+
+            try {
+
+                previewVideo.currentTime = 0;
+
+            } catch (error) {
+
+                // Metadata may not be ready yet.
+
+            }
+
+        }
+
+
+        /* -----------------------------------------------------
+           PLAY VIDEO
+           ----------------------------------------------------- */
 
         const playPromise = previewVideo.play();
+
 
         if (playPromise !== undefined) {
 
             playPromise.catch(function () {
 
-                if (activeVideoSrc !== videoSrc) {
+                if (
+                    videoRequest !== requestId ||
+                    activeVideoSrc !== videoSrc
+                ) {
                     return;
                 }
 
@@ -274,7 +364,7 @@
 
 
     /* =========================================================
-       ELASTIC CONNECTOR - NEAREST CORNER
+       ELASTIC CONNECTOR - NEAREST FRAME CORNER
        ========================================================= */
 
     function getNearestCorner(rect, mouseX, mouseY) {
@@ -335,7 +425,7 @@
 
 
     /* =========================================================
-       ELASTIC CONNECTOR - DYNAMIC CURVE
+       STRAIGHT FLEXIBLE CONNECTOR
        ========================================================= */
 
     function updateElasticConnector() {
@@ -355,14 +445,14 @@
 
 
         /* -----------------------------------------------------
-           ACTUAL MOVING FRAME POSITION
+           MOVING PREVIEW FRAME
            ----------------------------------------------------- */
 
         const rect = cardEl.getBoundingClientRect();
 
 
         /* -----------------------------------------------------
-           NEAREST FRAME CORNER
+           NEAREST CORNER
            ----------------------------------------------------- */
 
         const corner = getNearestCorner(
@@ -378,40 +468,13 @@
 
 
         /* -----------------------------------------------------
-           DISTANCE BETWEEN CURSOR AND FRAME
-           ----------------------------------------------------- */
-
-        const dx = endX - startX;
-
-        const dy = endY - startY;
-
-
-        /* -----------------------------------------------------
-           ELASTIC CURVE CONTROL POINTS
-           ----------------------------------------------------- */
-
-        const control1X =
-            startX + dx * ELASTIC_CURVE;
-
-        const control1Y =
-            startY + dy * 0.05;
-
-
-        const control2X =
-            endX - dx * ELASTIC_CURVE;
-
-        const control2Y =
-            endY - dy * 0.05;
-
-
-        /* -----------------------------------------------------
-           DRAW CURVED SVG PATH
+           STRAIGHT DYNAMIC SVG LINE
            ----------------------------------------------------- */
 
         const path = `
-    M ${startX} ${startY}
-    L ${endX} ${endY}
-`;
+            M ${startX} ${startY}
+            L ${endX} ${endY}
+        `;
 
 
         elasticPath.setAttribute("d", path);
@@ -460,6 +523,10 @@
             isHovering = true;
 
 
+            /* -------------------------------------------------
+               DISPLAY IMAGE OR VIDEO
+               ------------------------------------------------- */
+
             if (videoSrc) {
 
                 showVideo(videoSrc, imageSrc);
@@ -470,6 +537,10 @@
 
             }
 
+
+            /* -------------------------------------------------
+               CURSOR POSITION
+               ------------------------------------------------- */
 
             targetX = e.clientX;
 
@@ -502,9 +573,11 @@
                 return;
             }
 
+
             activeItem = null;
 
             isHovering = false;
+
 
             preview.classList.remove("is-active");
 
@@ -595,7 +668,7 @@
 
 
         /* -----------------------------------------------------
-           UPDATE ELASTIC LINE
+           UPDATE STRAIGHT FLEXIBLE CONNECTOR
            ----------------------------------------------------- */
 
         updateElasticConnector();
@@ -609,3 +682,4 @@
     requestAnimationFrame(animate);
 
 })();
+

@@ -973,3 +973,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+
+
+/* =========================================================
+   SHAW DESIGNS - INDEPENDENT VIDEO PLAYBACK SPEEDS
+   ========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const videoSpeeds = {
+        "seq-img-1": 1,       // Commercial: normal
+        "seq-img-2": 8,       // Residential: 2x faster
+        "seq-img-3": 10,    // Corporate: 3x slower
+		
+    };
+
+    Object.entries(videoSpeeds).forEach(([className, speed]) => {
+
+        const video = document.querySelector(
+            `#sequentialLiftSection video.${className}`
+        );
+
+        if (!video) return;
+
+        video.playbackRate = speed;
+
+    });
+
+});
